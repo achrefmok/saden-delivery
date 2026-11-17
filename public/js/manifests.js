@@ -127,9 +127,17 @@ function tplBrdCreate(t){
     if(['transfer','dispatch','pickup'].includes(t))body.vehicle_plate=c.vehicle_plate||undefined;
     if(t==='transfer')body.transfer_kind=c.transfer_kind||'normal';
     const r=await api('manifests',{method:'POST',body});
-    state.bform={...state.bform,open:false};await loadBrdList();selectBrd(r.manifest.id);
-  },Lx.saved);
+    // parcels scanned in the form are added right away, through the same scan route as the bordereau
+    const codes=preScan?(c.codes||[]):[],bad=[];
+    for(const code of codes){try{const x=await api(`manifests/${r.manifest.id}/scan`,{method:'POST',body:{code}});if(x.extra||x.anomaly)bad.push(code+' : '+x.message);}catch(e){bad.push(code+' : '+e.message);}}
+    state.bform={...state.bform,open:false,codes:[]};await loadBrdList();selectBrd(r.manifest.id);
+    setTimeout(()=>toast(!codes.length?Lx.saved:bad.length?Lx.preScanBad.replace('{n}',codes.length-bad.length)+' — '+bad.slice(0,3).join(' ; '):Lx.preScanOk.replace('{n}',codes.length),bad.length?'err':undefined),0);
+  });
   const pickDrv=dd=>{state.bform={...state.bform,driver_id:dd?.id||null};render();};
+  const preScan=['dispatch','transfer','exchange','return','restitution'].includes(t);
+  const addCode=raw=>{const m=String(raw||'').match(/[?&]t=([^&#]+)/);let v=m?m[1]:String(raw||'');try{v=decodeURIComponent(v);}catch{}v=v.trim().toUpperCase().replace(/\s/g,'');
+    if(!v)return {error:true,message:Lx.scanPh};const cur=state.bform.codes||[];if(cur.includes(v)){navigator.vibrate?.([40,60,40]);return {error:true,message:v+' · '+Lx.preScanDup};}
+    state.bform={...state.bform,codes:[...cur,v]};render();return {message:v+' · '+Lx.preScanAdded};};
   const drivers=(d.drivers||[]).filter(x=>x.active&&(!agencyId||x.agency_id===agencyId)),shops=(d.shops||[]).filter(x=>!agencyId||x.agency_id===agencyId);
   return `<div style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:10px" data-form-brd>
     <b>${esc(Lx.newBrdOf)} « ${esc(btL(t))} »</b>
@@ -146,6 +154,15 @@ function tplBrdCreate(t){
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${field(Lx.periodFrom,input('b-pf','bform','period_from','type="date"'))}${field(Lx.periodTo,input('b-pt','bform','period_to','type="date"'))}</div>`)}
     ${when(t==='inventory',()=>`<span style="font-size:12.5px;color:var(--mute)">${esc(Lx.invHint)}</span>`)}
     ${when(t!=='inventory'&&t!=='transfer',()=>field(Lx.commentK+' ('+Lx.optional+')',input('b-com','bform','comment')))}
+    ${when(preScan,()=>`<div data-prescan style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--surface2);border:1px dashed var(--line)">
+      <b style="display:flex;gap:8px;align-items:center">${ico('scan',17)}${esc(Lx.preScanTitle)} ${(b.codes||[]).length?`<span style="${css(badge('o'))}">${b.codes.length}</span>`:''}</b>
+      <form onsubmit="return false" style="display:flex;gap:6px;flex-wrap:wrap">
+        <input class="fld" data-prescan-in ${onInput(e=>{state.preScanVal=e.target.value;},'b-prescan')} value="${esc(state.preScanVal||'')}" placeholder="${esc(Lx.scanPh)}" autocomplete="off" autocapitalize="characters" style="font-family:var(--mono);flex:1;min-width:160px">
+        <button ${on(()=>{const v=state.preScanVal;state.preScanVal='';const r=addCode(v);if(r.error)toast(r.message,'err');setTimeout(()=>document.querySelector('[data-prescan-in]')?.focus(),30);})} style="${BTN_PRIMARY};padding:8px 14px">OK</button>
+        <button type="button" ${on(()=>openScanner(null,{title:btL(t),handler:async ref=>addCode(ref)}))} style="${BTN_GHOST}">${ico('camera',16)} ${esc(Lx.camera)}</button></form>
+      <span style="font-size:12px;color:var(--mute)">${esc(Lx.preScanHint)}</span>
+      ${when((b.codes||[]).length,()=>`<div style="display:flex;flex-wrap:wrap;gap:6px">${each(b.codes,c=>`<span style="display:inline-flex;gap:6px;align-items:center;padding:4px 6px 4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-family:var(--mono);font-size:12px">${esc(c)}<button type="button" ${on(()=>{state.bform={...state.bform,codes:b.codes.filter(x=>x!==c)};render();})} aria-label="${esc(Lx.remove)}" style="border:none;background:none;color:var(--rf);cursor:pointer;padding:0 2px">✕</button></span>`)}</div>`)}
+    </div>`)}
     <div style="display:flex;gap:8px"><button ${on(create)} style="${BTN_PRIMARY};flex:1">${spin()}${esc(t==='inventory'?Lx.openSession:Lx.createBrd)}</button><button ${on(()=>{state.bform={...state.bform,open:false};render();})} style="${BTN_GHOST}">${esc(Lx.cancel)}</button></div>
   </div>`;
 }
@@ -355,12 +372,15 @@ function tplBrdLines(det){
           :c.confirmed_at?`<span style="color:var(--gf);font-weight:700">✓ ${esc(Lx.handedK)}</span>`:c.scanned_at?`<span style="color:var(--gf)">✓ ${esc(Lx.checkedK)}</span>`:''}</span>`],
         t==='pickup'&&S===4&&!c.received_at?'background:var(--rb)':'')).join('');break;
     case 'settlement':
+      if(m.driver_id){cols='110px minmax(0,1fr) 130px 100px 100px 100px';
+        body=items.map(c=>row(cols,[ref(c),`<span>${esc(c.client_name)}</span>`,`<span><span style="${css(badge(c.payment_mode==='prepaid'?'g':'o'))}">${esc(c.payment_mode==='prepaid'?Lx.pmPrepaid:Lx.pmCod)}</span></span>`,
+          `<span style="text-align:end">${c.payment_mode==='prepaid'?'—':esc(fmt(c.cod))}</span>`,`<span style="text-align:end;color:var(--mute)">${esc(fmt(c.driver_share))}</span>`,`<span style="text-align:end;font-weight:700">${esc(fmt(c.amount))}</span>`])).join('');break;}
       cols='100px minmax(0,1fr) 110px 110px 110px';
       body=items.map(c=>row(cols,[ref(c),`<span>${esc(c.client_name)}</span>`,`<span style="text-align:end">${esc(fmt(c.cod))}</span>`,`<span style="text-align:end">${esc(fmt(m.driver_id?c.driver_share:c.delivery_fee))}</span>`,`<span style="text-align:end;font-weight:700">${esc(fmt(c.amount))}</span>`])).join('');break;
   }
   const head={pickup:['Réf.',Lx.client,Lx.destK,'COD',Lx.statusK,''],restitution:['Réf.',Lx.client,Lx.destK,'COD',Lx.statusK,''],transfer:['Réf.',Lx.client,Lx.destK,'COD',Lx.statusK,''],dispatch:['Réf.',Lx.client,Lx.zoneK,'COD',Lx.statusK,''],return:['Réf.',Lx.client,Lx.statusK,Lx.returnReason,''],
     exchange:[Lx.roleK,'Réf.',Lx.client,Lx.statusK,Lx.resultK,''],call:['Réf.',Lx.client,Lx.phone,Lx.motiveK,Lx.resultK,Lx.commentK,''],inventory:['Réf.',Lx.client,Lx.statusK,Lx.countK],
-    settlement:['Réf.',Lx.client,'COD',m.driver_id?Lx.commissionK:Lx.feesK,Lx.amountK]}[t];
+    settlement:m.driver_id?['Réf.',Lx.client,Lx.pmK,Lx.sldCollectedCol,Lx.sldEarnCol,Lx.sldToHand]:['Réf.',Lx.client,'COD',Lx.feesK,Lx.amountK]}[t];
   return `<div style="overflow-x:auto"><div style="min-width:${t==='call'?900:620}px">
     <div style="display:grid;grid-template-columns:${cols};gap:10px;padding:8px var(--pad);font-size:11.5px;color:var(--mute);background:var(--surface2);font-weight:600">${each(head,(h,i)=>`<span style="${i===head.length-1&&['settlement','inventory'].includes(t)?'text-align:end':''}">${esc(h)}</span>`)}</div>
     ${body}</div></div>`;
@@ -398,6 +418,27 @@ function tplBrdPick(det){
 function tplSettlement(det){
   const Lx=L(),u=Lx.tnd,m=det.manifest,t=m.totals||{};
   const row=(k,v,b)=>`<div style="display:flex;justify-content:space-between;gap:8px;${b?'font-weight:700;font-size:15px':''}"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
+  if(t.party==='driver'){
+    const its=det.items||[],nPre=its.filter(i=>i.payment_mode==='prepaid').length,nCod=its.length-nPre;
+    return `<div data-sld-driver style="padding:var(--pad);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap)">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <b style="display:flex;gap:8px;align-items:center">${ico('wallet',17)}${esc(Lx.sldCashTitle)}</b>
+      ${row(Lx.ordersK,String(t.orders??0))}
+      <span style="font-size:12px;color:var(--mute);margin-top:-4px">${esc(Lx.sldSplit.replace('{c}',nCod).replace('{p}',nPre))}</span>
+      ${row(Lx.sldCollectedClients,fmt(t.collected,u))}${row(Lx.alreadyPaid,fmt(t.remitted_before,u))}
+      <div style="border-top:1px solid var(--line);padding-top:8px">${row(Lx.balanceDriver,fmt(t.balance,u),true)}</div>
+      ${m.stage===4||m.stage===5?row(Lx.paidK,fmt(t.paid,u),true)+(t.gap?row(Lx.gapK,fmt(t.gap,u)):''):''}
+      <div style="padding:10px 12px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;gap:6px;font-size:12.5px">
+        <b style="font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em">${esc(Lx.sldInfo)}</b>
+        ${row(Lx.sldFeesShop,fmt(t.fees,u))}${row(Lx.sldDriverEarn,fmt(t.commissions,u))}
+        <span style="color:var(--mute)">${esc(Lx.sldInfoHint)}</span></div>
+    </div>
+    ${when(m.stage===0&&m.can_compose,()=>`<div style="display:flex;flex-direction:column;gap:8px">
+      ${field(Lx.amountPaid+' ('+u+')',`<input class="fld" type="number" step="0.001" min="0" ${onInput(e=>{state.sldAmount=e.target.value;},'sld-a')} value="${esc(state.sldAmount??'')}" placeholder="${esc(String(t.balance??''))}">`)}
+      ${field(Lx.commentK,`<input class="fld" ${onInput(e=>{state.sldComment=e.target.value;},'sld-c')} value="${esc(state.sldComment||'')}" placeholder="${esc(Lx.gapHint)}">`)}
+      <span style="font-size:12px;color:var(--mute)">${esc(Lx.cashLinkHint)}</span></div>`)}
+  </div>`;
+  }
   return `<div style="padding:var(--pad);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap)">
     <div style="display:flex;flex-direction:column;gap:6px">
       ${row(Lx.ordersK,String(t.orders??0))}${row(Lx.collectedK2,fmt(t.collected,u))}${row(Lx.feesK,fmt(t.fees,u))}${row(Lx.commissionK,fmt(t.commissions,u))}
@@ -519,10 +560,14 @@ function brdPdfSpec(det){
       rows=items.map((i,k)=>({code:i.ref,cells:[k+1,'',i.client_name,st(i),!i.expected?'SUPPLÉMENTAIRE':i.scanned_at?'compté '+hm(i.scanned_at):m.stage===4?'MANQUANT':'à compter']}));
       {const tt=m.totals||{};totals=[`Théorique : ${items.filter(i=>i.expected).length} - comptés : ${items.filter(i=>i.scanned_at).length} - manquants : ${tt.missing??items.filter(i=>i.expected&&!i.scanned_at).length} - supplémentaires : ${items.filter(i=>!i.expected).length} - codes inconnus : ${tt.unknown??0}`];}
       notes.push('Les écarts ne sont corrigés qu’après validation explicite, anomalie par anomalie.');signatures=['Agent d’inventaire','Responsable d’agence'];break;
-    case 'settlement':{const tt=m.totals||{};columns=[c('#',7),c('Code',40,null,true),c('Client',50),c('COD',24,'right'),c(m.driver_id?'Commission':'Frais',24,'right'),c('Montant',26,'right')];
-      rows=items.map((i,k)=>({code:i.ref,cells:[k+1,'',i.client_name,(+i.cod).toFixed(3),(+(m.driver_id?i.driver_share:i.delivery_fee)).toFixed(3),(+i.amount).toFixed(3)]}));
-      totals=[`Commandes : ${tt.orders??0} - encaissé : ${fmt(tt.collected)} - frais : ${fmt(tt.fees)} - commissions : ${fmt(tt.commissions)} ${u}`,
+    case 'settlement':{const tt=m.totals||{};
+      if(m.driver_id){columns=[c('#',7),c('Code',40,null,true),c('Client',44),c('Paiement',26),c('Encaissé',22,'right'),c('À remettre',22,'right')];
+        rows=items.map((i,k)=>({code:i.ref,cells:[k+1,'',i.client_name,i.payment_mode==='prepaid'?'Payé d’avance':'À la livraison',i.payment_mode==='prepaid'?'-':(+i.cod).toFixed(3),(+i.amount).toFixed(3)]}));}
+      else{columns=[c('#',7),c('Code',40,null,true),c('Client',50),c('COD',24,'right'),c('Frais',24,'right'),c('Montant',26,'right')];
+        rows=items.map((i,k)=>({code:i.ref,cells:[k+1,'',i.client_name,(+i.cod).toFixed(3),(+i.delivery_fee).toFixed(3),(+i.amount).toFixed(3)]}));}
+      totals=[tt.party==='driver'?`Commandes : ${tt.orders??0} - encaissé auprès des clients : ${fmt(tt.collected)} ${u}`:`Commandes : ${tt.orders??0} - encaissé : ${fmt(tt.collected)} - frais : ${fmt(tt.fees)} - commissions : ${fmt(tt.commissions)} ${u}`,
         ...(tt.party==='shop'?[`Honoraires : ${fmt(tt.honoraires??(tt.collected-tt.due))} ${u} - dû à la boutique : ${fmt(tt.due)} ${u} - retenue à la source ${tt.rs_rate||0} % : ${fmt(tt.rs||0)} ${u}`]:[]),`Déjà versé : ${fmt(tt.remitted_before)} ${u} - SOLDE : ${fmt(tt.balance)} ${u}`,...(tt.paid!=null?[`Montant validé : ${fmt(tt.paid)} ${u}`+(tt.gap?` (écart ${fmt(tt.gap)})`:'')]:[])];
+      if(tt.party==='driver')notes.push(`Pour information, non déduit du solde : frais de livraison facturés aux expéditeurs ${fmt(tt.fees)} ${u} ; gains du livreur ${fmt(tt.commissions)} ${u} (payés à part).`);
       notes.push('Écriture de caisse liée au bordereau (aucune comptabilité parallèle).');signatures=[m.driver_id?'Livreur':'Boutique','Caisse / agence'];break;}
   }
   return {title:titles[t],ref:m.ref,subtitle:m.origin_agency_name,info,columns,rows,totals,notes,signatures,
@@ -565,6 +610,13 @@ Object.assign(K,{
   addPickup:['Colis à récupérer chez le client','طرد للاسترجاع من الحريف'],pickupHint:['Une commande « à récupérer » liée est créée (sans frais) et suivie séparément.','ينشأ طلب استرجاع مرتبط ويُتابع بشكل منفصل.'],forParcel:['Pour le colis','للطرد'],
   itemToCollect:['Article à récupérer','المادة المسترجعة'],addPickupBtn:['Ajouter la récupération','إضافة'],parcelsWithDriver:['Colis chez ce livreur','طرود لدى هذا الموزع'],stockAvailable:['Stock disponible pour livraison','المخزون المتاح للتوصيل'],
   pickReasonFirst:['Choisissez d’abord le motif de retour (appliqué aux colis ajoutés).','اختر سبب الإرجاع أولا.'],
+  sldCashTitle:['Argent à remettre par le livreur','المبالغ التي يسلمها الموزع'],sldSplit:['dont {c} à encaisser à la livraison et {p} payés d’avance (rien à encaisser)','منها {c} للتحصيل و{p} مدفوعة مسبقا'],
+  sldCollectedClients:['Encaissé auprès des clients (COD)','المحصل من الحرفاء'],sldInfo:['Pour information — non déduit du solde','للعلم — لا يخصم من الرصيد'],
+  sldFeesShop:['Frais de livraison (facturés à l’expéditeur)','مصاريف التوصيل (على المرسل)'],sldDriverEarn:['Gains du livreur (sa commission)','أرباح الموزع'],
+  sldInfoHint:['Les frais sont retenus sur le solde de la boutique ; les gains sont payés au livreur à part (Caisse → Remises livreurs → Payer).','المصاريف تخصم من رصيد المتجر والأرباح تدفع للموزع على حدة.'],
+  pmK:['Paiement','الدفع'],pmPrepaid:['Payé d’avance','مدفوع مسبقا'],pmCod:['À la livraison','عند التسليم'],sldCollectedCol:['Encaissé','المحصل'],sldEarnCol:['Gain livreur','ربح الموزع'],sldToHand:['À remettre','للتسليم'],
+  preScanTitle:['Scanner les colis du bordereau','مسح طرود البوليصة'],preScanHint:['Douchette USB, caméra ou saisie : les colis scannés sont ajoutés dès la création du bordereau.','تضاف الطرود الممسوحة عند إنشاء البوليصة.'],
+  preScanAdded:['ajouté','أضيف'],preScanDup:['déjà scanné','ممسوح مسبقا'],preScanOk:['{n} colis ajoutés au bordereau','أضيف {n} طرد'],preScanBad:['{n} colis ajoutés, certains refusés','أضيف {n} طرد وبعضها مرفوض'],
   ordersK:['Commandes livrées','الطلبات المسلمة'],collectedK2:['Montants encaissés (COD)','المبالغ المحصلة'],sldDueShop:['Dû à la boutique','المستحق للمتجر'],alreadyPaid:['Déjà versé (période)','المدفوع سابقا'],
   balanceDriver:['Solde à verser par le livreur','الرصيد على الموزع'],sldBalanceShop:['Solde à payer à la boutique','الرصيد للمتجر'],paidK:['Montant validé','المبلغ المصادق'],gapK:['Écart','الفارق'],
   amountPaid:['Montant réellement versé','المبلغ المدفوع فعلا'],gapHint:['Obligatoire si le montant diffère du solde','إجباري إذا اختلف المبلغ'],cashLinkHint:['La validation crée une seule écriture dans la Caisse, liée à ce bordereau.','تنشئ المصادقة قيدا واحدا في الصندوق.'],

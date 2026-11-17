@@ -78,6 +78,21 @@ Migration supplémentaire `2026-10-18.fleet` (additive) : table `order_calls` (j
 Tests : `npm run test:fleet` **33 / 33** ; parcours navigateur `t-fleetui` (équipe, tri, affectation groupée, retrait, message,
 application livreur : liens de navigation et de contact, appel noté, onglets, mode sombre).
 
+## 1 quater. Corrections du 17/11 (retours de test)
+
+- **Références des colis** : nouveaux colis numérotés avec les 3 lettres du gouvernorat de destination et un compteur par
+  préfixe (`GAF00001`, `KAS00001`). Le code est modifiable par l'administrateur (Paramètres → Villes et zones, bouton du
+  gouvernorat ; vide = automatique). Les anciennes références `SD-…` restent valables (étiquettes déjà imprimées, API).
+- **Scan à la préparation des bordereaux** (expédition, inter-agences, échange, retour, retour expéditeur) : zone « Scanner les
+  colis du bordereau » directement dans le formulaire de création (douchette, caméra ou saisie) ; les colis sont ajoutés dès la
+  création. Le scan reste disponible ensuite sur le brouillon.
+- **Solde du livreur** : la logique était correcte (payé d'avance : rien à encaisser ni à remettre ; paiement à la livraison :
+  le COD est remis à l'agence) mais l'écran mélangeait l'argent à remettre et des montants d'information. Désormais : bloc
+  « Argent à remettre » (encaissé auprès des clients, déjà versé, solde), bloc « Pour information » (frais facturés à
+  l'expéditeur, gains du livreur payés à part), colonne « Paiement » par colis, PDF aligné.
+
+Migration `2026-11-17.refs` (additive) : `governorates.code`, table `ref_counters`. Tests : `npm run test:refs` **21 / 21**.
+
 ## 2. Fichiers
 
 Créés : `lib/problems.js`, `lib/cash.js`, `lib/routes/ops.js`, `lib/routes/parcels.js`, `public/js/ops.js`, `public/js/parcels.js`,
