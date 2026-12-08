@@ -22,7 +22,7 @@ tplShop=function(){
   if(!s)return `<div style="padding:40px;text-align:center;color:var(--mute)"><span class="spin"></span></div>`;
   const me=s.me,sp=state.sp&&state.sp.pg===pg?state.sp:null;
   if(!sp&&!['create','history'].includes(pg)&&state._spReq!==pg){state._spReq=pg;loadShopPage().catch(e=>toast(e.message,'err')).finally(()=>{state._spReq=null;render();});}
-  const nav=`<nav class="no-print" style="display:flex;gap:4px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)" data-shopnav>${each(SHOP_PAGES,([k,l,ic])=>`<button ${on(()=>goShop(k))} data-shoppage="${k}" style="${css({display:'flex',alignItems:'center',gap:6,padding:'8px 12px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:600,background:pg===k?'var(--navy)':'transparent',color:pg===k?'oklch(0.98 0.005 262)':'var(--mute)'})}"><span aria-hidden="true">${ic}</span>${esc(l[li()])}</button>`)}</nav>`;
+  const nav=`<nav class="no-print" style="display:flex;gap:4px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)" data-shopnav>${each(SHOP_PAGES,([k,l,ic])=>`<button ${on(()=>goShop(k))} data-shoppage="${k}" style="${css({display:'flex',alignItems:'center',gap:6,padding:'8px 12px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:600,background:pg===k?'var(--navy)':'transparent',color:pg===k?'oklch(0.98 0 0)':'var(--mute)'})}"><span aria-hidden="true">${ic}</span>${esc(l[li()])}</button>`)}</nav>`;
   const title=SHOP_PAGES.find(x=>x[0]===pg)[1][li()];
   const head=`<div class="hdr" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:var(--hdr);color:var(--hdrInk);border-bottom:1px solid var(--line)">
       <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8">${esc(me.shop_name)}${me.parent_id?' · '+esc(me.name):''}</span><b style="font-family:var(--disp);font-size:24px">${esc(title)}</b></div>
@@ -185,7 +185,7 @@ function tplShopModal(){
         <span style="font-family:var(--mono)">${esc(i.ref)}</span><span>${esc(i.client_name)}${i.role==='pickup'?' ⇄':''}</span><span style="${css(stB(i.status))}">${esc(stL(i.status))}</span><b style="text-align:end">${esc(fmt(i.amount??i.cod))}</b></div>`)}</div>
       <div style="font-size:12px;color:var(--mute)">${each(det.history,h=>`${esc(dtm(h.created_at))} · ${esc(histL(h.action))}<br>`)}</div>`;
   }
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-shop-modal>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-shop-modal>
     <div style="${CARD};width:min(640px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
       <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${esc(title)}</b><button ${on(close)} style="${BTN_GHOST};padding:4px 9px">✕</button></div>${body}</div></div>`;
 }

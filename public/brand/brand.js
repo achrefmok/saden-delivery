@@ -8,8 +8,9 @@ const BRAND={
   logo:'/brand/logo.png',              // colour, transparent background — always shown on a white badge
   logoPrint:'/brand/logo-print.png',   // black & white, high contrast — labels, PDF, printing
   favicon:'/brand/favicon-64.png',
-  orange:'#F07E1B',
-  navy:'#1b2a4e',
+  orange:'#F28C00',
+  navy:'#171717',
+  violet:'#4B1E78',
 };
 /* Logo on a white rounded badge (readable on dark and light themes). */
 function brandLogo(size=36,radius){

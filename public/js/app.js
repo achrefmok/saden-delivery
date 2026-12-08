@@ -68,7 +68,7 @@ let HANDLERS=[];
 const on=fn=>{HANDLERS.push(fn);return `data-h="${HANDLERS.length-1}"`;};
 const onInput=(fn,key)=>{HANDLERS.push(fn);return `data-i="${HANDLERS.length-1}" data-k="${key}"`;};
 const badge=t=>({display:'inline-flex',alignItems:'center',gap:5,padding:'3px 10px',borderRadius:999,fontSize:11.5,fontWeight:700,letterSpacing:'.01em',whiteSpace:'nowrap',background:`var(--${t}b)`,color:`var(--${t}f)`,border:'none'});
-const DOT={g:'oklch(0.66 0.15 150)',o:'var(--orange)',w:'oklch(0.78 0.14 85)',n:'oklch(0.62 0.02 262)',i:'oklch(0.6 0.13 262)',r:'oklch(0.62 0.18 25)'};
+const DOT={g:'oklch(0.66 0.15 150)',o:'var(--orange)',w:'oklch(0.78 0.14 85)',n:'oklch(0.62 0 0)',i:'oklch(0.6 0.13 262)',r:'oklch(0.62 0.18 25)'};
 const MAPC={g:'#3ea86a',o:'#ee8a3a',w:'#d9ad3c',n:'#8d94a5',i:'#5d7fd0',r:'#df5a4e',navy:'#22346b'};
 const dot=(t,s=10)=>({width:s,height:s,borderRadius:'50%',background:DOT[t],flexShrink:0,marginTop:s<12?5:0,display:'inline-block'});
 const fmt=(n,u)=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3})+(u?' '+u:'');
@@ -236,11 +236,11 @@ function compressImage(file,max=1024,quality=0.7){return new Promise((res,rej)=>
    ========================================================= */
 let _L=null;const L=()=>_L;
 const CARD='background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)';
-const BTN_PRIMARY='padding:10px 16px;min-height:42px;border-radius:var(--rs);border:none;background:linear-gradient(135deg,var(--orange),var(--orange2));color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px oklch(0.7 0.18 47 / .25)';
+const BTN_PRIMARY='padding:10px 16px;min-height:42px;border-radius:var(--rs);border:none;background:linear-gradient(135deg,var(--orange),var(--orange2));color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(242,140,0,.25)';
 const BTN_GHOST='padding:9px 14px;min-height:40px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;--bg-ghost:1';
-const seg=on=>({whiteSpace:'nowrap',padding:'6px 11px',borderRadius:8,border:'none',cursor:'pointer',fontSize:12.5,fontWeight:700,display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--orange)':'transparent',color:on?'#fff':'oklch(0.86 0.02 262)'});
-const chip=on=>({whiteSpace:'nowrap',padding:'7px 14px',borderRadius:999,border:on?'1px solid transparent':'1px solid var(--line)',cursor:'pointer',fontWeight:650,fontSize:13,background:on?'var(--chipOn)':'var(--surface)',color:on?'#fff':'var(--ink)',boxShadow:on?'0 4px 12px oklch(0.22 0.05 268 / .25)':'none'});
-const pill=on=>({padding:'5px 11px',borderRadius:999,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,background:on?'var(--navy)':'transparent',color:on?'oklch(0.98 0.005 262)':'var(--mute)'});
+const seg=on=>({whiteSpace:'nowrap',padding:'6px 11px',borderRadius:8,border:'none',cursor:'pointer',fontSize:12.5,fontWeight:700,display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--orange)':'transparent',color:on?'var(--onOrange)':'oklch(0.86 0 0)'});
+const chip=on=>({whiteSpace:'nowrap',padding:'7px 14px',borderRadius:999,border:on?'1px solid transparent':'1px solid var(--line)',cursor:'pointer',fontWeight:650,fontSize:13,background:on?'var(--chipOn)':'var(--surface)',color:on?'var(--surface)':'var(--ink)',boxShadow:on?'0 4px 12px rgba(23,23,23,.2)':'none'});
+const pill=on=>({padding:'5px 11px',borderRadius:999,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,background:on?'var(--navy)':'transparent',color:on?'oklch(0.98 0 0)':'var(--mute)'});
 const segGroup=(list,cls='')=>`<div class="${cls}" style="display:flex;gap:2px;background:oklch(1 0 0 / .07);padding:3px;border-radius:10px;border:1px solid oklch(1 0 0 / .08)">${each(list,v=>`<button ${on(v.go)} style="${css(v.st)}">${esc(v.label)}</button>`)}</div>`;
 /* statistic card: icon tile (tone o / g / i / r / w / n), label, value, optional sub line */
 const KPI_ICON=[[/livr|deliver|سُلّم|مسلم/i,'checkCircle','g'],[/retour|return|مرتجع/i,'undo','w'],[/livreur|driver|موزع/i,'scooter','i'],[/encaiss|cod|caisse|solde|montant|revenu|cash|net|tnd|dt\b|reverser|versé/i,'wallet','o'],[/stock|entrep/i,'warehouse','i'],
@@ -264,14 +264,14 @@ function tplTopBar(){
   const Lx=L(),u=state.session?.user,r=role();
   const roleL={admin:Lx.vAdmin,manager:Lx.vManager,driver:Lx.vDriver,shop:Lx.vShop,client:Lx.vClient}[r]+(myAgency()?' · '+myAgency().name:'');
   return `<header class="topbar no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
-  <div style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:500;font-size:13px;letter-spacing:0;color:oklch(0.8 0.02 262)">Delivery</span></div>
-  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span style="font-size:11px;color:oklch(0.78 0.03 262)">${esc(roleL)}</span></div>`)}
+  <div style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:500;font-size:13px;letter-spacing:0;color:oklch(0.8 0 0)">Delivery</span></div>
+  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span style="font-size:11px;color:oklch(0.78 0 0)">${esc(roleL)}</span></div>`)}
   <div style="flex:1"></div>
   ${tplTaskBadge()}${tplBell()}
   ${when(installEvt,`<button ${on(doInstall)} style="${css(seg(true))}">${ico('download',15)}<span class="hide-sm">${esc(Lx.install)}</span></button>`)}
-  ${when(r==='admin'||r==='manager',segGroup([['a','A · Opérations'],['b','B · Aéré'],['c','C · Terrain']].map(([k,l])=>({label:l,st:seg(state.prefs.dir===k),go:()=>setPref({dir:k})})),'hide-sm'))}
-  ${segGroup([['fr','FR'],['ar','عربي']].map(([k,l])=>({label:l,st:seg(lang()===k),go:()=>setPref({lang:k})})))}
-  ${segGroup([['light','☀'],['dark','☾']].map(([k,l])=>({label:l,st:seg(state.prefs.theme===k),go:()=>setPref({theme:k})})))}
+  <button ${on(()=>state.guide?(state.guide=null,render()):openGuide())} data-guide-btn title="${esc(Lx.guideBtn)}" style="${css({...seg(!!state.guide),border:'1px solid rgba(255,255,255,.18)'})}">${ico('help',16)}<span class="hide-sm">${esc(Lx.guideBtn)}</span></button>
+  <button ${on(()=>setPref({lang:lang()==='ar'?'fr':'ar'}))} data-lang title="${esc(lang()==='ar'?'Français':'العربية')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${lang()==='ar'?'FR':'عربي'}</button>
+  <button ${on(()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}))} data-theme-btn aria-label="${esc(state.prefs.theme==='dark'?'Thème clair':'Thème sombre')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${ico(state.prefs.theme==='dark'?'sun':'moon',16)}</button>
   ${when(r,`<button ${on(()=>logout())} title="${esc(Lx.logout)}" aria-label="${esc(Lx.logout)}" style="${css({...seg(false),border:'1px solid oklch(1 0 0 / .18)',display:'flex',alignItems:'center',gap:6})}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span class="hide-sm">${esc(Lx.logout)}</span></button>`)}
 </header>
 ${when(state.offline,`<div class="no-print" style="background:var(--wb);color:var(--wf);padding:6px 18px;font-size:12.5px;font-weight:600">${esc(Lx.offlineNote)}</div>`)}`;
@@ -302,16 +302,16 @@ function tplLogin(){
       <button ${on(submitLogin)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.signIn)}</button></form>`;
   else body=`<form data-form="track" style="display:flex;flex-direction:column;gap:12px">
       <div style="color:var(--mute)">${esc(Lx.trackSub)}</div>
-      ${field(Lx.parcelNo,input('t-ref','track','ref','placeholder="SD-24187" autocapitalize="characters" style="font-family:var(--mono)" required'))}
+      ${field(Lx.parcelNo,input('t-ref','track','ref','placeholder="GAF00001" autocapitalize="characters" style="font-family:var(--mono)" required'))}
       ${field(Lx.phone,input('t-phone','track','phone','type="tel" inputmode="tel" placeholder="+216 …" required'))}
       <button ${on(submitTrack)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.trackBtn)}</button></form>`;
   const tabs=[['staff',Lx.staffTab],['track',Lx.trackTab]];
   return `<main style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
     <section class="login-hero" style="background:var(--chrome);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden">
-      <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,oklch(0.7 0.18 47 / .35),transparent 70%)"></div>
-      <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0.03 262)">${esc(Lx.tagline)}</div></div></div>
+      <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%)"></div>
+      <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0 0)">${esc(Lx.tagline)}</div></div></div>
       <div class="hero-illu" style="max-width:520px;position:relative">${illu('hero')}</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative">${each([['route',Lx.heroA],['shield',Lx.heroB],['chart',Lx.heroC]],([i,t])=>`<div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:oklch(0.85 0.02 262)"><span style="width:36px;height:36px;border-radius:10px;background:oklch(1 0 0 / .08);display:inline-flex;align-items:center;justify-content:center;color:var(--orange)">${ico(i,19)}</span>${esc(t)}</div>`)}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative">${each([['route',Lx.heroA],['shield',Lx.heroB],['chart',Lx.heroC]],([i,t])=>`<div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:oklch(0.85 0 0)"><span style="width:36px;height:36px;border-radius:10px;background:oklch(1 0 0 / .08);display:inline-flex;align-items:center;justify-content:center;color:var(--orange)">${ico(i,19)}</span>${esc(t)}</div>`)}</div>
     </section>
     <section style="display:flex;align-items:center;justify-content:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))">
     <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px">
@@ -326,6 +326,7 @@ function tplLogin(){
         </div>
         ${err}${body}
       </div>
+      <button ${on(()=>openGuide())} data-login-guide style="${BTN_GHOST};align-self:center">${ico('help',16)}${esc(Lx.guideBtn)} — comment utiliser SADEN ?</button>
     </div></section>
   </main>`;
 }
@@ -357,28 +358,29 @@ function tplNav(){
   const Lx=L(),d=state.data,dir=state.prefs.dir,li=lang()==='ar'?1:0;
   const nWait=d?d.orders.filter(o=>o.status==='attente').length:0,nClaim=d?d.claims.filter(c=>c.status===0).length:0;
   const items=navFor().map(([k,code])=>{const onn=state.page===k,count=k==='orders'?nWait:k==='claims'?nClaim:0;return{k,code,label:Lx[k],count,on:onn};});
-  const cnt=n=>when(n.count>0,`<span style="background:var(--orange);color:#fff;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`);
+  const cnt=n=>when(n.count>0,`<span style="background:var(--orange);color:var(--onOrange);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`);
   if(dir==='a'){
-    const btn=n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'9px 12px',border:'none',borderRadius:10,background:n.on?'linear-gradient(90deg,oklch(0.7 0.18 47 / .22),oklch(0.7 0.18 47 / .06))':'transparent',color:n.on?'#fff':'oklch(0.8 0.02 262)',fontWeight:n.on?700:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'inset 3px 0 0 var(--orange)':'none'})}"><span style="color:${n.on?'var(--orange)':'inherit'};display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${cnt(n)}</button>`;
+    const btn=n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'9px 12px',border:'none',borderRadius:10,background:n.on?'rgba(242,140,0,.16)':'transparent',color:n.on?'#fff':'oklch(0.8 0 0)',fontWeight:n.on?700:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'inset 3px 0 0 var(--orange)':'none'})}"><span style="color:${n.on?'var(--orange)':'inherit'};display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${cnt(n)}</button>`;
     const groups=NAV_GROUPS.map(([gl,keys])=>[gl,items.filter(n=>keys.includes(n.k))]).filter(g=>g[1].length);
     const rest=items.filter(n=>!NAV_GROUPS.some(g=>g[1].includes(n.k)));
     return `<nav class="nav-side no-print" style="width:244px;flex-shrink:0;background:var(--chrome);color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid oklch(1 0 0 / .06)">
-      <div class="nav-meta" style="margin:0 4px 12px;padding:12px;border-radius:12px;background:oklch(1 0 0 / .05);border:1px solid oklch(1 0 0 / .07);display:flex;gap:10px;align-items:center">
-        <span style="width:34px;height:34px;border-radius:10px;background:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico('building',18)}</span>
-        <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:oklch(0.72 0.03 262)">${esc(Lx.agencyLbl)}</span><b style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</b></div></div>
-      ${each(groups,([gl,list])=>`<div class="nav-group" style="padding:12px 12px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.6 0.03 262)">${esc(gl[li])}</div>${each(list,btn)}`)}${each(rest,btn)}
+      <div class="nav-meta" style="margin:0 4px 14px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        ${brandLogo(76,20)}
+        <b style="font-size:17px;letter-spacing:.06em">${esc(BRAND.name)} <span style="color:var(--orange)">DELIVERY</span></b>
+        <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;color:#BDBDBD;max-width:100%"><span style="color:var(--orange);display:inline-flex">${ico('building',14)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</span></span></div>
+      ${each(groups,([gl,list])=>`<div class="nav-group" style="padding:12px 12px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.6 0 0)">${esc(gl[li])}</div>${each(list,btn)}`)}${each(rest,btn)}
       <div class="nav-meta" style="margin-top:auto;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;background:oklch(1 0 0 / .04)">
-        <span style="width:34px;height:34px;border-radius:50%;background:var(--navy2);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(initials(state.session.user.name))}</span>
-        <div style="display:flex;flex-direction:column;min-width:0"><b style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(state.session.user.name)}</b><span style="font-size:11.5px;color:oklch(0.72 0.03 262)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)}</span></div></div>
+        <span style="width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--onOrange);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(initials(state.session.user.name))}</span>
+        <div style="display:flex;flex-direction:column;min-width:0"><b style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(state.session.user.name)}</b><span style="font-size:11.5px;color:oklch(0.72 0 0)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)}</span></div></div>
     </nav>`;
   }
   if(dir==='c')return `<nav class="nav-rail no-print" style="width:92px;flex-shrink:0;background:var(--chrome);color:#fff;padding:14px 8px;display:flex;flex-direction:column;gap:4px;align-items:stretch">
     <div class="nav-logo" style="height:40px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:13px;color:var(--orange)">${esc((role()==='manager'?myAgency()?.name:agencyById(state.agencyFilter)?.name||'ALL').replace(/^Agence\s+/i,'').slice(0,3).toUpperCase())}</div>
-    ${each(items,n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',flexDirection:'column',alignItems:'center',gap:5,padding:'10px 4px',border:'none',borderRadius:12,cursor:'pointer',background:n.on?'var(--orange)':'transparent',color:n.on?'#fff':'oklch(0.82 0.02 262)',minWidth:64})}">${ico(NAV_ICON[n.k]||'dot',22)}<span style="font-size:10.5px;line-height:1.15;text-align:center;font-weight:600">${esc(n.label)}</span></button>`)}
+    ${each(items,n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',flexDirection:'column',alignItems:'center',gap:5,padding:'10px 4px',border:'none',borderRadius:12,cursor:'pointer',background:n.on?'var(--orange)':'transparent',color:n.on?'var(--onOrange)':'oklch(0.82 0 0)',minWidth:64})}">${ico(NAV_ICON[n.k]||'dot',22)}<span style="font-size:10.5px;line-height:1.15;text-align:center;font-weight:600">${esc(n.label)}</span></button>`)}
   </nav>`;
   return `<nav class="no-print" style="display:flex;align-items:center;gap:4px;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;box-shadow:var(--shadow)">
     <div style="font-weight:800;padding-inline-end:14px;white-space:nowrap;display:flex;gap:8px;align-items:center">${ico('building',17)}${esc(scopeName())}</div>
-    ${each(items,n=>`<button ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:7,padding:'8px 13px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:650,background:n.on?'var(--navy)':'transparent',color:n.on?'#fff':'var(--mute)'})}">${ico(NAV_ICON[n.k]||'dot',16)}${esc(n.label)}${cnt(n)}</button>`)}
+    ${each(items,n=>`<button ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:7,padding:'8px 13px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:650,background:n.on?'var(--chipOn)':'transparent',color:n.on?'var(--surface)':'var(--mute)'})}">${ico(NAV_ICON[n.k]||'dot',16)}${esc(n.label)}${cnt(n)}</button>`)}
   </nav>`;
 }
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -499,7 +501,7 @@ function tplOrderDetail(){
           <span style="font-size:12px;color:var(--mute)">${esc(kmL(x.km))} · ${esc(x.zone_name||'—')} · ${x.active_count} ${esc(Lx.inProgress)} · ${esc((DS[x.status]||DS.off)[li])}${x.vehicle?' · '+esc(x.vehicle):''}</span>
           <span style="font-size:11px;color:var(--mute)" title="${esc(Object.entries(x.breakdown).map(([k,v])=>BK[k]+' '+(v>0?'+':'')+v).join(' · '))}">${esc(Lx.score)} <b style="color:var(--ink)">${x.score}</b> · ${esc(Object.entries(x.breakdown).filter(([,v])=>v).map(([k,v])=>BK[k]+' '+(v>0?'+':'')+v).join(' · '))}</span></div>
         <button ${on(assign(x))} style="padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer">${esc(Lx.assignBtn)}</button></div>`):empty()}
-      ${when(state.amode==='auto'&&best,`<button ${on(assign(best))} style="padding:11px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0.005 262);font-weight:700;cursor:pointer">${spin()}${esc(Lx.autoAssignBtn)}</button>`)}
+      ${when(state.amode==='auto'&&best,`<button ${on(assign(best))} style="padding:11px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0 0);font-weight:700;cursor:pointer">${spin()}${esc(Lx.autoAssignBtn)}</button>`)}
     </div>`)}
     <div style="padding:var(--pad);display:flex;flex-direction:column">
       <b style="margin-bottom:10px">${esc(Lx.history)}</b>
@@ -548,7 +550,7 @@ function tplDrivers(){
   return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:var(--gap)">
     ${each(drivers,d=>`<div style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:12px;${d.active?'':'opacity:.55'}">
       <div style="display:flex;gap:12px;align-items:center">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:oklch(0.98 0.005 262);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">${esc(d.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:oklch(0.98 0 0);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">${esc(d.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
         <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><b>${esc(d.name)}</b><span style="font-size:12px;color:var(--mute)">${esc(d.zone||'—')} · ${esc(d.vehicle||'—')}</span></div>
         <span style="${css(badge(d.active?d.t:'n'))}">${esc(d.active?d.stLabel:Lx.inactive)}</span>
       </div>
@@ -773,12 +775,12 @@ function tplDriver(){
       try{await api('me/status',{method:'POST',body:{status:next}});}
       catch(e){if(e.code==='gps_consent_required'){state.modal={type:'gpsConsent'};return;}throw e;}});
     screen=`<div style="background:var(--chrome);color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;border-radius:0 0 26px 26px;position:relative;overflow:hidden">
-      <div style="position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,oklch(0.7 0.18 47 / .35),transparent 70%);pointer-events:none"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:oklch(0.8 0.03 262)">${esc(Lx.dvHello)} · ${esc(dv.agency?.name||'')}</span><b style="font-family:var(--disp);font-size:24px;letter-spacing:-.02em">${esc(Lx.hello)} ${esc(me.name.split(' ')[0])}</b></span>
-        <button ${on(toggle)} style="${css({minHeight:36,padding:'0 14px',borderRadius:999,border:'none',fontWeight:700,cursor:'pointer',background:status==='off'?'oklch(0.85 0.01 262)':avail?'oklch(0.66 0.15 150)':'oklch(0.78 0.14 85)',color:'oklch(0.18 0.03 262)',whiteSpace:'nowrap'})}">${esc(status==='off'?Lx.startShift:(DS[status]||DS.off)[li])}</button></div>
-      <span style="font-size:12px;display:flex;align-items:center;gap:6px;color:oklch(0.82 0.03 262)"><span style="width:8px;height:8px;border-radius:50%;background:${geoSharing()&&!state.geoErr?'oklch(0.72 0.17 150)':'oklch(0.6 0.02 262)'}"></span>${esc(!geoSharing()?Lx.gpsNotShared:state.geoErr?Lx.gpsOff:Lx.gpsShare)}</span>
+      <div style="position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%);pointer-events:none"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:oklch(0.8 0 0)">${esc(Lx.dvHello)} · ${esc(dv.agency?.name||'')}</span><b style="font-family:var(--disp);font-size:24px;letter-spacing:-.02em">${esc(Lx.hello)} ${esc(me.name.split(' ')[0])}</b></span>
+        <button ${on(toggle)} style="${css({minHeight:36,padding:'0 14px',borderRadius:999,border:'none',fontWeight:700,cursor:'pointer',background:status==='off'?'oklch(0.85 0 0)':avail?'oklch(0.66 0.15 150)':'oklch(0.78 0.14 85)',color:'oklch(0.18 0 0)',whiteSpace:'nowrap'})}">${esc(status==='off'?Lx.startShift:(DS[status]||DS.off)[li])}</button></div>
+      <span style="font-size:12px;display:flex;align-items:center;gap:6px;color:oklch(0.82 0 0)"><span style="width:8px;height:8px;border-radius:50%;background:${geoSharing()&&!state.geoErr?'oklch(0.72 0.17 150)':'oklch(0.6 0 0)'}"></span>${esc(!geoSharing()?Lx.gpsNotShared:state.geoErr?Lx.gpsOff:Lx.gpsShare)}</span>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:relative">
-        ${each([[pending.length,Lx.toDeliver,'box'],[dv.today?.delivered??ms.filter(m=>m.status==='livre').length,Lx.dvDoneToday,'checkCircle'],[pending.reduce((a,m)=>a+(m.payment_mode==='prepaid'?0:m.cod),0).toLocaleString('fr-FR'),Lx.toCollect+' ('+u+')','cash'],[(dv.cash?.to_remit||0).toLocaleString('fr-FR'),Lx.dvInHand+' ('+u+')','wallet']],([v,l,i])=>`<div style="background:oklch(1 0 0 / 0.08);border:1px solid oklch(1 0 0 / .08);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center"><span style="color:var(--orange);display:inline-flex">${ico(i,20)}</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-family:var(--disp);font-size:20px;font-weight:800">${esc(v)}</span><span style="font-size:11px;color:oklch(0.85 0.02 262)">${esc(l)}</span></span></div>`)}
+        ${each([[pending.length,Lx.toDeliver,'box'],[dv.today?.delivered??ms.filter(m=>m.status==='livre').length,Lx.dvDoneToday,'checkCircle'],[pending.reduce((a,m)=>a+(m.payment_mode==='prepaid'?0:m.cod),0).toLocaleString('fr-FR'),Lx.toCollect+' ('+u+')','cash'],[(dv.cash?.to_remit||0).toLocaleString('fr-FR'),Lx.dvInHand+' ('+u+')','wallet']],([v,l,i])=>`<div style="background:oklch(1 0 0 / 0.08);border:1px solid oklch(1 0 0 / .08);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center"><span style="color:var(--orange);display:inline-flex">${ico(i,20)}</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-family:var(--disp);font-size:20px;font-weight:800">${esc(v)}</span><span style="font-size:11px;color:oklch(0.85 0 0)">${esc(l)}</span></span></div>`)}
       </div>
     </div>
     <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:10px">
@@ -847,7 +849,7 @@ function tplDriver(){
       <b style="font-family:var(--disp);font-size:26px">${esc(Lx.deliveredOk)}</b>
       <span style="color:var(--mute)">${esc(info.ref)} · ${esc(info.client)}</span>
       <span style="font-weight:600">${esc(Lx.collect)} : ${esc(info.cod)}</span>
-      <button ${on(set({lv:'home',curId:null,doneInfo:null}))} style="margin-top:12px;width:100%;min-height:56px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0.005 262);font-weight:700;font-size:16px;cursor:pointer">${esc(Lx.nextMission)}</button>
+      <button ${on(set({lv:'home',curId:null,doneInfo:null}))} style="margin-top:12px;width:100%;min-height:56px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0 0);font-weight:700;font-size:16px;cursor:pointer">${esc(Lx.nextMission)}</button>
     </div>`;
   }
   return driverShell(screen,lv);
@@ -881,7 +883,7 @@ function tplClient(){
       </div>`)}`)}
     <div style="display:flex;flex-direction:column;${CARD};padding:14px">
       ${each(groups,(g,j)=>{const ok=j<=idx,cur=j===idx;return `<div style="display:grid;grid-template-columns:20px 1fr auto;gap:10px;min-height:40px">
-        <span style="display:flex;flex-direction:column;align-items:center"><span style="${css({width:14,height:14,borderRadius:'50%',flexShrink:0,background:ok?(cur&&!done?'var(--orange)':'var(--navy)'):'var(--surface)',border:ok?'none':'2px solid var(--line)',boxShadow:cur&&!done&&!exc?'0 0 0 5px oklch(0.72 0.17 50 / 0.25)':'none',marginTop:3})}"></span>${j<groups.length-1?`<span style="flex:1;width:2px;background:${j<idx?'var(--navy)':'var(--line)'}"></span>`:''}</span>
+        <span style="display:flex;flex-direction:column;align-items:center"><span style="${css({width:14,height:14,borderRadius:'50%',flexShrink:0,background:ok?(cur&&!done?'var(--orange)':'var(--navy)'):'var(--surface)',border:ok?'none':'2px solid var(--line)',boxShadow:cur&&!done&&!exc?'0 0 0 5px rgba(242,140,0,0.25)':'none',marginTop:3})}"></span>${j<groups.length-1?`<span style="flex:1;width:2px;background:${j<idx?'var(--navy)':'var(--line)'}"></span>`:''}</span>
         <span style="font-weight:${cur?700:500};color:${ok?'var(--ink)':'var(--mute)'};padding-top:1px">${esc(g[0][li])}</span><span style="font-family:var(--mono);font-size:12px;color:var(--mute)">${ok?hm(firstAt(g[1])):''}</span></div>`;})}
       <span style="font-size:11.5px;color:var(--mute);margin-top:4px">${esc(Lx.updated)} ${hm(new Date().toISOString())} · ${esc(Lx.cod)} : ${esc(t.cod?fmt(t.cod,u):Lx.paid)}</span>
     </div>
@@ -891,7 +893,7 @@ function tplClient(){
       <textarea class="fld" ${onInput(e=>{state.comment=e.target.value;},'comment')} placeholder="${esc(Lx.commentPh)}" rows="3" style="resize:none">${esc(state.comment)}</textarea>
       ${when(canClaim,`<button ${on(set({cClaim:!state.cClaim,cCat:null}))} style="background:none;border:none;color:var(--rf);font-weight:600;cursor:pointer;text-align:start;padding:0">${esc(state.cClaim?Lx.reportClose:'⚠ '+Lx.reportOpen)}</button>`)}
       ${when(state.cClaim,`<div style="display:flex;flex-wrap:wrap;gap:6px">${each(CATS,(c,j)=>`<button ${on(set({cCat:j}))} style="${css({...chip(state.cCat===j),fontSize:12.5,padding:'6px 11px'})}">${esc(c[li])}</button>`)}</div>`)}
-      <button ${on(send)} style="${css({minHeight:52,borderRadius:'var(--r)',border:'none',background:canSend?'var(--navy)':'var(--surface2)',color:canSend?'oklch(0.98 0.005 262)':'var(--mute)',fontWeight:700,fontSize:16,cursor:canSend?'pointer':'default'})}">${spin()}${esc(Lx.send)}</button>
+      <button ${on(send)} style="${css({minHeight:52,borderRadius:'var(--r)',border:'none',background:canSend?'var(--navy)':'var(--surface2)',color:canSend?'oklch(0.98 0 0)':'var(--mute)',fontWeight:700,fontSize:16,cursor:canSend?'pointer':'default'})}">${spin()}${esc(Lx.send)}</button>
     </div>`)}
     ${when(state.cSent,()=>`<div style="padding:20px;border-radius:var(--r);background:var(--gb);color:var(--gf);display:flex;flex-direction:column;gap:4px;text-align:center"><b style="font-size:17px">${esc(Lx.thanks)}</b><span>${state.cSent.claim?(li?'تم تسجيل شكواك '+state.cSent.claim:'Réclamation '+state.cSent.claim+' enregistrée.'):(li?'تمت إضافة تقييمك إلى ملف الموزع.':'Votre note a été ajoutée au profil du livreur.')}</span></div>`)}
     <button ${on(()=>{logout();state.loginTab='track';state.track={ref:'',phone:''};render();})} style="${BTN_GHOST}">${esc(Lx.otherParcel)}</button>
@@ -914,7 +916,7 @@ function tplModal(){
   else if(m.type==='reason'){title=m.title;inner=`<span style="color:var(--mute)">${esc(m.required?Lx.reasonRequired:Lx.reasonOptional)}</span>
       <textarea class="fld" rows="3" style="resize:vertical" ${onInput(e=>{state.reasonText=e.target.value;},'reason')} placeholder="${esc(Lx.reasonPh)}">${esc(state.reasonText||'')}</textarea>
       <button ${on(()=>{const n=(state.reasonText||'').trim();if(m.required&&!n)return toast(Lx.reasonRequired,'err');const fn=m.onSubmit;state.modal=null;state.reasonText='';fn(n);})} style="${BTN_PRIMARY};min-height:46px">${spin()}${esc(Lx.confirmAction)}</button>`;}
-  return `<div class="no-print" ${on(set({modal:null}))} style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 16px;overflow:auto">
+  return `<div class="no-print" ${on(set({modal:null}))} style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 16px;overflow:auto">
     <div ${on(()=>{})} role="dialog" aria-modal="true" style="${CARD};width:100%;max-width:480px;margin:auto 0;padding:18px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${esc(title)}</b><button ${on(set({modal:null}))} aria-label="${esc(Lx.close)}" style="${BTN_GHOST};padding:6px 10px">✕</button></div>
       ${inner}
@@ -993,6 +995,7 @@ function render(){
   const r=role();
   let main;
   if(state.boot)main=`<div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--mute)"><span class="spin"></span></div>`;
+  else if(state.guide)main=tplGuide();
   else if(!r)main=tplLogin();
   else main={admin:tplAdmin,manager:tplAdmin,shop:tplShop,driver:tplDriver,client:tplClient}[r]();
   root.innerHTML=`<div data-sd="1" data-theme="${state.prefs.theme}" data-d="${state.prefs.dir}" dir="${li?'rtl':'ltr'}" style="min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);display:flex;flex-direction:column">
