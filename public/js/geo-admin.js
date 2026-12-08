@@ -79,7 +79,13 @@ function tplGeo(){
       <div style="display:flex;gap:6px">${input(key+'-n',obj,'name',`placeholder="${esc(Lx.name2)}"`)}<button ${on(fn)} style="${BTN_PRIMARY};padding:8px 12px">+</button></div>
       ${when(withPos,()=>`<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px">${input(key+'-lat',obj,'lat','placeholder="Latitude" inputmode="decimal"')}${input(key+'-lng',obj,'lng','placeholder="Longitude" inputmode="decimal"')}<button ${on(()=>useGps(obj))} title="${esc(Lx.useGps)}" style="${BTN_GHOST};padding:6px 10px">◎</button></div>`)}
     </div>`;
-  return `<div style="color:var(--mute);font-size:12.5px">${esc(Lx.geoHint)}</div>
+  const importTn=()=>{if(!confirm(Lx.tnImportQ))return;act(async()=>{const r=await api('geo/import-tunisia',{method:'POST'});state.geo=r.geo;
+    toast(r.added.governorates+r.added.cities+r.added.zones?`${Lx.tnAdded} : ${r.added.governorates} ${Lx.governorates.toLowerCase()}, ${r.added.cities} ${Lx.cities.toLowerCase()}, ${r.added.zones} ${Lx.zonesN}`:Lx.tnNothing);},null);};
+  const tnCard=role()==='admin'?`<div style="${CARD};border:0;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap" data-tn-import>
+    <span style="width:44px;height:44px;border-radius:14px;background:var(--accentSoft);color:var(--of);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico('globe',22)}</span>
+    <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px"><b>${esc(Lx.tnTitle)}</b><span style="font-size:12.5px;color:var(--mute);line-height:1.45">${esc(Lx.tnSub)}</span></div>
+    <button ${on(importTn)} data-tn-btn style="${BTN_PRIMARY}">${ico('download',16)} ${esc(Lx.tnBtn)}</button></div>`:'';
+  return tnCard+`<div style="color:var(--mute);font-size:12.5px">${esc(Lx.geoHint)}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap);align-items:start">
     ${col(Lx.governorates,each(g.governorates,x=>row(x,()=>{state.geoSel={gov:x.id,city:null};render();},x.id===sel.gov,'governorates',` <span style="color:var(--mute);font-size:12px">· ${g.cities.filter(c=>c.governorate_id===x.id).length}</span>`))+addForm('gv','gform',addGov,false))}
     ${col(Lx.cities,(cities.length?each(cities,x=>row(x,()=>{state.geoSel={...sel,city:x.id};render();},x.id===sel.city,'cities',` <span style="color:var(--mute);font-size:12px">· ${g.zones.filter(z=>z.city_id===x.id).length} ${esc(Lx.zonesN)}</span>`)):empty())+when(sel.gov,()=>addForm('ct','cform2',addCity,true)))}
@@ -88,6 +94,10 @@ function tplGeo(){
 }
 
 Object.assign(K,{
+  tnTitle:['Toutes les villes et délégations de Tunisie','كل مدن ومعتمديات تونس'],
+  tnSub:['Ajoute les 24 gouvernorats, leur chef-lieu et toutes leurs délégations (zones). Rien d’existant n’est modifié ; vous pouvez relancer sans créer de doublons. Ensuite, rattachez les zones à vos agences (Réseau › Agences).','يضيف 24 ولاية ومراكزها وكل معتمدياتها. لا يغيّر الموجود.'],
+  tnBtn:['Importer la Tunisie','استيراد تونس'],tnImportQ:['Ajouter les gouvernorats, villes et délégations de Tunisie qui manquent ?','إضافة الولايات والمدن والمعتمديات الناقصة؟'],
+  tnAdded:['Ajouté','تمت الإضافة'],tnNothing:['Tout est déjà présent : rien à ajouter.','كل شيء موجود.'],
   newAgency:['Nouvelle agence','وكالة جديدة'],editAgency:['Modifier l’agence','تعديل الوكالة'],name2:['Nom','الاسم'],city:['Ville','المدينة'],save:['Enregistrer','حفظ'],edit:['Modifier','تعديل'],
   autoAssignMode:['Affectation automatique des colis','الإسناد الآلي للطرود'],servedZones:['Zones desservies','المناطق المخدومة'],noZones:['Aucune zone pour cette ville.','لا توجد مناطق لهذه المدينة.'],
   zonesN:['zones','مناطق'],autoOn:['affectation auto','إسناد آلي'],autoOff:['affectation manuelle','إسناد يدوي'],
