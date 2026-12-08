@@ -249,7 +249,7 @@ function tplDashOps(){
   </div>`;
 }
 const _tplDashBase=tplDash;
-tplDash=function(){return tplDashHero()+tplDashOps()+_tplDashBase();};
+tplDash=function(){return tplDashHome()+tplDashOps()+_tplDashBase();};
 Object.assign(K,{
   opsToday:['Opérations','العمليات'],dPickupReq:['Demandes d’enlèvement','طلبات الالتقاط'],dPickupProg:['Enlèvements en cours','التقاطات جارية'],dReturns:['Retours à remettre aux boutiques','مرتجعات للمتاجر'],
   dExchanges:['Échanges à récupérer','تبديلات للاسترجاع'],dPreparation:['Colis en préparation (expédition)','طرود قيد التحضير'],dToDeliver:['Colis à livrer (en stock)','طرود للتوصيل'],

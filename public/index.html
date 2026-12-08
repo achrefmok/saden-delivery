@@ -16,27 +16,29 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* SADEN — « Atelier » identity: midnight chrome, Saden orange accent, soft elevated surfaces, Plus Jakarta Sans. */
 html,body{margin:0;background:#0b1220;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
 input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{min-width:0}
 button{touch-action:manipulation}
-[data-sd]{--r:18px;--rs:12px;--pad:16px;--gap:18px;--fs:13.5px;--kpi:28px;
---font:'Plus Jakarta Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--disp:'Plus Jakarta Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
-/* SADEN identity: orange #F28C00 · noir #171717 · blanc #FFFFFF · violet profond (secondaire, discret) */
---bg:#F6F6F6;--surface:#FFFFFF;--surface2:#F1F1F1;--ink:#171717;--mute:#6B6B6B;--line:#E6E6E6;
+[data-sd]{--r:22px;--rs:14px;--pad:18px;--gap:16px;--fs:14px;--kpi:30px;
+--font:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;--disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+/* SADEN identity: orange #F28C00 · noir #171717 · blanc #FFFFFF · violet profond (secondaire, discret) — mobile-first prototype: warm paper background, black headers */
+--bg:#F4F2EE;--surface:#FFFFFF;--surface2:#F4F2EE;--ink:#171717;--mute:#5B5F68;--line:#E9E5DE;
 --navy:#171717;--chipOn:#171717;--navy2:#2A2A2A;--chrome:#171717;--violet:#4B1E78;--violetSoft:#F1EAF8;
---orange:#F28C00;--orange2:#E07F00;--onOrange:#171717;--accentSoft:#FFF2DE;--stripe:#ECECEC;
---hdr:transparent;--hdrInk:var(--ink);--shadow:0 1px 2px rgba(23,23,23,.05),0 6px 20px rgba(23,23,23,.06);--shadow2:0 10px 32px rgba(23,23,23,.14);
---illuB:#E3E3E3;--illuC:#FAFAFA;--illuRoad:#2A2A2A;
---gb:#E6F6EC;--gf:#1C7A43;--ob:#FFF2DE;--of:#A85F00;--ib:var(--violetSoft);--if:var(--violet);
---rb:#FDECEC;--rf:#B42318;--wb:#FFF6D6;--wf:#8A6100;--nb:var(--surface2);--nf:var(--mute)}
-[data-sd][data-theme="dark"]{--bg:#0F0F0F;--surface:#1B1B1B;--surface2:#242424;--ink:#F5F5F5;--mute:#A3A3A3;--line:#2E2E2E;
+--orange:#F28C00;--orange2:#E07F00;--onOrange:#171717;--accentSoft:#FFE9CC;--stripe:#E9E5DE;
+--hdr:transparent;--hdrInk:var(--ink);--shadow:0 1px 2px rgba(23,23,23,.04),0 8px 24px rgba(23,23,23,.05);--shadow2:0 12px 32px rgba(23,23,23,.12);
+--illuB:#E3E0DA;--illuC:#FAF9F6;--illuRoad:#2A2A2A;
+--gb:#DCFAE6;--gf:#067647;--ob:#FFE9CC;--of:#B54708;--ib:#E0EAFF;--if:#3538CD;
+--rb:#FEE4E2;--rf:#B42318;--wb:#FEF0C7;--wf:#93370D;--nb:var(--surface2);--nf:var(--mute)}
+[data-sd][data-theme="dark"]{--bg:#0F0F0F;--accentSoft:#3A2608;--ib:#1F2547;--if:#A4B6FF;--surface:#1B1B1B;--surface2:#242424;--ink:#F5F5F5;--mute:#A3A3A3;--line:#2E2E2E;
 --navy:#000000;--chipOn:#F5F5F5;--navy2:#2E2E2E;--chrome:#0A0A0A;--violet:#C9A7F0;--violetSoft:#2A1F38;--accentSoft:#3A2608;--stripe:#262626;--onOrange:#171717;
 --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--shadow2:0 12px 36px rgba(0,0,0,.5);--illuB:#2E2E2E;--illuC:#3A3A3A;--illuRoad:#0A0A0A;
 --gb:#12301F;--gf:#7ED9A2;--ob:#3A2608;--of:#FFB547;--ib:var(--violetSoft);--if:var(--violet);--rb:#3A1414;--rf:#FF9C94;--wb:#332A0A;--wf:#F5D272}
@@ -84,6 +86,51 @@ button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;
 [data-sd] ::-webkit-scrollbar{width:10px;height:10px}[data-sd] ::-webkit-scrollbar-thumb{background:rgba(120,120,120,.45);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
 .empty-state svg{width:100%;height:auto;display:block}
 .hero-illu svg{width:100%;height:auto;display:block}
+/* ===== mobile-first prototype: black page headers, home hero, round actions, bottom tab bar ===== */
+[data-sd] h1,[data-sd] h2,[data-sd] h3{font-family:var(--disp)}
+.phead{position:relative;overflow:hidden;background:#171717;color:#fff;border-radius:0 0 28px 28px;padding:16px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.phead::before{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:38px solid var(--orange);opacity:.14;pointer-events:none}
+.phead>*{position:relative;z-index:1}
+.ph-top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px}
+.ph-ctx{text-align:center;font-size:13.5px;color:#B9BCC4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-title{margin:0;font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.ph-sub{font-size:14px;color:#B9BCC4;margin-top:-8px}
+.ph-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ph-tools .fld{background:#fff;color:#171717;border-color:transparent;min-height:46px;border-radius:14px}
+.icbtn{width:44px;height:44px;border-radius:14px;border:1px solid #2C2F37;background:#1E2128;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0;padding:0}
+.icbtn.or{background:var(--orange);border-color:var(--orange);color:#171717}
+.icbtn:hover{filter:brightness(1.15)}
+.home{padding-bottom:64px}
+.home .hi{font-size:14px;color:#B9BCC4}
+.home .name{margin:0;font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:600}
+.home .nbox button,.home [data-taskbadge]{width:44px;height:44px;border-radius:14px!important;background:#1E2128!important;border:1px solid #2C2F37!important;color:#fff!important;justify-content:center}
+.overlap{margin:-48px 16px 0;position:relative;z-index:2}
+.qround{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;color:var(--ink);cursor:pointer;min-width:0}
+.qround>span:first-child{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .15s}
+.qround:hover>span:first-child{transform:translateY(-2px)}
+.qround>span:last-child{font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.tabbar{display:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(23,23,23,.45);z-index:1500;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease both}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.sec-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 4px 8px}
+@media (min-width:901px){
+  .phead{margin:16px 28px 0;border-radius:26px;padding:20px 26px 24px}
+  .phead .ph-back{visibility:hidden}
+  .home .hero-ico{display:none!important}
+  .home{padding-bottom:70px}
+  .overlap{margin:-52px 44px 0}
+}
+@media (max-width:900px){
+  .topbar.staff{display:none!important}
+  .shell>.nav-side,.shell>.nav-rail,.shell>nav.no-print{display:none!important}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:1000;background:var(--surface);border-top:1px solid var(--line);height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--mute);cursor:pointer;padding:0}
+  .tabbar button.on{color:var(--of)}
+  .tabbar .fab{width:56px;height:56px;border-radius:18px;background:var(--orange);color:#171717;display:flex;align-items:center;justify-content:center;margin-top:-30px;box-shadow:0 10px 24px rgba(242,140,0,.45)}
+  .staff-pg{padding-bottom:96px!important}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
 /* responsive */
 @media (max-width:900px){
   .split{grid-template-columns:minmax(0,1fr)!important}
@@ -100,7 +147,7 @@ button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;
   .hero{padding:18px!important;border-radius:20px!important}
   .qa{min-height:96px!important;padding:13px!important}
 }
-@media (max-width:700px){ .hide-sm{display:none!important} .topbar{padding:8px 12px!important;gap:8px!important} }
+@media (max-width:700px){ .dlt{grid-template-columns:18px minmax(0,1.3fr) minmax(70px,1fr) auto!important} .hide-sm{display:none!important} .topbar{padding:8px 12px!important;gap:8px!important} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{ .no-print{display:none!important} body,[data-sd]{background:#fff!important} .pg{padding:0!important} }
 </style>
@@ -129,6 +176,7 @@ button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;
 <script src="/js/fleet.js"></script>
 <script src="/js/driver-app.js"></script>
 <script src="/js/guide.js"></script>
+<script src="/js/insights.js"></script>
 <script src="/js/shop.js"></script>
 
 </body>

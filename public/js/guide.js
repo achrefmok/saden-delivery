@@ -69,6 +69,11 @@ const GUIDE=[
   {id:'ops',icon:'zap',title:'Suivi des colis, problèmes et tâches',who:'am',body:[
     ['list',['Suivi colis : colis en échec, rendez-vous, colis signalés ou en souffrance.','Appeler le client depuis la fiche, noter le résultat, programmer un rendez-vous (une tâche est créée).','L’icône ✓ en haut compte les tâches ouvertes de l’agence.','Réclamations : chaque réclamation client ou boutique se traite et se clôt avec une réponse.']],
   ]},
+  {id:'smart',icon:'sparkle',title:'Priorités et statistiques de livraison',who:'am',body:[
+    ['list',['Statistiques → « Livraison & réussite » : en combien de temps les colis sont livrés (moyenne, médiane, 90 %), les villes, délégations et adresses qui réussissent le mieux, les adresses à risque, les meilleures heures et jours.','Menu → « Priorités » : chaque colis actif reçoit un score de 0 à 100 = sa chance d’être livré, calculée sur l’historique (client, adresse, délégation, ville, boutique, tentatives).','Vert = livraison probable, jaune = à surveiller, rouge = appelez le client avant de le faire sortir.']],
+    ['steps',['Ouvrez « Priorités » le matin, onglet « À affecter ».','Appelez d’abord les colis rouges (bouton « Appeler avant la sortie ») pour confirmer l’adresse et la présence.','Affectez les délégations dans l’ordre proposé : rendez-vous, puis colis anciens ou déjà tentés, puis les plus sûrs.','Onglet « Chez les livreurs » : même classement pour les colis déjà partis.']],
+    ['warn','Le score est une aide : il ne change aucun statut et ne bloque aucun colis.'],
+  ]},
   {id:'shop',icon:'store',title:'Espace boutique',who:'s',body:[
     ['steps',['Accueil : colis livrés, en cours, montants chez Saden.','Créer : un colis à la fois, ou import Excel.','Colis en attente : imprimer les étiquettes, modifier ou annuler (tant que non enlevé), demander un enlèvement.','Historique : tous vos colis, filtres, export Excel ; fiche colis avec parcours et appels.','Paiements : les bordereaux de solde validés, le détail colis par colis.','Réclamations : en 3 étapes (colis, type, envoi).']],
   ]},

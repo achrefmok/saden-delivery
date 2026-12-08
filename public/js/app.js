@@ -17,6 +17,8 @@ reviews:['avis','تقييم'],claimsN:['réclamations','شكاوى'],rating:['No
 income:['Recettes du jour','مداخيل اليوم'],expenses:['Dépenses du jour','مصاريف اليوم'],balance:['Solde caisse','رصيد الخزينة'],toPay:['À reverser aux boutiques','مستحقات المتاجر'],split:['Répartition des encaissements du jour','توزيع مبالغ اليوم'],sClient:['Part boutiques','حصة المتاجر'],sSaden:['Revenu Saden','عائدات سادن'],sDriver:['Part livreurs','حصة الموزعين'],movements:['Mouvements du jour','حركات اليوم'],
 volume:['Livraisons','التوصيلات'],byZone:['Taux de réussite par zone','نسبة النجاح حسب المنطقة'],topDrivers:['Meilleurs livreurs','أفضل الموزعين'],
 claimRule:["Les évaluations sont liées à une livraison réelle et ne peuvent être ni modifiées ni supprimées par le livreur. Cliquez sur un statut pour faire avancer la réclamation.",'التقييمات مرتبطة بعملية توصيل حقيقية ولا يمكن للموزع تعديلها أو حذفها. اضغط على الحالة لتقدّم الشكوى.'],
+goodMorning:['Bonjour','صباح الخير'],goodEvening:['Bonsoir','مساء الخير'],flowTitle:['Flux des colis','حركة الطرود'],flowTotal:['colis au total','طرد في المجموع'],flowWait:['En attente','في الانتظار'],flowRun:['En cours','قيد التوصيل'],flowDone:['Livrés','مسلّمة'],flowKo:['Problèmes / retours','مشاكل / إرجاع'],
+cashBalance:['Caisse · solde','الصندوق · الرصيد'],driversActive:['Livreurs actifs','الموزعون النشطون'],backK:['Retour','رجوع'],menuK:['Menu principal','القائمة الرئيسية'],moreK:['Plus','المزيد'],displayK:['Affichage & compte','العرض والحساب'],langK:['Langue','اللغة'],smart:['Priorités','الأولويات'],tabHome:['Accueil','الرئيسية'],tabMap:['Carte','الخريطة'],qaAssignShort:['Affecter','إسناد'],
 hello:['Bonjour','مرحبا'],heroHi:['Bonjour','مرحبا'],qaScan:['Scanner un colis','مسح طرد'],qaScanSub:['Caméra ou douchette','كاميرا أو قارئ'],qaNewSub:['Saisie rapide','إدخال سريع'],qaAssign:['Affecter aux livreurs','إسناد للموزعين'],qaWaiting:['en attente','في الانتظار'],qaNothing:['Rien en attente','لا شيء في الانتظار'],qaBrd:['Bordereaux','البوليصات'],qaBrdSub:['Expédition, retour, solde','إرسال، إرجاع، تسوية'],qaDelivered:['livrés','مسلّمة'],qaRate:['Livraison du jour','توصيل اليوم'],gpsShare:['Position partagée pendant le service','مشاركة الموقع أثناء العمل'],gpsOff:['GPS indisponible — activez la localisation','GPS غير متاح — فعّل تحديد الموقع'],missions:['Livraisons du jour','توصيلات اليوم'],toDeliver:['À livrer','للتوصيل'],done:['Terminées','منجزة'],toCollect:['À encaisser','للتحصيل'],
 navigate:['Naviguer','الملاحة'],call:['Appeler','اتصال'],accept:['Accepter','قبول'],route:['En route','في الطريق'],arrived:['Arrivé','وصلت'],delivered:['Livré','تم التسليم'],absent:['Client absent','الحريف غائب'],refused:['Refusé','مرفوض'],postponed:['Reporté','مؤجل'],
 problem:['Un problème ?','هل هناك مشكلة؟'],proof:['Preuve de livraison','إثبات التسليم'],otp:['Code OTP','رمز التحقق'],photo:['Photo','صورة'],sign:['Signature','توقيع'],confirm:['Confirmer la livraison','تأكيد التسليم'],collect:['Montant encaissé','المبلغ المحصل'],deliveredOk:['Livraison confirmée','تم تأكيد التسليم'],nextMission:['Livraison suivante','التوصيل التالي'],otpHint:['Demandez au client le code affiché sur sa page de suivi.','اطلب من الحريف الرمز الظاهر في صفحة التتبع.'],
@@ -236,8 +238,8 @@ function compressImage(file,max=1024,quality=0.7){return new Promise((res,rej)=>
    ========================================================= */
 let _L=null;const L=()=>_L;
 const CARD='background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)';
-const BTN_PRIMARY='padding:10px 16px;min-height:42px;border-radius:var(--rs);border:none;background:linear-gradient(135deg,var(--orange),var(--orange2));color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(242,140,0,.25)';
-const BTN_GHOST='padding:9px 14px;min-height:40px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;--bg-ghost:1';
+const BTN_PRIMARY='padding:10px 18px;min-height:44px;border-radius:var(--rs);border:none;background:var(--orange);color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(242,140,0,.28);--bg-primary:var(--orange2)';
+const BTN_GHOST='padding:9px 16px;min-height:44px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;--bg-ghost:1';
 const seg=on=>({whiteSpace:'nowrap',padding:'6px 11px',borderRadius:8,border:'none',cursor:'pointer',fontSize:12.5,fontWeight:700,display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--orange)':'transparent',color:on?'var(--onOrange)':'oklch(0.86 0 0)'});
 const chip=on=>({whiteSpace:'nowrap',padding:'7px 14px',borderRadius:999,border:on?'1px solid transparent':'1px solid var(--line)',cursor:'pointer',fontWeight:650,fontSize:13,background:on?'var(--chipOn)':'var(--surface)',color:on?'var(--surface)':'var(--ink)',boxShadow:on?'0 4px 12px rgba(23,23,23,.2)':'none'});
 const pill=on=>({padding:'5px 11px',borderRadius:999,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,background:on?'var(--navy)':'transparent',color:on?'oklch(0.98 0 0)':'var(--mute)'});
@@ -265,7 +267,7 @@ function tplTopBar(){
   const Lx=L(),u=state.session?.user,r=role();
   const roleL={admin:Lx.vAdmin,manager:Lx.vManager,driver:Lx.vDriver,shop:Lx.vShop,client:Lx.vClient}[r]+(myAgency()?' · '+myAgency().name:'');
   const lite=state.guide||['admin','manager','shop'].includes(r),side=!state.guide&&['admin','manager'].includes(r)&&state.prefs.dir==='a';
-  return `<header class="topbar no-print${lite?' lite':''}${side?' side':''}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
+  return `<header class="topbar no-print${lite?' lite':''}${side?' side':''}${!state.guide&&isStaff()?' staff':''}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
   <div class="tb-brand" style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--orange)">DELIVERY</span></div>
   ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span class="tb-sub" style="font-size:11px;color:oklch(0.78 0 0)">${esc(roleL)}</span></div>`)}
   <div style="flex:1"></div>
@@ -336,7 +338,7 @@ function tplLogin(){
 /* =========================================================
    ADMIN
    ========================================================= */
-const NAV=[['dash','TB'],['map','CA'],['orders','CO'],['colis','CL'],['ops','SC'],['stock','SK'],['brd','BR'],['drivers','LV'],['shops','BQ'],['agencies','AG','admin'],['cash','CS'],['stats','ST'],['claims','RC'],['journal','JR','admin'],['settings','PA']];
+const NAV=[['dash','TB'],['map','CA'],['orders','CO'],['colis','CL'],['ops','SC'],['smart','PR'],['stock','SK'],['brd','BR'],['drivers','LV'],['shops','BQ'],['agencies','AG','admin'],['cash','CS'],['stats','ST'],['claims','RC'],['journal','JR','admin'],['settings','PA']];
 /* « Paramètres » groups the configuration screens (each still follows its own permissions) */
 const SETTINGS=[['accounts'],['pricing'],['geo','admin'],['partners','admin']];
 const settingsFor=()=>SETTINGS.filter(x=>!x[1]||x[1]===role()).map(x=>x[0]);
@@ -348,13 +350,14 @@ function goPage(p){
   state.page=p;state.sel=null;state.selData=null;
   if(p!=='orders')state.q='';state.searchOpen=false;
   render();
+  if(p==='smart')state.smart=null;
   if(['stats','accounts','agencies','geo','pricing','partners','journal','settings','stock','ops','colis','dash'].includes(p))refresh(true);
   scrollTo(0,0);
 }
 function selectOrder(id){state.sel=id;state.selData=null;state.page='orders';render();api('orders/'+id).then(d=>{if(state.sel===id){state.selData=d;render();}}).catch(e=>toast(e.message,'err'));}
 
-const NAV_ICON={dash:'home',map:'map',orders:'list',colis:'boxes',ops:'zap',stock:'warehouse',brd:'file',drivers:'scooter',shops:'store',agencies:'building',cash:'wallet',stats:'chart',claims:'chat',journal:'shield',settings:'settings',fleet:'scooter'};
-const NAV_GROUPS=[[['Pilotage','القيادة'],['dash','map']],[['Opérations','العمليات'],['orders','colis','ops','stock','brd']],[['Réseau','الشبكة'],['drivers','shops','agencies']],
+const NAV_ICON={dash:'home',map:'map',orders:'list',colis:'boxes',ops:'zap',smart:'sparkle',stock:'warehouse',brd:'file',drivers:'scooter',shops:'store',agencies:'building',cash:'wallet',stats:'chart',claims:'chat',journal:'shield',settings:'settings',fleet:'scooter'};
+const NAV_GROUPS=[[['Pilotage','القيادة'],['dash','map']],[['Opérations','العمليات'],['orders','colis','ops','smart','stock','brd']],[['Réseau','الشبكة'],['drivers','shops','agencies']],
   [['Finance & analyse','المالية والتحليل'],['cash','stats']],[['Support','الدعم'],['claims','journal','settings']]];
 function tplNav(){
   const Lx=L(),d=state.data,dir=state.prefs.dir,li=lang()==='ar'?1:0;
@@ -399,24 +402,48 @@ const ring=(pct,size=132)=>{const r=size/2-9,c=2*Math.PI*r,v=Math.max(0,Math.min
 const qaTile=(icon,label,sub,fn,main,attr='')=>`<button class="qa${main?' qa-main':''}" ${on(fn)} ${attr} style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;min-height:112px;border-radius:18px;cursor:pointer;text-align:start;min-width:0;${main?'background:linear-gradient(135deg,#F28C00,#E07F00);color:#171717;border:none;box-shadow:0 10px 24px rgba(242,140,0,.35)':'background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.12)'}">
   <span style="width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;${main?'background:#171717;color:#F28C00':'background:rgba(242,140,0,.16);color:#F28C00'}">${ico(icon,22)}</span>
   <b style="font-size:15px;line-height:1.2">${esc(label)}</b>${sub?`<span style="font-size:12px;opacity:.75;margin-top:-6px">${esc(sub)}</span>`:''}</button>`;
+/* home hero (prototype): brand + agency, notifications, greeting, search + scan */
 function tplDashHero(){
-  const Lx=L(),d=state.data,k=d.kpis,u=state.session.user;
-  const nWait=d.orders.filter(o=>o.status==='attente').length,pct=k.today?Math.round(k.delivered/k.today*100):0;
-  return `<section class="hero" data-hero style="padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 28px;align-items:center">
-    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-      <div style="display:flex;align-items:center;gap:14px">${brandLogo(58,16)}<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
-        <span style="font-size:12.5px;color:#BDBDBD;text-transform:capitalize">${esc(longDate())} · <span style="color:#F28C00;font-weight:700">${esc(scopeName())}</span></span>
-        <b style="font-family:var(--disp);font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1.1">${esc(Lx.heroHi)} ${esc(firstName(u.name))} 👋</b></div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
-        ${qaTile('scan',Lx.qaScan,Lx.qaScanSub,()=>openScanner(),true,'data-qa="scan"')}
-        ${qaTile('plus',Lx.newParcel,Lx.qaNewSub,newParcel,false,'data-qa="new"')}
-        ${qaTile('route',Lx.qaAssign,nWait?nWait+' '+Lx.qaWaiting:Lx.qaNothing,()=>{state.filter='attente';goPage('orders');},false,'data-qa="assign"')}
-        ${qaTile('file',Lx.qaBrd,Lx.qaBrdSub,()=>goPage('brd'),false,'data-qa="brd"')}
-      </div></div>
-    <div class="hide-sm" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
-      <div style="position:relative;width:150px;height:150px">${ring(pct,150)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-family:var(--disp);font-size:34px;letter-spacing:-.03em">${pct}<span style="font-size:18px">%</span></b><span style="font-size:11.5px;color:#BDBDBD">${k.delivered} / ${k.today} ${esc(Lx.qaDelivered)}</span></div></div>
-      <span style="font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:.06em;text-transform:uppercase">${esc(Lx.qaRate)}</span></div>
-  </section>`;
+  const Lx=L(),u=state.session.user,h=new Date().getHours();
+  const hi=h<5||h>=18?Lx.goodEvening:Lx.goodMorning;
+  const agency=role()==='admin'?`<select class="fld" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;state.smart=null;state.dlv=null;refresh();},'agf')} aria-label="${esc(Lx.agencyLbl)}" style="min-height:0;padding:0;border:0;background:transparent;color:#B9BCC4;font-size:12.5px;width:auto;max-width:200px;box-shadow:none">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''} style="color:#171717">${esc(l)}</option>`)}</select>`:`<span style="font-size:12.5px;color:#B9BCC4">${esc(scopeName())}</span>`;
+  return `<header class="phead home no-print" data-hero>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">${brandLogo(44,12)}
+        <div style="display:flex;flex-direction:column;min-width:0"><span style="font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.04em;white-space:nowrap">${esc(BRAND.name)} <span style="color:var(--orange)">DELIVERY</span></span>${agency}</div></div>
+      <div class="hero-ico" style="display:flex;gap:8px;align-items:center">${tplTaskBadge()}${tplBell()}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span class="hi">${esc(hi)},</span><h1 class="name">${esc(firstName(u.name))}</h1><span class="hi" style="font-size:12.5px;text-transform:capitalize">${esc(longDate())}</span></div>
+    <div style="display:flex;gap:8px;align-items:center" class="ph-tools">${tplSearchBox()}<button class="icbtn or" style="width:48px;height:48px" ${on(()=>openScanner())} aria-label="${esc(Lx.scanBtn)}" data-qa="scan">${ico('scan',20)}</button></div>
+  </header>`;
+}
+/* parcel flow card (overlaps the hero), round quick actions and the two headline numbers */
+const FLOW=[['wait',['cree','attente','en_agence','arrive','transit','reporte'],'#F5B544'],['run',['affecte','accepte','ramasse','livraison','sur_place'],'#F28C00'],['done',['livre'],'#12B76A'],['ko',['absent','refuse','numero_incorrect','adresse_incorrecte','endommage','perdu','retour','retour_agence','restitue'],'#D92D20']];
+function tplDashHome(){
+  const Lx=L(),d=state.data,u=Lx.tnd,orders=d.orders.filter(o=>o.status!=='annule');
+  const parts=FLOW.map(([k,sts,c])=>({k,c,n:orders.filter(o=>sts.includes(o.status)).length})),tot=parts.reduce((t,x)=>t+x.n,0);
+  const lbl={wait:Lx.flowWait,run:Lx.flowRun,done:Lx.flowDone,ko:Lx.flowKo};
+  const flow=`<div class="overlap" style="${CARD};border:0;padding:18px;box-shadow:0 12px 32px rgba(23,23,23,.10);display:flex;flex-direction:column;gap:14px" data-flow>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:15px">${esc(Lx.flowTitle)}</b><span style="font-size:12px;color:var(--mute)">${tot} ${esc(Lx.flowTotal)}</span></div>
+    <div style="display:flex;height:10px;border-radius:6px;overflow:hidden;gap:3px;background:var(--surface2)">${tot?each(parts.filter(x=>x.n),x=>`<div title="${esc(lbl[x.k]+' : '+x.n)}" style="flex:${x.n};background:${x.c}"></div>`):''}</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${each(parts,x=>`<button ${on(()=>{state.filter=x.k==='wait'?'attente':x.k==='run'?'livraison':x.k==='done'?'livre':'exc';goPage('orders');})} style="border:0;background:none;padding:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;text-align:start"><span style="width:10px;height:10px;border-radius:3px;background:${x.c};flex-shrink:0"></span>${esc(lbl[x.k])} · <b>${x.n}</b></button>`)}</div>
+  </div>`;
+  const nWait=d.orders.filter(o=>o.status==='attente').length;
+  const q=(icon,label,fn,bg,fg,attr='')=>`<button class="qround" ${on(fn)} ${attr}><span style="background:${bg};color:${fg}">${ico(icon,24)}</span><span>${esc(label)}</span></button>`;
+  const quick=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px 10px;padding-top:6px" data-quick>
+    ${q('plus',Lx.newParcel,newParcel,'var(--orange)','#171717','data-qa="new"')}
+    ${q('scan',Lx.scanBtn,()=>openScanner(),'#171717','var(--orange)')}
+    ${q('file',Lx.brd,()=>goPage('brd'),'var(--surface)','var(--ink)','data-qa="brd"')}
+    ${q('wallet',Lx.cash,()=>goPage('cash'),'var(--surface)','var(--ink)')}
+    ${q('route',Lx.qaAssignShort+(nWait?' ('+nWait+')':''),()=>{state.filter='attente';goPage('orders');},'var(--surface)','var(--ink)','data-qa="assign"')}
+    ${q('sparkle',Lx.smart,()=>goPage('smart'),'var(--surface)','var(--ink)','data-qa="smart"')}
+  </div>`;
+  const drivers=d.drivers.filter(x=>x.active),activeN=drivers.filter(x=>['dispo','livraison'].includes(x.status)).length;
+  const pair=`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <button ${on(()=>goPage('cash'))} style="border:0;text-align:start;cursor:pointer;background:#171717;color:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:96px"><span style="font-size:12.5px;color:#B9BCC4">${esc(Lx.cashBalance)}</span><b style="font-family:var(--disp);font-size:clamp(20px,6.4vw,30px);line-height:1;font-weight:600;white-space:nowrap">${esc((Number(d.cash?.balance)||0).toLocaleString('fr-FR',{maximumFractionDigits:3}))} <span style="font-size:15px;color:var(--orange)">${esc(u)}</span></b></button>
+    <button ${on(()=>goPage('drivers'))} style="${CARD};border:0;text-align:start;cursor:pointer;color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:96px"><span style="font-size:12.5px;color:var(--mute)">${esc(Lx.driversActive)}</span><b style="font-family:var(--disp);font-size:30px;line-height:1;font-weight:600">${activeN}<span style="font-size:15px;color:var(--mute)"> / ${drivers.length}</span></b></button>
+  </div>`;
+  return flow+quick+pair+(typeof tplSmartTeaser==='function'?tplSmartTeaser():'');
 }
 function tplDash(){
   const Lx=L(),d=state.data,k=d.kpis,li=lang()==='ar'?1:0,u=Lx.tnd;
@@ -722,27 +749,71 @@ function tplShops(){
 const PAGE_SUB={dash:['Vue d’ensemble de l’activité de l’agence','نظرة عامة على النشاط'],map:['Livreurs et colis en temps réel','الموزعون والطرود مباشرة'],orders:['Commandes du jour, affectation et suivi','طلبات اليوم والإسناد'],
   colis:['Tous les colis, filtres avancés et actions groupées','كل الطرود مع المرشحات'],ops:['Problèmes, rendez-vous, tâches et colis à risque','المشاكل والمهام'],stock:['Entrées, stock présent, transferts et inventaires','المخزون والتحويلات'],
   brd:['Documents de mouvement et de règlement','وثائق الحركة والتسوية'],drivers:['Équipe, performance, missions et caisse des livreurs','الفريق والأداء'],shops:['Expéditeurs de l’agence','متاجر الوكالة'],
-  agencies:['Réseau d’agences','شبكة الوكالات'],cash:['Mouvements, versements et clôture du jour','الحركات والإقفال'],stats:['Indicateurs et performance','المؤشرات والأداء'],
+  agencies:['Réseau d’agences','شبكة الوكالات'],cash:['Mouvements, versements et clôture du jour','الحركات والإقفال'],stats:['Indicateurs et performance','المؤشرات والأداء'],smart:['Ordre de livraison conseillé d’après l’historique','ترتيب التوصيل المقترح حسب السجل'],
   claims:['Service client','خدمة الحرفاء'],journal:['Traçabilité de toutes les actions','تتبع كل العمليات'],settings:['Comptes, tarifs, villes et API','الحسابات والتعريفات']};
 function tplAdmin(){
   const Lx=L(),p=state.page;
   if(!state.data)return `<div style="padding:40px;text-align:center;color:var(--mute)"><span class="spin"></span></div>`;
-  const page=({dash:tplDash,map:tplMap,orders:tplOrders,stock:tplStock,ops:tplOps,colis:tplParcels,brd:tplBrd,drivers:tplDrivers,shops:tplShops,cash:tplCash,stats:tplStats,claims:tplClaims,settings:tplSettings,accounts:tplAccounts,agencies:tplAgencies,geo:tplGeo,pricing:tplPricing,partners:tplPartners,journal:tplJournal}[p]||tplDash)();
+  const page=({dash:tplDash,map:tplMap,orders:tplOrders,stock:tplStock,ops:tplOps,colis:tplParcels,brd:tplBrd,drivers:tplDrivers,shops:tplShops,cash:tplCash,stats:tplStats,claims:tplClaims,settings:tplSettings,accounts:tplAccounts,agencies:tplAgencies,geo:tplGeo,pricing:tplPricing,partners:tplPartners,journal:tplJournal,smart:tplSmart}[p]||tplDash)();
   const dir=state.prefs.dir;
   return `<div class="shell" style="display:flex;flex-direction:${dir==='b'?'column':'row'};flex:1;min-height:0">
     ${tplNav()}
     <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-      <div class="hdr no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 28px 6px;background:var(--hdr);color:var(--hdrInk)">
-        <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:12px"><span class="hide-sm" style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#171717;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(242,140,0,.3)">${ico(NAV_ICON[p]||'dot',23)}</span>
-          <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><h1 style="margin:0;font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:-0.025em">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="hide-sm" style="font-size:12.5px;color:var(--mute)">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div></div>
-        ${when(role()==='admin',()=>`<select class="fld no-print" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;refresh();},'agf')} style="max-width:220px;background:var(--surface)" aria-label="${esc(Lx.agencyLbl)}">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''}>${esc(l)}</option>`)}</select>`)}
-        ${tplSearchBox()}
-        ${when(p!=='dash',()=>`<button ${on(()=>openScanner())} style="${BTN_GHOST};padding:9px 14px;white-space:nowrap">${ico('scan',17)}<span class="hide-sm">${esc(Lx.scanBtn)}</span></button>
-        <button ${on(newParcel)} style="${BTN_PRIMARY};padding:9px 16px;white-space:nowrap">${ico('plus',17)}${esc(Lx.newParcel)}</button>`)}
-      </div>
-      <div class="pg" style="padding:16px 28px 32px;display:flex;flex-direction:column;gap:var(--gap)">${page}</div>
+      ${p==='dash'?tplDashHero():tplPageHead(p)}
+      <div class="pg staff-pg" style="padding:16px 28px 32px;display:flex;flex-direction:column;gap:var(--gap)">${page}</div>
     </div>
-  </div>`;
+  </div>${tplTabbar()}${tplMoreSheet()}`;
+}
+/* black page header (prototype): back · agency · actions, big title, subtitle, search */
+function tplPageHead(p){
+  const Lx=L();
+  const agencySel=when(role()==='admin',()=>`<select class="fld no-print" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;state.smart=null;state.dlv=null;refresh();},'agf')} style="max-width:220px" aria-label="${esc(Lx.agencyLbl)}">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''}>${esc(l)}</option>`)}</select>`);
+  return `<header class="phead no-print" data-phead>
+    <div class="ph-top">
+      <button class="icbtn ph-back" ${on(()=>state.sel?(state.sel=null,state.selData=null,render()):goPage('dash'))} aria-label="${esc(Lx.backK)}">${ico(lang()==='ar'?'arrowRight':'arrowLeft',20)}</button>
+      <span class="ph-ctx">${esc(scopeName())}</span>
+      <div style="display:flex;gap:8px"><button class="icbtn" ${on(()=>openScanner())} aria-label="${esc(Lx.scanBtn)}" title="${esc(Lx.scanBtn)}">${ico('scan',20)}</button><button class="icbtn or" ${on(newParcel)} aria-label="${esc(Lx.newParcel)}" title="${esc(Lx.newParcel)}">${ico('plus',20)}</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px"><h1 class="ph-title">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="ph-sub">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div>
+    <div class="ph-tools">${agencySel}${tplSearchBox()}</div>
+  </header>`;
+}
+/* mobile bottom tab bar (staff): Accueil · Colis · Scanner · Carte · Plus */
+function tplTabbar(){
+  const Lx=L(),p=state.page,more=!['dash','orders','map'].includes(p);
+  const t=(k,icon,label,fn,onn)=>`<button class="${onn?'on':''}" ${on(fn)} data-tab="${k}" ${onn?'aria-current="page"':''}>${ico(icon,22)}<span>${esc(label)}</span></button>`;
+  return `<nav class="tabbar no-print" aria-label="${esc(Lx.menuK)}">
+    ${t('dash','home',Lx.tabHome,()=>goPage('dash'),p==='dash')}${t('orders','boxes',Lx.parcelsTotal,()=>goPage('orders'),p==='orders')}
+    <button ${on(()=>openScanner())} data-tab="scan" aria-label="${esc(Lx.scanBtn)}"><span class="fab">${ico('scan',24)}</span></button>
+    ${t('map','map',Lx.tabMap,()=>goPage('map'),p==='map')}${t('more','menu',Lx.moreK,()=>{state.moreOpen=true;render();},more||state.moreOpen)}
+  </nav>`;
+}
+/* « Plus » sheet: every page of the menu + language, theme, guide, install, logout */
+function tplMoreSheet(){
+  if(!state.moreOpen)return '';
+  const Lx=L(),li=lang()==='ar'?1:0,u=state.session.user,close=()=>{state.moreOpen=false;render();};
+  const go=k=>()=>{state.moreOpen=false;goPage(k);};
+  const items=navFor().map(([k])=>k);
+  const tile=k=>`<button class="qround" ${on(go(k))} data-more="${k}"><span style="background:${state.page===k?'var(--orange)':'var(--surface)'};color:${state.page===k?'#171717':'var(--ink)'}">${ico(NAV_ICON[k]||'dot',22)}</span><span>${esc(Lx[k])}</span></button>`;
+  const row=(icon,label,fn,attr='')=>`<button ${on(fn)} ${attr} style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;text-align:start"><span style="color:var(--of);display:inline-flex">${ico(icon,19)}</span><span style="flex:1">${esc(label)}</span></button>`;
+  return `<div class="sheet-bg no-print" ${on(e=>{if(e.target.classList.contains('sheet-bg'))close();})} data-more-sheet>
+    <div class="sheet" role="dialog" aria-label="${esc(Lx.moreK)}">
+      <div style="width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:4px 4px 8px">
+        <span style="width:48px;height:48px;border-radius:50%;background:var(--orange);color:#171717;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px">${esc(initials(u.name))}</span>
+        <div style="flex:1;display:flex;flex-direction:column;min-width:0"><b style="font-size:16px">${esc(u.name)}</b><span style="font-size:12.5px;color:var(--mute)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)} · ${esc(scopeName())}</span></div>
+        <button class="icbtn" style="background:var(--surface);border-color:var(--line);color:var(--ink)" ${on(close)} aria-label="${esc(Lx.close)}">${ico('x',18)}</button></div>
+      ${each(NAV_GROUPS,([gl,keys])=>{const ks=keys.filter(k=>items.includes(k));return ks.length?`<div class="sec-t">${esc(gl[li])}</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px">${each(ks,tile)}</div>`:'';})}
+      <div class="sec-t">${esc(Lx.displayK)}</div>
+      <div style="${CARD};padding:6px 0;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 16px"><span style="flex:1;font-weight:600">${esc(Lx.langK)}</span>
+          <div style="display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:12px">${each([['fr','Français'],['ar','عربي']],([k,l])=>`<button ${on(()=>setPref({lang:k}))} data-more-lang="${k}" style="border:0;border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer;background:${lang()===k?'var(--surface)':'transparent'};color:var(--ink);box-shadow:${lang()===k?'var(--shadow)':'none'}">${l}</button>`)}</div></div>
+        ${row(state.prefs.theme==='dark'?'sun':'moon',state.prefs.theme==='dark'?Lx.light:Lx.dark,()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}),'data-more-theme')}
+        ${row('help',Lx.guideBtn,()=>{state.moreOpen=false;openGuide();})}
+        ${when(installEvt,()=>row('download',Lx.install,()=>{state.moreOpen=false;doInstall();}))}
+        ${row('power',Lx.logout,()=>{state.moreOpen=false;logout();},'data-more-logout')}
+      </div>
+    </div></div>`;
 }
 
 /* =========================================================
@@ -1033,7 +1104,7 @@ function render(){
     ${tplTopBar()}${main}${tplModal()}
     ${when(state.toast,`<div class="toast no-print" role="status" style="background:${state.toast?.kind==='err'?'var(--rb)':'var(--gb)'};color:${state.toast?.kind==='err'?'var(--rf)':'var(--gf)'}">${esc(state.toast?.msg)}</div>`)}
   </div>`;
-  document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='dark'?'#0d1426':'#1b2a4e';
+  document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='dark'?'#0A0A0A':'#171717';
   if(fk){const el=root.querySelector(`[data-k="${fk}"]`);if(el&&el.type!=='file'){el.focus({preventScroll:true});if(caret!=null&&el.setSelectionRange)try{el.setSelectionRange(caret,caret);}catch{}}}
   mountMaps();mountSignature();
 }

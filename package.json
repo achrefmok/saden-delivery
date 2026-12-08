@@ -16,7 +16,8 @@
     "test:ops": "node scripts/test-ops.js",
     "test:shop": "node scripts/test-shop.js",
     "test:fleet": "node scripts/test-fleet.js",
-    "test:refs": "node scripts/test-refs.js"
+    "test:refs": "node scripts/test-refs.js",
+    "test:insights": "node scripts/test-insights.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
