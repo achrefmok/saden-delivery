@@ -17,7 +17,9 @@ reviews:['avis','تقييم'],claimsN:['réclamations','شكاوى'],rating:['No
 income:['Recettes du jour','مداخيل اليوم'],expenses:['Dépenses du jour','مصاريف اليوم'],balance:['Solde caisse','رصيد الخزينة'],toPay:['À reverser aux boutiques','مستحقات المتاجر'],split:['Répartition des encaissements du jour','توزيع مبالغ اليوم'],sClient:['Part boutiques','حصة المتاجر'],sSaden:['Revenu Saden','عائدات سادن'],sDriver:['Part livreurs','حصة الموزعين'],movements:['Mouvements du jour','حركات اليوم'],
 volume:['Livraisons','التوصيلات'],byZone:['Taux de réussite par zone','نسبة النجاح حسب المنطقة'],topDrivers:['Meilleurs livreurs','أفضل الموزعين'],
 claimRule:["Les évaluations sont liées à une livraison réelle et ne peuvent être ni modifiées ni supprimées par le livreur. Cliquez sur un statut pour faire avancer la réclamation.",'التقييمات مرتبطة بعملية توصيل حقيقية ولا يمكن للموزع تعديلها أو حذفها. اضغط على الحالة لتقدّم الشكوى.'],
-hello:['Bonjour','مرحبا'],gpsShare:['Position partagée pendant le service','مشاركة الموقع أثناء العمل'],gpsOff:['GPS indisponible — activez la localisation','GPS غير متاح — فعّل تحديد الموقع'],missions:['Livraisons du jour','توصيلات اليوم'],toDeliver:['À livrer','للتوصيل'],done:['Terminées','منجزة'],toCollect:['À encaisser','للتحصيل'],
+goodMorning:['Bonjour','صباح الخير'],goodEvening:['Bonsoir','مساء الخير'],flowTitle:['Flux des colis','حركة الطرود'],flowTotal:['colis au total','طرد في المجموع'],flowWait:['En attente','في الانتظار'],flowRun:['En cours','قيد التوصيل'],flowDone:['Livrés','مسلّمة'],flowKo:['Problèmes / retours','مشاكل / إرجاع'],
+cashBalance:['Caisse · solde','الصندوق · الرصيد'],driversActive:['Livreurs actifs','الموزعون النشطون'],backK:['Retour','رجوع'],menuK:['Menu principal','القائمة الرئيسية'],moreK:['Plus','المزيد'],displayK:['Affichage & compte','العرض والحساب'],langK:['Langue','اللغة'],smart:['Priorités','الأولويات'],tabHome:['Accueil','الرئيسية'],tabMap:['Carte','الخريطة'],qaAssignShort:['Affecter','إسناد'],
+hello:['Bonjour','مرحبا'],heroHi:['Bonjour','مرحبا'],qaScan:['Scanner un colis','مسح طرد'],qaScanSub:['Caméra ou douchette','كاميرا أو قارئ'],qaNewSub:['Saisie rapide','إدخال سريع'],qaAssign:['Affecter aux livreurs','إسناد للموزعين'],qaWaiting:['en attente','في الانتظار'],qaNothing:['Rien en attente','لا شيء في الانتظار'],qaBrd:['Bordereaux','البوليصات'],qaBrdSub:['Expédition, retour, solde','إرسال، إرجاع، تسوية'],qaDelivered:['livrés','مسلّمة'],qaRate:['Livraison du jour','توصيل اليوم'],gpsShare:['Position partagée pendant le service','مشاركة الموقع أثناء العمل'],gpsOff:['GPS indisponible — activez la localisation','GPS غير متاح — فعّل تحديد الموقع'],missions:['Livraisons du jour','توصيلات اليوم'],toDeliver:['À livrer','للتوصيل'],done:['Terminées','منجزة'],toCollect:['À encaisser','للتحصيل'],
 navigate:['Naviguer','الملاحة'],call:['Appeler','اتصال'],accept:['Accepter','قبول'],route:['En route','في الطريق'],arrived:['Arrivé','وصلت'],delivered:['Livré','تم التسليم'],absent:['Client absent','الحريف غائب'],refused:['Refusé','مرفوض'],postponed:['Reporté','مؤجل'],
 problem:['Un problème ?','هل هناك مشكلة؟'],proof:['Preuve de livraison','إثبات التسليم'],otp:['Code OTP','رمز التحقق'],photo:['Photo','صورة'],sign:['Signature','توقيع'],confirm:['Confirmer la livraison','تأكيد التسليم'],collect:['Montant encaissé','المبلغ المحصل'],deliveredOk:['Livraison confirmée','تم تأكيد التسليم'],nextMission:['Livraison suivante','التوصيل التالي'],otpHint:['Demandez au client le code affiché sur sa page de suivi.','اطلب من الحريف الرمز الظاهر في صفحة التتبع.'],
 photoHint:['[ toucher pour ouvrir la caméra ]','[ اضغط لفتح الكاميرا ]'],signHint:['Faites signer le client dans le cadre','اطلب من الحريف التوقيع داخل الإطار'],clear:['Effacer','مسح'],
@@ -68,7 +70,7 @@ let HANDLERS=[];
 const on=fn=>{HANDLERS.push(fn);return `data-h="${HANDLERS.length-1}"`;};
 const onInput=(fn,key)=>{HANDLERS.push(fn);return `data-i="${HANDLERS.length-1}" data-k="${key}"`;};
 const badge=t=>({display:'inline-flex',alignItems:'center',gap:5,padding:'3px 10px',borderRadius:999,fontSize:11.5,fontWeight:700,letterSpacing:'.01em',whiteSpace:'nowrap',background:`var(--${t}b)`,color:`var(--${t}f)`,border:'none'});
-const DOT={g:'oklch(0.66 0.15 150)',o:'var(--orange)',w:'oklch(0.78 0.14 85)',n:'oklch(0.62 0.02 262)',i:'oklch(0.6 0.13 262)',r:'oklch(0.62 0.18 25)'};
+const DOT={g:'oklch(0.66 0.15 150)',o:'var(--orange)',w:'oklch(0.78 0.14 85)',n:'oklch(0.62 0 0)',i:'oklch(0.6 0.13 262)',r:'oklch(0.62 0.18 25)'};
 const MAPC={g:'#3ea86a',o:'#ee8a3a',w:'#d9ad3c',n:'#8d94a5',i:'#5d7fd0',r:'#df5a4e',navy:'#22346b'};
 const dot=(t,s=10)=>({width:s,height:s,borderRadius:'50%',background:DOT[t],flexShrink:0,marginTop:s<12?5:0,display:'inline-block'});
 const fmt=(n,u)=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3})+(u?' '+u:'');
@@ -236,20 +238,21 @@ function compressImage(file,max=1024,quality=0.7){return new Promise((res,rej)=>
    ========================================================= */
 let _L=null;const L=()=>_L;
 const CARD='background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)';
-const BTN_PRIMARY='padding:10px 16px;min-height:42px;border-radius:var(--rs);border:none;background:linear-gradient(135deg,var(--orange),var(--orange2));color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px oklch(0.7 0.18 47 / .25)';
-const BTN_GHOST='padding:9px 14px;min-height:40px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;--bg-ghost:1';
-const seg=on=>({whiteSpace:'nowrap',padding:'6px 11px',borderRadius:8,border:'none',cursor:'pointer',fontSize:12.5,fontWeight:700,display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--orange)':'transparent',color:on?'#fff':'oklch(0.86 0.02 262)'});
-const chip=on=>({whiteSpace:'nowrap',padding:'7px 14px',borderRadius:999,border:on?'1px solid transparent':'1px solid var(--line)',cursor:'pointer',fontWeight:650,fontSize:13,background:on?'var(--chipOn)':'var(--surface)',color:on?'#fff':'var(--ink)',boxShadow:on?'0 4px 12px oklch(0.22 0.05 268 / .25)':'none'});
-const pill=on=>({padding:'5px 11px',borderRadius:999,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,background:on?'var(--navy)':'transparent',color:on?'oklch(0.98 0.005 262)':'var(--mute)'});
+const BTN_PRIMARY='padding:10px 18px;min-height:44px;border-radius:var(--rs);border:none;background:var(--orange);color:var(--onOrange);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(242,140,0,.28);--bg-primary:var(--orange2)';
+const BTN_GHOST='padding:9px 16px;min-height:44px;border-radius:var(--rs);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;--bg-ghost:1';
+const seg=on=>({whiteSpace:'nowrap',padding:'6px 11px',borderRadius:8,border:'none',cursor:'pointer',fontSize:12.5,fontWeight:700,display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--orange)':'transparent',color:on?'var(--onOrange)':'oklch(0.86 0 0)'});
+const chip=on=>({whiteSpace:'nowrap',padding:'7px 14px',borderRadius:999,border:on?'1px solid transparent':'1px solid var(--line)',cursor:'pointer',fontWeight:650,fontSize:13,background:on?'var(--chipOn)':'var(--surface)',color:on?'var(--surface)':'var(--ink)',boxShadow:on?'0 4px 12px rgba(23,23,23,.2)':'none'});
+const pill=on=>({padding:'5px 11px',borderRadius:999,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,background:on?'var(--navy)':'transparent',color:on?'oklch(0.98 0 0)':'var(--mute)'});
 const segGroup=(list,cls='')=>`<div class="${cls}" style="display:flex;gap:2px;background:oklch(1 0 0 / .07);padding:3px;border-radius:10px;border:1px solid oklch(1 0 0 / .08)">${each(list,v=>`<button ${on(v.go)} style="${css(v.st)}">${esc(v.label)}</button>`)}</div>`;
 /* statistic card: icon tile (tone o / g / i / r / w / n), label, value, optional sub line */
 const KPI_ICON=[[/livr|deliver|سُلّم|مسلم/i,'checkCircle','g'],[/retour|return|مرتجع/i,'undo','w'],[/livreur|driver|موزع/i,'scooter','i'],[/encaiss|cod|caisse|solde|montant|revenu|cash|net|tnd|dt\b|reverser|versé/i,'wallet','o'],[/stock|entrep/i,'warehouse','i'],
   [/problème|incident|anomal|manq|مشك/i,'alert','r'],[/tâche|task/i,'checkCircle','i'],[/taux|rate|%|passage|délai/i,'trend','g'],[/transfert|transit/i,'truck','i'],[/colis|commande|parcel|طرد|طلب/i,'box','o']];
 const kpiCard=(label,value,sub,icon,tone)=>{const m=KPI_ICON.find(([re])=>re.test(label));icon=icon||m?.[1]||'chart';tone=tone||m?.[2]||'n';
-  return `<div class="lift" style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:10px;min-width:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:12.5px;color:var(--mute);font-weight:600">${esc(label)}</span>
-      <span style="width:34px;height:34px;border-radius:10px;background:var(--${tone}b);color:var(--${tone}f);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico(icon,18)}</span></div>
-    <span style="font-family:var(--disp);font-size:var(--kpi);font-weight:800;line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere">${esc(value)}</span>${when(sub!=null&&sub!=='',`<span style="font-size:12px;color:var(--mute)">${esc(sub)}</span>`)}</div>`;};
+  return `<div class="lift" style="${CARD};padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;overflow:hidden">
+    <span aria-hidden="true" style="position:absolute;width:120px;height:120px;border-radius:50%;inset-inline-end:-40px;top:-50px;background:var(--${tone}b);opacity:.7"></span>
+    <div style="display:flex;align-items:center;gap:10px;position:relative"><span style="width:38px;height:38px;border-radius:12px;background:var(--${tone}b);color:var(--${tone}f);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico(icon,19)}</span>
+      <span style="font-size:12.5px;color:var(--mute);font-weight:650;line-height:1.25">${esc(label)}</span></div>
+    <span style="position:relative;font-family:var(--disp);font-size:calc(var(--kpi) + 4px);font-weight:800;line-height:1;letter-spacing:-.03em;overflow-wrap:anywhere">${esc(value)}</span>${when(sub!=null&&sub!=='',`<span style="position:relative;align-self:flex-start;font-size:11.5px;font-weight:650;color:var(--${tone}f);background:var(--${tone}b);padding:3px 9px;border-radius:999px">${esc(sub)}</span>`)}</div>`;};
 const field=(label,inner)=>`<label style="display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font-size:12px;color:var(--mute);font-weight:600">${esc(label)}</span>${inner}</label>`;
 // input that also refreshes the live price quote of an order form
 const inputQ=(key,obj,prop,attrs='')=>`<input class="fld" ${onInput(e=>{state[obj]={...state[obj],[prop]:e.target.value};requestQuote(obj);},key)} value="${esc(state[obj][prop])}" ${attrs}>`;
@@ -263,15 +266,16 @@ const mapBox=(key,h,extra='')=>`<div class="map" data-map="${key}" style="height
 function tplTopBar(){
   const Lx=L(),u=state.session?.user,r=role();
   const roleL={admin:Lx.vAdmin,manager:Lx.vManager,driver:Lx.vDriver,shop:Lx.vShop,client:Lx.vClient}[r]+(myAgency()?' · '+myAgency().name:'');
-  return `<header class="topbar no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
-  <div style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:500;font-size:13px;letter-spacing:0;color:oklch(0.8 0.02 262)">Delivery</span></div>
-  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span style="font-size:11px;color:oklch(0.78 0.03 262)">${esc(roleL)}</span></div>`)}
+  const lite=state.guide||['admin','manager','shop'].includes(r),side=!state.guide&&['admin','manager'].includes(r)&&state.prefs.dir==='a';
+  return `<header class="topbar no-print${lite?' lite':''}${side?' side':''}${!state.guide&&isStaff()?' staff':''}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
+  <div class="tb-brand" style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--orange)">DELIVERY</span></div>
+  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span class="tb-sub" style="font-size:11px;color:oklch(0.78 0 0)">${esc(roleL)}</span></div>`)}
   <div style="flex:1"></div>
   ${tplTaskBadge()}${tplBell()}
   ${when(installEvt,`<button ${on(doInstall)} style="${css(seg(true))}">${ico('download',15)}<span class="hide-sm">${esc(Lx.install)}</span></button>`)}
-  ${when(r==='admin'||r==='manager',segGroup([['a','A · Opérations'],['b','B · Aéré'],['c','C · Terrain']].map(([k,l])=>({label:l,st:seg(state.prefs.dir===k),go:()=>setPref({dir:k})})),'hide-sm'))}
-  ${segGroup([['fr','FR'],['ar','عربي']].map(([k,l])=>({label:l,st:seg(lang()===k),go:()=>setPref({lang:k})})))}
-  ${segGroup([['light','☀'],['dark','☾']].map(([k,l])=>({label:l,st:seg(state.prefs.theme===k),go:()=>setPref({theme:k})})))}
+  <button ${on(()=>state.guide?(state.guide=null,render()):openGuide())} data-guide-btn title="${esc(Lx.guideBtn)}" style="${css({...seg(!!state.guide),border:'1px solid rgba(255,255,255,.18)'})}">${ico('help',16)}<span class="hide-sm">${esc(Lx.guideBtn)}</span></button>
+  <button ${on(()=>setPref({lang:lang()==='ar'?'fr':'ar'}))} data-lang title="${esc(lang()==='ar'?'Français':'العربية')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${lang()==='ar'?'FR':'عربي'}</button>
+  <button ${on(()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}))} data-theme-btn aria-label="${esc(state.prefs.theme==='dark'?'Thème clair':'Thème sombre')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${ico(state.prefs.theme==='dark'?'sun':'moon',16)}</button>
   ${when(r,`<button ${on(()=>logout())} title="${esc(Lx.logout)}" aria-label="${esc(Lx.logout)}" style="${css({...seg(false),border:'1px solid oklch(1 0 0 / .18)',display:'flex',alignItems:'center',gap:6})}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span class="hide-sm">${esc(Lx.logout)}</span></button>`)}
 </header>
 ${when(state.offline,`<div class="no-print" style="background:var(--wb);color:var(--wf);padding:6px 18px;font-size:12.5px;font-weight:600">${esc(Lx.offlineNote)}</div>`)}`;
@@ -302,16 +306,16 @@ function tplLogin(){
       <button ${on(submitLogin)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.signIn)}</button></form>`;
   else body=`<form data-form="track" style="display:flex;flex-direction:column;gap:12px">
       <div style="color:var(--mute)">${esc(Lx.trackSub)}</div>
-      ${field(Lx.parcelNo,input('t-ref','track','ref','placeholder="SD-24187" autocapitalize="characters" style="font-family:var(--mono)" required'))}
+      ${field(Lx.parcelNo,input('t-ref','track','ref','placeholder="GAF00001" autocapitalize="characters" style="font-family:var(--mono)" required'))}
       ${field(Lx.phone,input('t-phone','track','phone','type="tel" inputmode="tel" placeholder="+216 …" required'))}
       <button ${on(submitTrack)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.trackBtn)}</button></form>`;
   const tabs=[['staff',Lx.staffTab],['track',Lx.trackTab]];
   return `<main style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
     <section class="login-hero" style="background:var(--chrome);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden">
-      <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,oklch(0.7 0.18 47 / .35),transparent 70%)"></div>
-      <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0.03 262)">${esc(Lx.tagline)}</div></div></div>
+      <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%)"></div>
+      <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0 0)">${esc(Lx.tagline)}</div></div></div>
       <div class="hero-illu" style="max-width:520px;position:relative">${illu('hero')}</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative">${each([['route',Lx.heroA],['shield',Lx.heroB],['chart',Lx.heroC]],([i,t])=>`<div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:oklch(0.85 0.02 262)"><span style="width:36px;height:36px;border-radius:10px;background:oklch(1 0 0 / .08);display:inline-flex;align-items:center;justify-content:center;color:var(--orange)">${ico(i,19)}</span>${esc(t)}</div>`)}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative">${each([['route',Lx.heroA],['shield',Lx.heroB],['chart',Lx.heroC]],([i,t])=>`<div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:oklch(0.85 0 0)"><span style="width:36px;height:36px;border-radius:10px;background:oklch(1 0 0 / .08);display:inline-flex;align-items:center;justify-content:center;color:var(--orange)">${ico(i,19)}</span>${esc(t)}</div>`)}</div>
     </section>
     <section style="display:flex;align-items:center;justify-content:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))">
     <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px">
@@ -326,6 +330,7 @@ function tplLogin(){
         </div>
         ${err}${body}
       </div>
+      <button ${on(()=>openGuide())} data-login-guide style="${BTN_GHOST};align-self:center">${ico('help',16)}${esc(Lx.guideBtn)} — comment utiliser SADEN ?</button>
     </div></section>
   </main>`;
 }
@@ -333,7 +338,7 @@ function tplLogin(){
 /* =========================================================
    ADMIN
    ========================================================= */
-const NAV=[['dash','TB'],['map','CA'],['orders','CO'],['colis','CL'],['ops','SC'],['stock','SK'],['brd','BR'],['drivers','LV'],['shops','BQ'],['agencies','AG','admin'],['cash','CS'],['stats','ST'],['claims','RC'],['journal','JR','admin'],['settings','PA']];
+const NAV=[['dash','TB'],['map','CA'],['orders','CO'],['colis','CL'],['ops','SC'],['smart','PR'],['stock','SK'],['brd','BR'],['drivers','LV'],['shops','BQ'],['agencies','AG','admin'],['cash','CS'],['stats','ST'],['claims','RC'],['journal','JR','admin'],['settings','PA']];
 /* « Paramètres » groups the configuration screens (each still follows its own permissions) */
 const SETTINGS=[['accounts'],['pricing'],['geo','admin'],['partners','admin']];
 const settingsFor=()=>SETTINGS.filter(x=>!x[1]||x[1]===role()).map(x=>x[0]);
@@ -345,46 +350,118 @@ function goPage(p){
   state.page=p;state.sel=null;state.selData=null;
   if(p!=='orders')state.q='';state.searchOpen=false;
   render();
+  if(p==='smart')state.smart=null;
   if(['stats','accounts','agencies','geo','pricing','partners','journal','settings','stock','ops','colis','dash'].includes(p))refresh(true);
   scrollTo(0,0);
 }
 function selectOrder(id){state.sel=id;state.selData=null;state.page='orders';render();api('orders/'+id).then(d=>{if(state.sel===id){state.selData=d;render();}}).catch(e=>toast(e.message,'err'));}
 
-const NAV_ICON={dash:'home',map:'map',orders:'list',colis:'boxes',ops:'zap',stock:'warehouse',brd:'file',drivers:'scooter',shops:'store',agencies:'building',cash:'wallet',stats:'chart',claims:'chat',journal:'shield',settings:'settings',fleet:'scooter'};
-const NAV_GROUPS=[[['Pilotage','القيادة'],['dash','map']],[['Opérations','العمليات'],['orders','colis','ops','stock','brd']],[['Réseau','الشبكة'],['drivers','shops','agencies']],
+const NAV_ICON={dash:'home',map:'map',orders:'list',colis:'boxes',ops:'zap',smart:'sparkle',stock:'warehouse',brd:'file',drivers:'scooter',shops:'store',agencies:'building',cash:'wallet',stats:'chart',claims:'chat',journal:'shield',settings:'settings',fleet:'scooter'};
+const NAV_GROUPS=[[['Pilotage','القيادة'],['dash','map']],[['Opérations','العمليات'],['orders','colis','ops','smart','stock','brd']],[['Réseau','الشبكة'],['drivers','shops','agencies']],
   [['Finance & analyse','المالية والتحليل'],['cash','stats']],[['Support','الدعم'],['claims','journal','settings']]];
 function tplNav(){
   const Lx=L(),d=state.data,dir=state.prefs.dir,li=lang()==='ar'?1:0;
   const nWait=d?d.orders.filter(o=>o.status==='attente').length:0,nClaim=d?d.claims.filter(c=>c.status===0).length:0;
   const items=navFor().map(([k,code])=>{const onn=state.page===k,count=k==='orders'?nWait:k==='claims'?nClaim:0;return{k,code,label:Lx[k],count,on:onn};});
-  const cnt=n=>when(n.count>0,`<span style="background:var(--orange);color:#fff;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`);
+  const cnt=n=>when(n.count>0,`<span style="background:var(--orange);color:var(--onOrange);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`);
   if(dir==='a'){
-    const btn=n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'9px 12px',border:'none',borderRadius:10,background:n.on?'linear-gradient(90deg,oklch(0.7 0.18 47 / .22),oklch(0.7 0.18 47 / .06))':'transparent',color:n.on?'#fff':'oklch(0.8 0.02 262)',fontWeight:n.on?700:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'inset 3px 0 0 var(--orange)':'none'})}"><span style="color:${n.on?'var(--orange)':'inherit'};display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${cnt(n)}</button>`;
+    const btn=n=>`<button class="navbtn${n.on?' on':''}" ${on(()=>goPage(n.k))} ${n.on?'aria-current="page"':''} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'10px 12px',border:'none',borderRadius:12,background:n.on?'linear-gradient(135deg,var(--orange),var(--orange2))':'transparent',color:n.on?'#171717':'#C9C9C9',fontWeight:n.on?800:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'0 8px 22px rgba(242,140,0,.35)':'none'})}"><span style="display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${n.on&&n.count>0?`<span style="background:#171717;color:var(--orange);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`:cnt(n)}</button>`;
     const groups=NAV_GROUPS.map(([gl,keys])=>[gl,items.filter(n=>keys.includes(n.k))]).filter(g=>g[1].length);
     const rest=items.filter(n=>!NAV_GROUPS.some(g=>g[1].includes(n.k)));
     return `<nav class="nav-side no-print" style="width:244px;flex-shrink:0;background:var(--chrome);color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid oklch(1 0 0 / .06)">
-      <div class="nav-meta" style="margin:0 4px 12px;padding:12px;border-radius:12px;background:oklch(1 0 0 / .05);border:1px solid oklch(1 0 0 / .07);display:flex;gap:10px;align-items:center">
-        <span style="width:34px;height:34px;border-radius:10px;background:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico('building',18)}</span>
-        <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:oklch(0.72 0.03 262)">${esc(Lx.agencyLbl)}</span><b style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</b></div></div>
-      ${each(groups,([gl,list])=>`<div class="nav-group" style="padding:12px 12px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.6 0.03 262)">${esc(gl[li])}</div>${each(list,btn)}`)}${each(rest,btn)}
+      <div class="nav-meta" style="margin:0 4px 14px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        ${brandLogo(76,20)}
+        <b style="font-size:17px;letter-spacing:.06em">${esc(BRAND.name)} <span style="color:var(--orange)">DELIVERY</span></b>
+        <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--orange);background:rgba(242,140,0,.12);border:1px solid rgba(242,140,0,.3);padding:4px 10px;border-radius:999px;max-width:100%"><span style="display:inline-flex">${ico('building',14)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</span></span></div>
+      ${each(groups,([gl,list])=>`<div class="nav-group" style="padding:12px 12px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.6 0 0)">${esc(gl[li])}</div>${each(list,btn)}`)}${each(rest,btn)}
       <div class="nav-meta" style="margin-top:auto;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;background:oklch(1 0 0 / .04)">
-        <span style="width:34px;height:34px;border-radius:50%;background:var(--navy2);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(initials(state.session.user.name))}</span>
-        <div style="display:flex;flex-direction:column;min-width:0"><b style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(state.session.user.name)}</b><span style="font-size:11.5px;color:oklch(0.72 0.03 262)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)}</span></div></div>
+        <span style="width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--onOrange);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(initials(state.session.user.name))}</span>
+        <div style="display:flex;flex-direction:column;min-width:0"><b style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(state.session.user.name)}</b><span style="font-size:11.5px;color:oklch(0.72 0 0)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)}</span></div></div>
     </nav>`;
   }
   if(dir==='c')return `<nav class="nav-rail no-print" style="width:92px;flex-shrink:0;background:var(--chrome);color:#fff;padding:14px 8px;display:flex;flex-direction:column;gap:4px;align-items:stretch">
     <div class="nav-logo" style="height:40px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:13px;color:var(--orange)">${esc((role()==='manager'?myAgency()?.name:agencyById(state.agencyFilter)?.name||'ALL').replace(/^Agence\s+/i,'').slice(0,3).toUpperCase())}</div>
-    ${each(items,n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',flexDirection:'column',alignItems:'center',gap:5,padding:'10px 4px',border:'none',borderRadius:12,cursor:'pointer',background:n.on?'var(--orange)':'transparent',color:n.on?'#fff':'oklch(0.82 0.02 262)',minWidth:64})}">${ico(NAV_ICON[n.k]||'dot',22)}<span style="font-size:10.5px;line-height:1.15;text-align:center;font-weight:600">${esc(n.label)}</span></button>`)}
+    ${each(items,n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',flexDirection:'column',alignItems:'center',gap:5,padding:'10px 4px',border:'none',borderRadius:12,cursor:'pointer',background:n.on?'var(--orange)':'transparent',color:n.on?'var(--onOrange)':'oklch(0.82 0 0)',minWidth:64})}">${ico(NAV_ICON[n.k]||'dot',22)}<span style="font-size:10.5px;line-height:1.15;text-align:center;font-weight:600">${esc(n.label)}</span></button>`)}
   </nav>`;
   return `<nav class="no-print" style="display:flex;align-items:center;gap:4px;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;box-shadow:var(--shadow)">
     <div style="font-weight:800;padding-inline-end:14px;white-space:nowrap;display:flex;gap:8px;align-items:center">${ico('building',17)}${esc(scopeName())}</div>
-    ${each(items,n=>`<button ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:7,padding:'8px 13px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:650,background:n.on?'var(--navy)':'transparent',color:n.on?'#fff':'var(--mute)'})}">${ico(NAV_ICON[n.k]||'dot',16)}${esc(n.label)}${cnt(n)}</button>`)}
+    ${each(items,n=>`<button ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:7,padding:'8px 13px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:650,background:n.on?'var(--chipOn)':'transparent',color:n.on?'var(--surface)':'var(--mute)'})}">${ico(NAV_ICON[n.k]||'dot',16)}${esc(n.label)}${cnt(n)}</button>`)}
   </nav>`;
 }
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 
 function driverRow(d){const t=DS[d.status]?.[2]||'n';return{...d,t,stLabel:(DS[d.status]||DS.off)[lang()==='ar'?1:0],pos:posOf(d),dist:km(posOf(d),agencyPos(agencyById(d.agency_id))||homePos())};}
 
+const newParcel=()=>setState({modal:{type:'newOrder'},oform:{...emptyOrder(),shop_id:state.oform.shop_id}});
+const longDate=()=>new Date().toLocaleDateString(lang()==='ar'?'ar-TN':'fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
+/* progress ring (0–100) for hero banners */
+const ring=(pct,size=132)=>{const r=size/2-9,c=2*Math.PI*r,v=Math.max(0,Math.min(100,pct||0));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle class="ring" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#F28C00" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}"/></svg>`;};
+/* big action tile inside a hero */
+const qaTile=(icon,label,sub,fn,main,attr='')=>`<button class="qa${main?' qa-main':''}" ${on(fn)} ${attr} style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;min-height:112px;border-radius:18px;cursor:pointer;text-align:start;min-width:0;${main?'background:linear-gradient(135deg,#F28C00,#E07F00);color:#171717;border:none;box-shadow:0 10px 24px rgba(242,140,0,.35)':'background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.12)'}">
+  <span style="width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;${main?'background:#171717;color:#F28C00':'background:rgba(242,140,0,.16);color:#F28C00'}">${ico(icon,22)}</span>
+  <b style="font-size:15px;line-height:1.2">${esc(label)}</b>${sub?`<span style="font-size:12px;opacity:.75;margin-top:-6px">${esc(sub)}</span>`:''}</button>`;
+/* home hero (prototype): brand + agency, notifications, greeting, search + scan */
+function tplDashHero(){
+  const Lx=L(),u=state.session.user,h=new Date().getHours();
+  const hi=h<5||h>=18?Lx.goodEvening:Lx.goodMorning;
+  const agency=role()==='admin'?`<select class="fld" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;state.smart=null;state.dlv=null;refresh();},'agf')} aria-label="${esc(Lx.agencyLbl)}" style="min-height:0;padding:0;border:0;background:transparent;color:#B9BCC4;font-size:12.5px;width:auto;max-width:200px;box-shadow:none">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''} style="color:#171717">${esc(l)}</option>`)}</select>`:`<span style="font-size:12.5px;color:#B9BCC4">${esc(scopeName())}</span>`;
+  return `<header class="phead home no-print" data-hero>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">${brandLogo(44,12)}
+        <div style="display:flex;flex-direction:column;min-width:0"><span style="font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.04em;white-space:nowrap">${esc(BRAND.name)} <span style="color:var(--orange)">DELIVERY</span></span>${agency}</div></div>
+      <div class="hero-ico" style="display:flex;gap:8px;align-items:center">${tplTaskBadge()}${tplBell()}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span class="hi">${esc(hi)},</span><h1 class="name">${esc(firstName(u.name))}</h1><span class="hi" style="font-size:12.5px;text-transform:capitalize">${esc(longDate())}</span></div>
+    <div style="display:flex;gap:8px;align-items:center" class="ph-tools">${tplSearchBox()}<button class="icbtn or" style="width:48px;height:48px" ${on(()=>openScanner())} aria-label="${esc(Lx.scanBtn)}" data-qa="scan">${ico('scan',20)}</button></div>
+  </header>`;
+}
+/* parcel flow card (overlaps the hero), round quick actions and the two headline numbers */
+const FLOW=[['wait',['cree','attente','en_agence','arrive','transit','reporte'],'#F5B544'],['run',['affecte','accepte','ramasse','livraison','sur_place'],'#F28C00'],['done',['livre'],'#12B76A'],['ko',['absent','refuse','numero_incorrect','adresse_incorrecte','endommage','perdu','retour','retour_agence','restitue'],'#D92D20']];
+function tplDashHome(){
+  const Lx=L(),d=state.data,u=Lx.tnd,orders=d.orders.filter(o=>o.status!=='annule');
+  const parts=FLOW.map(([k,sts,c])=>({k,c,n:orders.filter(o=>sts.includes(o.status)).length})),tot=parts.reduce((t,x)=>t+x.n,0);
+  const lbl={wait:Lx.flowWait,run:Lx.flowRun,done:Lx.flowDone,ko:Lx.flowKo};
+  const flow=`<div class="overlap" style="${CARD};border:0;padding:18px;box-shadow:0 12px 32px rgba(23,23,23,.10);display:flex;flex-direction:column;gap:14px" data-flow>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:15px">${esc(Lx.flowTitle)}</b><span style="font-size:12px;color:var(--mute)">${tot} ${esc(Lx.flowTotal)}</span></div>
+    <div style="display:flex;height:10px;border-radius:6px;overflow:hidden;gap:3px;background:var(--surface2)">${tot?each(parts.filter(x=>x.n),x=>`<div title="${esc(lbl[x.k]+' : '+x.n)}" style="flex:${x.n};background:${x.c}"></div>`):''}</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${each(parts,x=>`<button ${on(()=>{state.filter=x.k==='wait'?'attente':x.k==='run'?'livraison':x.k==='done'?'livre':'exc';goPage('orders');})} style="border:0;background:none;padding:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;text-align:start"><span style="width:10px;height:10px;border-radius:3px;background:${x.c};flex-shrink:0"></span>${esc(lbl[x.k])} · <b>${x.n}</b></button>`)}</div>
+  </div>`;
+  const nWait=d.orders.filter(o=>o.status==='attente').length;
+  const q=(icon,label,fn,bg,fg,attr='')=>`<button class="qround" ${on(fn)} ${attr}><span style="background:${bg};color:${fg}">${ico(icon,24)}</span><span>${esc(label)}</span></button>`;
+  const quick=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px 10px;padding-top:6px" data-quick>
+    ${q('plus',Lx.newParcel,newParcel,'var(--orange)','#171717','data-qa="new"')}
+    ${q('scan',Lx.scanBtn,()=>openScanner(),'#171717','var(--orange)')}
+    ${q('file',Lx.brd,()=>goPage('brd'),'var(--surface)','var(--ink)','data-qa="brd"')}
+    ${q('wallet',Lx.cash,()=>goPage('cash'),'var(--surface)','var(--ink)')}
+    ${q('route',Lx.qaAssignShort+(nWait?' ('+nWait+')':''),()=>{state.filter='attente';goPage('orders');},'var(--surface)','var(--ink)','data-qa="assign"')}
+    ${q('sparkle',Lx.smart,()=>goPage('smart'),'var(--surface)','var(--ink)','data-qa="smart"')}
+  </div>`;
+  const drivers=d.drivers.filter(x=>x.active),activeN=drivers.filter(x=>['dispo','livraison'].includes(x.status)).length;
+  const pair=`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <button ${on(()=>goPage('cash'))} style="border:0;text-align:start;cursor:pointer;background:#171717;color:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:96px"><span style="font-size:12.5px;color:#B9BCC4">${esc(Lx.cashBalance)}</span><b style="font-family:var(--disp);font-size:clamp(20px,6.4vw,30px);line-height:1;font-weight:600;white-space:nowrap">${esc((Number(d.cash?.balance)||0).toLocaleString('fr-FR',{maximumFractionDigits:3}))} <span style="font-size:15px;color:var(--orange)">${esc(u)}</span></b></button>
+    <button ${on(()=>goPage('drivers'))} style="${CARD};border:0;text-align:start;cursor:pointer;color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:96px"><span style="font-size:12.5px;color:var(--mute)">${esc(Lx.driversActive)}</span><b style="font-family:var(--disp);font-size:30px;line-height:1;font-weight:600">${activeN}<span style="font-size:15px;color:var(--mute)"> / ${drivers.length}</span></b></button>
+  </div>`;
+  return flow+quick+pair+(typeof tplSmartTeaser==='function'?tplSmartTeaser():'');
+}
+/* simplified home: alerts to act on + recent parcels (the live map stays in « Carte live ») */
+function tplDashEssentials(){
+  const Lx=L(),d=state.data,li=lang()==='ar'?1:0;
+  const nWait=d.orders.filter(o=>o.status==='attente').length;
+  const alerts=[
+    ...d.orders.filter(o=>o.status==='absent'&&isToday(o.updated_at)).map(o=>['r',li?`${o.ref} — الحريف غائب، يجب برمجة محاولة ثانية`:`${o.ref} — client absent, nouvelle tentative à planifier`,()=>selectOrder(o.id)]),
+    ...d.manifests.filter(m=>m.stage===0).map(m=>['o',li?`${m.ref} — غير مؤكد`:`${m.ref} — bordereau non validé`,()=>selectBrd(m.id,m.type)]),
+    ...(nWait?[['i',li?`${nWait} طلبات في انتظار الإسناد`:`${nWait} commande(s) en attente d’affectation`,()=>{state.filter='attente';goPage('orders');}]]:[]),
+  ].slice(0,4);
+  const head=(t,fn)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><b style="font-family:var(--disp);font-size:18px">${esc(t)}</b>${fn?`<button ${on(fn)} style="background:none;border:none;color:var(--of);font-weight:700;cursor:pointer">${esc(Lx.seeAll)}</button>`:''}</div>`;
+  const al=alerts.length?head(Lx.alerts)+`<div style="display:flex;flex-direction:column;gap:8px" data-dash-alerts>${each(alerts,a=>`<button ${on(a[2])} style="${CARD};border:0;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;color:var(--ink);text-align:start"><span style="${css(dot(a[0]))};margin-top:0"></span><span style="flex:1;line-height:1.4">${esc(a[1])}</span><span style="color:var(--mute)">${ico(li?'arrowLeft':'arrowRight',16)}</span></button>`)}</div>`:'';
+  const rec=d.orders.slice(0,5);
+  return al+head(Lx.recent,()=>goPage('orders'))+(rec.length?`<div style="display:flex;flex-direction:column;gap:8px" data-dash-recent>${each(rec,o=>`<button ${on(()=>selectOrder(o.id))} style="${CARD};border:0;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;color:var(--ink);text-align:start;min-width:0">
+      <span style="width:38px;height:38px;border-radius:50%;background:var(--accentSoft);color:var(--of);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">${esc(initials(o.client_name))}</span>
+      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span style="font-family:var(--mono);font-size:12px">${esc(o.ref)}</span> · ${esc(o.client_name)}</span><span style="font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.shop_name||Lx.agencyLbl)} · ${esc(ago(o.created_at))}</span></span>
+      <span style="${css(stB(o.status))}">${esc(stL(o.status))}</span></button>`)}</div>`:empty());
+}
 function tplDash(){
   const Lx=L(),d=state.data,k=d.kpis,li=lang()==='ar'?1:0,u=Lx.tnd;
   const drivers=d.drivers.filter(x=>x.active).map(driverRow);
@@ -499,7 +576,7 @@ function tplOrderDetail(){
           <span style="font-size:12px;color:var(--mute)">${esc(kmL(x.km))} · ${esc(x.zone_name||'—')} · ${x.active_count} ${esc(Lx.inProgress)} · ${esc((DS[x.status]||DS.off)[li])}${x.vehicle?' · '+esc(x.vehicle):''}</span>
           <span style="font-size:11px;color:var(--mute)" title="${esc(Object.entries(x.breakdown).map(([k,v])=>BK[k]+' '+(v>0?'+':'')+v).join(' · '))}">${esc(Lx.score)} <b style="color:var(--ink)">${x.score}</b> · ${esc(Object.entries(x.breakdown).filter(([,v])=>v).map(([k,v])=>BK[k]+' '+(v>0?'+':'')+v).join(' · '))}</span></div>
         <button ${on(assign(x))} style="padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer">${esc(Lx.assignBtn)}</button></div>`):empty()}
-      ${when(state.amode==='auto'&&best,`<button ${on(assign(best))} style="padding:11px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0.005 262);font-weight:700;cursor:pointer">${spin()}${esc(Lx.autoAssignBtn)}</button>`)}
+      ${when(state.amode==='auto'&&best,`<button ${on(assign(best))} style="padding:11px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0 0);font-weight:700;cursor:pointer">${spin()}${esc(Lx.autoAssignBtn)}</button>`)}
     </div>`)}
     <div style="padding:var(--pad);display:flex;flex-direction:column">
       <b style="margin-bottom:10px">${esc(Lx.history)}</b>
@@ -548,7 +625,7 @@ function tplDrivers(){
   return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:var(--gap)">
     ${each(drivers,d=>`<div style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:12px;${d.active?'':'opacity:.55'}">
       <div style="display:flex;gap:12px;align-items:center">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:oklch(0.98 0.005 262);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">${esc(d.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:oklch(0.98 0 0);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">${esc(d.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
         <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><b>${esc(d.name)}</b><span style="font-size:12px;color:var(--mute)">${esc(d.zone||'—')} · ${esc(d.vehicle||'—')}</span></div>
         <span style="${css(badge(d.active?d.t:'n'))}">${esc(d.active?d.stLabel:Lx.inactive)}</span>
       </div>
@@ -689,27 +766,71 @@ function tplShops(){
 const PAGE_SUB={dash:['Vue d’ensemble de l’activité de l’agence','نظرة عامة على النشاط'],map:['Livreurs et colis en temps réel','الموزعون والطرود مباشرة'],orders:['Commandes du jour, affectation et suivi','طلبات اليوم والإسناد'],
   colis:['Tous les colis, filtres avancés et actions groupées','كل الطرود مع المرشحات'],ops:['Problèmes, rendez-vous, tâches et colis à risque','المشاكل والمهام'],stock:['Entrées, stock présent, transferts et inventaires','المخزون والتحويلات'],
   brd:['Documents de mouvement et de règlement','وثائق الحركة والتسوية'],drivers:['Équipe, performance, missions et caisse des livreurs','الفريق والأداء'],shops:['Expéditeurs de l’agence','متاجر الوكالة'],
-  agencies:['Réseau d’agences','شبكة الوكالات'],cash:['Mouvements, versements et clôture du jour','الحركات والإقفال'],stats:['Indicateurs et performance','المؤشرات والأداء'],
+  agencies:['Réseau d’agences','شبكة الوكالات'],cash:['Mouvements, versements et clôture du jour','الحركات والإقفال'],stats:['Indicateurs et performance','المؤشرات والأداء'],smart:['Ordre de livraison conseillé d’après l’historique','ترتيب التوصيل المقترح حسب السجل'],
   claims:['Service client','خدمة الحرفاء'],journal:['Traçabilité de toutes les actions','تتبع كل العمليات'],settings:['Comptes, tarifs, villes et API','الحسابات والتعريفات']};
 function tplAdmin(){
   const Lx=L(),p=state.page;
   if(!state.data)return `<div style="padding:40px;text-align:center;color:var(--mute)"><span class="spin"></span></div>`;
-  const page=({dash:tplDash,map:tplMap,orders:tplOrders,stock:tplStock,ops:tplOps,colis:tplParcels,brd:tplBrd,drivers:tplDrivers,shops:tplShops,cash:tplCash,stats:tplStats,claims:tplClaims,settings:tplSettings,accounts:tplAccounts,agencies:tplAgencies,geo:tplGeo,pricing:tplPricing,partners:tplPartners,journal:tplJournal}[p]||tplDash)();
+  const page=({dash:tplDash,map:tplMap,orders:tplOrders,stock:tplStock,ops:tplOps,colis:tplParcels,brd:tplBrd,drivers:tplDrivers,shops:tplShops,cash:tplCash,stats:tplStats,claims:tplClaims,settings:tplSettings,accounts:tplAccounts,agencies:tplAgencies,geo:tplGeo,pricing:tplPricing,partners:tplPartners,journal:tplJournal,smart:tplSmart}[p]||tplDash)();
   const dir=state.prefs.dir;
   return `<div class="shell" style="display:flex;flex-direction:${dir==='b'?'column':'row'};flex:1;min-height:0">
     ${tplNav()}
     <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-      <div class="hdr no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 28px 6px;background:var(--hdr);color:var(--hdrInk)">
-        <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:12px"><span class="hide-sm" style="width:42px;height:42px;border-radius:12px;background:var(--accentSoft);color:var(--of);display:inline-flex;align-items:center;justify-content:center">${ico(NAV_ICON[p]||'dot',22)}</span>
-          <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><h1 style="margin:0;font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-0.02em">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="hide-sm" style="font-size:12.5px;color:var(--mute)">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div></div>
-        ${when(role()==='admin',()=>`<select class="fld no-print" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;refresh();},'agf')} style="max-width:220px;background:var(--surface)" aria-label="${esc(Lx.agencyLbl)}">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''}>${esc(l)}</option>`)}</select>`)}
-        ${tplSearchBox()}
-        <button ${on(()=>openScanner())} style="${BTN_GHOST};padding:9px 14px;white-space:nowrap">${ico('scan',17)}<span class="hide-sm">${esc(Lx.scanBtn)}</span></button>
-        <button ${on(()=>setState({modal:{type:'newOrder'},oform:{...emptyOrder(),shop_id:state.oform.shop_id}}))} style="${BTN_PRIMARY};padding:9px 16px;white-space:nowrap">${ico('plus',17)}${esc(Lx.newParcel)}</button>
-      </div>
-      <div class="pg" style="padding:16px 28px 32px;display:flex;flex-direction:column;gap:var(--gap)">${page}</div>
+      ${p==='dash'?tplDashHero():tplPageHead(p)}
+      <div class="pg staff-pg" style="padding:16px 28px 32px;display:flex;flex-direction:column;gap:var(--gap)">${page}</div>
     </div>
-  </div>`;
+  </div>${tplTabbar()}${tplMoreSheet()}`;
+}
+/* black page header (prototype): back · agency · actions, big title, subtitle, search */
+function tplPageHead(p){
+  const Lx=L();
+  const agencySel=when(role()==='admin',()=>`<select class="fld no-print" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;state.smart=null;state.dlv=null;refresh();},'agf')} style="max-width:220px" aria-label="${esc(Lx.agencyLbl)}">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''}>${esc(l)}</option>`)}</select>`);
+  return `<header class="phead no-print" data-phead>
+    <div class="ph-top">
+      <button class="icbtn ph-back" ${on(()=>state.sel?(state.sel=null,state.selData=null,render()):goPage('dash'))} aria-label="${esc(Lx.backK)}">${ico(lang()==='ar'?'arrowRight':'arrowLeft',20)}</button>
+      <span class="ph-ctx">${esc(scopeName())}</span>
+      <div style="display:flex;gap:8px"><button class="icbtn" ${on(()=>openScanner())} aria-label="${esc(Lx.scanBtn)}" title="${esc(Lx.scanBtn)}">${ico('scan',20)}</button><button class="icbtn or" ${on(newParcel)} aria-label="${esc(Lx.newParcel)}" title="${esc(Lx.newParcel)}">${ico('plus',20)}</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px"><h1 class="ph-title">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="ph-sub">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div>
+    <div class="ph-tools">${agencySel}${tplSearchBox()}</div>
+  </header>`;
+}
+/* mobile bottom tab bar (staff): Accueil · Colis · Scanner · Carte · Plus */
+function tplTabbar(){
+  const Lx=L(),p=state.page,more=!['dash','orders','map'].includes(p);
+  const t=(k,icon,label,fn,onn)=>`<button class="${onn?'on':''}" ${on(fn)} data-tab="${k}" ${onn?'aria-current="page"':''}>${ico(icon,22)}<span>${esc(label)}</span></button>`;
+  return `<nav class="tabbar no-print" aria-label="${esc(Lx.menuK)}">
+    ${t('dash','home',Lx.tabHome,()=>goPage('dash'),p==='dash')}${t('orders','boxes',Lx.parcelsTotal,()=>goPage('orders'),p==='orders')}
+    <button ${on(()=>openScanner())} data-tab="scan" aria-label="${esc(Lx.scanBtn)}"><span class="fab">${ico('scan',24)}</span></button>
+    ${t('map','map',Lx.tabMap,()=>goPage('map'),p==='map')}${t('more','menu',Lx.moreK,()=>{state.moreOpen=true;render();},more||state.moreOpen)}
+  </nav>`;
+}
+/* « Plus » sheet: every page of the menu + language, theme, guide, install, logout */
+function tplMoreSheet(){
+  if(!state.moreOpen)return '';
+  const Lx=L(),li=lang()==='ar'?1:0,u=state.session.user,close=()=>{state.moreOpen=false;render();};
+  const go=k=>()=>{state.moreOpen=false;goPage(k);};
+  const items=navFor().map(([k])=>k);
+  const tile=k=>`<button class="qround" ${on(go(k))} data-more="${k}"><span style="background:${state.page===k?'var(--orange)':'var(--surface)'};color:${state.page===k?'#171717':'var(--ink)'}">${ico(NAV_ICON[k]||'dot',22)}</span><span>${esc(Lx[k])}</span></button>`;
+  const row=(icon,label,fn,attr='')=>`<button ${on(fn)} ${attr} style="display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;text-align:start"><span style="color:var(--of);display:inline-flex">${ico(icon,19)}</span><span style="flex:1">${esc(label)}</span></button>`;
+  return `<div class="sheet-bg no-print" ${on(e=>{if(e.target.classList.contains('sheet-bg'))close();})} data-more-sheet>
+    <div class="sheet" role="dialog" aria-label="${esc(Lx.moreK)}">
+      <div style="width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:4px 4px 8px">
+        <span style="width:48px;height:48px;border-radius:50%;background:var(--orange);color:#171717;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px">${esc(initials(u.name))}</span>
+        <div style="flex:1;display:flex;flex-direction:column;min-width:0"><b style="font-size:16px">${esc(u.name)}</b><span style="font-size:12.5px;color:var(--mute)">${esc(role()==='manager'?Lx.vManager:Lx.vAdmin)} · ${esc(scopeName())}</span></div>
+        <button class="icbtn" style="background:var(--surface);border-color:var(--line);color:var(--ink)" ${on(close)} aria-label="${esc(Lx.close)}">${ico('x',18)}</button></div>
+      ${each(NAV_GROUPS,([gl,keys])=>{const ks=keys.filter(k=>items.includes(k));return ks.length?`<div class="sec-t">${esc(gl[li])}</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px">${each(ks,tile)}</div>`:'';})}
+      <div class="sec-t">${esc(Lx.displayK)}</div>
+      <div style="${CARD};padding:6px 0;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 16px"><span style="flex:1;font-weight:600">${esc(Lx.langK)}</span>
+          <div style="display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:12px">${each([['fr','Français'],['ar','عربي']],([k,l])=>`<button ${on(()=>setPref({lang:k}))} data-more-lang="${k}" style="border:0;border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer;background:${lang()===k?'var(--surface)':'transparent'};color:var(--ink);box-shadow:${lang()===k?'var(--shadow)':'none'}">${l}</button>`)}</div></div>
+        ${row(state.prefs.theme==='dark'?'sun':'moon',state.prefs.theme==='dark'?Lx.light:Lx.dark,()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}),'data-more-theme')}
+        ${row('help',Lx.guideBtn,()=>{state.moreOpen=false;openGuide();})}
+        ${when(installEvt,()=>row('download',Lx.install,()=>{state.moreOpen=false;doInstall();}))}
+        ${row('power',Lx.logout,()=>{state.moreOpen=false;logout();},'data-more-logout')}
+      </div>
+    </div></div>`;
 }
 
 /* =========================================================
@@ -773,12 +894,12 @@ function tplDriver(){
       try{await api('me/status',{method:'POST',body:{status:next}});}
       catch(e){if(e.code==='gps_consent_required'){state.modal={type:'gpsConsent'};return;}throw e;}});
     screen=`<div style="background:var(--chrome);color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;border-radius:0 0 26px 26px;position:relative;overflow:hidden">
-      <div style="position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,oklch(0.7 0.18 47 / .35),transparent 70%);pointer-events:none"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:oklch(0.8 0.03 262)">${esc(Lx.dvHello)} · ${esc(dv.agency?.name||'')}</span><b style="font-family:var(--disp);font-size:24px;letter-spacing:-.02em">${esc(Lx.hello)} ${esc(me.name.split(' ')[0])}</b></span>
-        <button ${on(toggle)} style="${css({minHeight:36,padding:'0 14px',borderRadius:999,border:'none',fontWeight:700,cursor:'pointer',background:status==='off'?'oklch(0.85 0.01 262)':avail?'oklch(0.66 0.15 150)':'oklch(0.78 0.14 85)',color:'oklch(0.18 0.03 262)',whiteSpace:'nowrap'})}">${esc(status==='off'?Lx.startShift:(DS[status]||DS.off)[li])}</button></div>
-      <span style="font-size:12px;display:flex;align-items:center;gap:6px;color:oklch(0.82 0.03 262)"><span style="width:8px;height:8px;border-radius:50%;background:${geoSharing()&&!state.geoErr?'oklch(0.72 0.17 150)':'oklch(0.6 0.02 262)'}"></span>${esc(!geoSharing()?Lx.gpsNotShared:state.geoErr?Lx.gpsOff:Lx.gpsShare)}</span>
+      <div style="position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%);pointer-events:none"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:oklch(0.8 0 0)">${esc(Lx.dvHello)} · ${esc(dv.agency?.name||'')}</span><b style="font-family:var(--disp);font-size:24px;letter-spacing:-.02em">${esc(Lx.hello)} ${esc(me.name.split(' ')[0])}</b></span>
+        <button ${on(toggle)} style="${css({minHeight:36,padding:'0 14px',borderRadius:999,border:'none',fontWeight:700,cursor:'pointer',background:status==='off'?'oklch(0.85 0 0)':avail?'oklch(0.66 0.15 150)':'oklch(0.78 0.14 85)',color:'oklch(0.18 0 0)',whiteSpace:'nowrap'})}">${esc(status==='off'?Lx.startShift:(DS[status]||DS.off)[li])}</button></div>
+      <span style="font-size:12px;display:flex;align-items:center;gap:6px;color:oklch(0.82 0 0)"><span style="width:8px;height:8px;border-radius:50%;background:${geoSharing()&&!state.geoErr?'oklch(0.72 0.17 150)':'oklch(0.6 0 0)'}"></span>${esc(!geoSharing()?Lx.gpsNotShared:state.geoErr?Lx.gpsOff:Lx.gpsShare)}</span>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:relative">
-        ${each([[pending.length,Lx.toDeliver,'box'],[dv.today?.delivered??ms.filter(m=>m.status==='livre').length,Lx.dvDoneToday,'checkCircle'],[pending.reduce((a,m)=>a+(m.payment_mode==='prepaid'?0:m.cod),0).toLocaleString('fr-FR'),Lx.toCollect+' ('+u+')','cash'],[(dv.cash?.to_remit||0).toLocaleString('fr-FR'),Lx.dvInHand+' ('+u+')','wallet']],([v,l,i])=>`<div style="background:oklch(1 0 0 / 0.08);border:1px solid oklch(1 0 0 / .08);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center"><span style="color:var(--orange);display:inline-flex">${ico(i,20)}</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-family:var(--disp);font-size:20px;font-weight:800">${esc(v)}</span><span style="font-size:11px;color:oklch(0.85 0.02 262)">${esc(l)}</span></span></div>`)}
+        ${each([[pending.length,Lx.toDeliver,'box'],[dv.today?.delivered??ms.filter(m=>m.status==='livre').length,Lx.dvDoneToday,'checkCircle'],[pending.reduce((a,m)=>a+(m.payment_mode==='prepaid'?0:m.cod),0).toLocaleString('fr-FR'),Lx.toCollect+' ('+u+')','cash'],[(dv.cash?.to_remit||0).toLocaleString('fr-FR'),Lx.dvInHand+' ('+u+')','wallet']],([v,l,i])=>`<div style="background:oklch(1 0 0 / 0.08);border:1px solid oklch(1 0 0 / .08);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center"><span style="color:var(--orange);display:inline-flex">${ico(i,20)}</span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-family:var(--disp);font-size:20px;font-weight:800">${esc(v)}</span><span style="font-size:11px;color:oklch(0.85 0 0)">${esc(l)}</span></span></div>`)}
       </div>
     </div>
     <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:10px">
@@ -847,7 +968,7 @@ function tplDriver(){
       <b style="font-family:var(--disp);font-size:26px">${esc(Lx.deliveredOk)}</b>
       <span style="color:var(--mute)">${esc(info.ref)} · ${esc(info.client)}</span>
       <span style="font-weight:600">${esc(Lx.collect)} : ${esc(info.cod)}</span>
-      <button ${on(set({lv:'home',curId:null,doneInfo:null}))} style="margin-top:12px;width:100%;min-height:56px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0.005 262);font-weight:700;font-size:16px;cursor:pointer">${esc(Lx.nextMission)}</button>
+      <button ${on(set({lv:'home',curId:null,doneInfo:null}))} style="margin-top:12px;width:100%;min-height:56px;border-radius:var(--r);border:none;background:var(--navy);color:oklch(0.98 0 0);font-weight:700;font-size:16px;cursor:pointer">${esc(Lx.nextMission)}</button>
     </div>`;
   }
   return driverShell(screen,lv);
@@ -881,7 +1002,7 @@ function tplClient(){
       </div>`)}`)}
     <div style="display:flex;flex-direction:column;${CARD};padding:14px">
       ${each(groups,(g,j)=>{const ok=j<=idx,cur=j===idx;return `<div style="display:grid;grid-template-columns:20px 1fr auto;gap:10px;min-height:40px">
-        <span style="display:flex;flex-direction:column;align-items:center"><span style="${css({width:14,height:14,borderRadius:'50%',flexShrink:0,background:ok?(cur&&!done?'var(--orange)':'var(--navy)'):'var(--surface)',border:ok?'none':'2px solid var(--line)',boxShadow:cur&&!done&&!exc?'0 0 0 5px oklch(0.72 0.17 50 / 0.25)':'none',marginTop:3})}"></span>${j<groups.length-1?`<span style="flex:1;width:2px;background:${j<idx?'var(--navy)':'var(--line)'}"></span>`:''}</span>
+        <span style="display:flex;flex-direction:column;align-items:center"><span style="${css({width:14,height:14,borderRadius:'50%',flexShrink:0,background:ok?(cur&&!done?'var(--orange)':'var(--navy)'):'var(--surface)',border:ok?'none':'2px solid var(--line)',boxShadow:cur&&!done&&!exc?'0 0 0 5px rgba(242,140,0,0.25)':'none',marginTop:3})}"></span>${j<groups.length-1?`<span style="flex:1;width:2px;background:${j<idx?'var(--navy)':'var(--line)'}"></span>`:''}</span>
         <span style="font-weight:${cur?700:500};color:${ok?'var(--ink)':'var(--mute)'};padding-top:1px">${esc(g[0][li])}</span><span style="font-family:var(--mono);font-size:12px;color:var(--mute)">${ok?hm(firstAt(g[1])):''}</span></div>`;})}
       <span style="font-size:11.5px;color:var(--mute);margin-top:4px">${esc(Lx.updated)} ${hm(new Date().toISOString())} · ${esc(Lx.cod)} : ${esc(t.cod?fmt(t.cod,u):Lx.paid)}</span>
     </div>
@@ -891,7 +1012,7 @@ function tplClient(){
       <textarea class="fld" ${onInput(e=>{state.comment=e.target.value;},'comment')} placeholder="${esc(Lx.commentPh)}" rows="3" style="resize:none">${esc(state.comment)}</textarea>
       ${when(canClaim,`<button ${on(set({cClaim:!state.cClaim,cCat:null}))} style="background:none;border:none;color:var(--rf);font-weight:600;cursor:pointer;text-align:start;padding:0">${esc(state.cClaim?Lx.reportClose:'⚠ '+Lx.reportOpen)}</button>`)}
       ${when(state.cClaim,`<div style="display:flex;flex-wrap:wrap;gap:6px">${each(CATS,(c,j)=>`<button ${on(set({cCat:j}))} style="${css({...chip(state.cCat===j),fontSize:12.5,padding:'6px 11px'})}">${esc(c[li])}</button>`)}</div>`)}
-      <button ${on(send)} style="${css({minHeight:52,borderRadius:'var(--r)',border:'none',background:canSend?'var(--navy)':'var(--surface2)',color:canSend?'oklch(0.98 0.005 262)':'var(--mute)',fontWeight:700,fontSize:16,cursor:canSend?'pointer':'default'})}">${spin()}${esc(Lx.send)}</button>
+      <button ${on(send)} style="${css({minHeight:52,borderRadius:'var(--r)',border:'none',background:canSend?'var(--navy)':'var(--surface2)',color:canSend?'oklch(0.98 0 0)':'var(--mute)',fontWeight:700,fontSize:16,cursor:canSend?'pointer':'default'})}">${spin()}${esc(Lx.send)}</button>
     </div>`)}
     ${when(state.cSent,()=>`<div style="padding:20px;border-radius:var(--r);background:var(--gb);color:var(--gf);display:flex;flex-direction:column;gap:4px;text-align:center"><b style="font-size:17px">${esc(Lx.thanks)}</b><span>${state.cSent.claim?(li?'تم تسجيل شكواك '+state.cSent.claim:'Réclamation '+state.cSent.claim+' enregistrée.'):(li?'تمت إضافة تقييمك إلى ملف الموزع.':'Votre note a été ajoutée au profil du livreur.')}</span></div>`)}
     <button ${on(()=>{logout();state.loginTab='track';state.track={ref:'',phone:''};render();})} style="${BTN_GHOST}">${esc(Lx.otherParcel)}</button>
@@ -914,7 +1035,7 @@ function tplModal(){
   else if(m.type==='reason'){title=m.title;inner=`<span style="color:var(--mute)">${esc(m.required?Lx.reasonRequired:Lx.reasonOptional)}</span>
       <textarea class="fld" rows="3" style="resize:vertical" ${onInput(e=>{state.reasonText=e.target.value;},'reason')} placeholder="${esc(Lx.reasonPh)}">${esc(state.reasonText||'')}</textarea>
       <button ${on(()=>{const n=(state.reasonText||'').trim();if(m.required&&!n)return toast(Lx.reasonRequired,'err');const fn=m.onSubmit;state.modal=null;state.reasonText='';fn(n);})} style="${BTN_PRIMARY};min-height:46px">${spin()}${esc(Lx.confirmAction)}</button>`;}
-  return `<div class="no-print" ${on(set({modal:null}))} style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 16px;overflow:auto">
+  return `<div class="no-print" ${on(set({modal:null}))} style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 16px;overflow:auto">
     <div ${on(()=>{})} role="dialog" aria-modal="true" style="${CARD};width:100%;max-width:480px;margin:auto 0;padding:18px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${esc(title)}</b><button ${on(set({modal:null}))} aria-label="${esc(Lx.close)}" style="${BTN_GHOST};padding:6px 10px">✕</button></div>
       ${inner}
@@ -993,13 +1114,14 @@ function render(){
   const r=role();
   let main;
   if(state.boot)main=`<div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--mute)"><span class="spin"></span></div>`;
+  else if(state.guide)main=tplGuide();
   else if(!r)main=tplLogin();
   else main={admin:tplAdmin,manager:tplAdmin,shop:tplShop,driver:tplDriver,client:tplClient}[r]();
   root.innerHTML=`<div data-sd="1" data-theme="${state.prefs.theme}" data-d="${state.prefs.dir}" dir="${li?'rtl':'ltr'}" style="min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);display:flex;flex-direction:column">
     ${tplTopBar()}${main}${tplModal()}
     ${when(state.toast,`<div class="toast no-print" role="status" style="background:${state.toast?.kind==='err'?'var(--rb)':'var(--gb)'};color:${state.toast?.kind==='err'?'var(--rf)':'var(--gf)'}">${esc(state.toast?.msg)}</div>`)}
   </div>`;
-  document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='dark'?'#0d1426':'#1b2a4e';
+  document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='dark'?'#0A0A0A':'#171717';
   if(fk){const el=root.querySelector(`[data-k="${fk}"]`);if(el&&el.type!=='file'){el.focus({preventScroll:true});if(caret!=null&&el.setSelectionRange)try{el.setSelectionRange(caret,caret);}catch{}}}
   mountMaps();mountSignature();
 }

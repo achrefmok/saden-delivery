@@ -159,7 +159,7 @@ function tplOpsModal(){
       ${field(Lx.dueK,`<input class="fld" type="datetime-local" ${onInput(e=>upd('due_at',e.target.value),'om-tdue')} value="${esc(m.due_at||'')}">`)}`;
     submit=()=>act(async()=>{const c=state.opsModal;await api('tasks',{method:'POST',body:{order_id:c.order_id,type:c.type,message:c.message,due_at:c.due_at?new Date(c.due_at).toISOString():undefined}});state.opsModal=null;await loadTaskCount();},Lx.saved);
   }
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-ops-modal>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-ops-modal>
     <div style="${CARD};width:min(460px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
       <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${esc(title)}</b><button ${on(close)} style="${BTN_GHOST};padding:4px 9px">✕</button></div>
       ${body}<button ${on(submit)} style="${BTN_PRIMARY};min-height:44px">${spin()}${esc(Lx.confirmAction)}</button></div></div>`;
@@ -187,7 +187,7 @@ function tplOrderOps(o){
 function tplTaskBadge(){
   if(!isStaff())return '';
   const tc=state.taskCount||{open:0,due:0};
-  return `<button ${on(()=>{state.opsTab='tasks';state.ops=null;goPage('ops');})} title="${esc(L().tasksTitle)}" aria-label="${esc(L().tasksTitle)}" data-taskbadge style="${css({...seg(false),border:'1px solid oklch(1 0 0 / .18)',position:'relative'})}">${ico('checkCircle',17)}${tc.open?`<span style="position:absolute;top:-6px;inset-inline-end:-6px;background:${tc.due?'var(--rf)':'var(--orange)'};color:#fff;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px">${tc.open>99?'99+':tc.open}</span>`:''}</button>`;
+  return `<button ${on(()=>{state.opsTab='tasks';state.ops=null;goPage('ops');})} title="${esc(L().tasksTitle)}" aria-label="${esc(L().tasksTitle)}" data-taskbadge style="${css({...seg(false),border:'1px solid oklch(1 0 0 / .18)',position:'relative'})}">${ico('checkCircle',17)}${tc.open?`<span style="position:absolute;top:-6px;inset-inline-end:-6px;background:${tc.due?'var(--rf)':'var(--orange)'};color:${tc.due?'#fff':'var(--onOrange)'};font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px">${tc.open>99?'99+':tc.open}</span>`:''}</button>`;
 }
 /* shop space: pickup requests (demande d'enlèvement) */
 function tplShopPickups(){
@@ -227,29 +227,28 @@ function tplDashOps(){
   const Lx=L(),o=state.dops;
   if(!o)return '';
   const go=fn=>()=>{fn();};
-  const tile=(label,v,fn,tone)=>`<button ${on(go(fn))} style="${CARD};padding:12px;display:flex;flex-direction:column;gap:4px;text-align:start;cursor:pointer;min-width:0;color:var(--ink)">
-    <span style="font-size:12px;color:var(--mute)">${esc(label)}</span><b style="font-family:var(--disp);font-size:24px;${tone&&v?`color:var(--${tone}f)`:''}">${v}</b></button>`;
+  const TI={[Lx.dPickupReq]:'store',[Lx.dPickupProg]:'truck',[Lx.dReturns]:'undo',[Lx.dExchanges]:'exchange',[Lx.dPreparation]:'boxes',[Lx.dToDeliver]:'warehouse',[Lx.dOut]:'scooter',[Lx.dReceived]:'download',[Lx.dProblems]:'alert',[Lx.dTasks]:'checkCircle'};
+  const tile=(label,v,fn,tone)=>{const hot=!!parseInt(v,10),t=tone||'o';if(!hot)return '';
+    return `<button class="tile" ${on(go(fn))} style="${CARD};padding:14px;display:flex;gap:12px;align-items:center;text-align:start;cursor:pointer;min-width:0;color:var(--ink);${hot?`border-inline-start:4px solid var(--${t==='o'?'orange':t+'f'})`:'opacity:.72'}">
+    <span style="width:40px;height:40px;border-radius:12px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:${hot?`var(--${t}b)`:'var(--surface2)'};color:${hot?`var(--${t}f)`:'var(--mute)'}">${ico(TI[label]||'box',20)}</span>
+    <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-family:var(--disp);font-size:24px;line-height:1;${hot?'':'color:var(--mute)'}">${v}</b><span style="font-size:12px;color:var(--mute);line-height:1.25">${esc(label)}</span></span></button>`;};
   const brd=t=>()=>{goPage('brd');goBrdType(t);};
   const colis=att=>()=>{state.pf={attempts:att};state.pTab='list';state.pl=null;goPage('colis');};
   const ops=t=>()=>{state.opsTab=t;state.ops=null;goPage('ops');};
+  const tiles=[tile(Lx.dPickupReq,o.pickup_requests,brd('pickup'),'o'),tile(Lx.dPickupProg,o.pickups_in_progress,brd('pickup')),tile(Lx.dReturns,o.returns_in_stock,brd('restitution'),'w'),tile(Lx.dExchanges,o.exchanges_to_collect,brd('exchange')),tile(Lx.dPreparation,o.in_preparation,brd('dispatch')),tile(Lx.dToDeliver,o.to_deliver,()=>{state.stkTab='current';state.stk=null;goPage('stock');}),tile(Lx.dOut,o.out_for_delivery,()=>goPage('map')),tile(Lx.dProblems,o.open_problems,ops('problems'),'r'),tile(Lx.dTasks,o.tasks_open+(o.tasks_due?` (${o.tasks_due} ${Lx.dueShortK})`:''),ops('tasks'),o.tasks_due?'r':null)].join('');
+  if(!tiles)return '';
   return `<div style="display:flex;flex-direction:column;gap:8px" data-dash-ops>
-    <b style="font-size:14px">${esc(Lx.opsToday)}</b>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px">
-      ${tile(Lx.dPickupReq,o.pickup_requests,brd('pickup'),'o')}${tile(Lx.dPickupProg,o.pickups_in_progress,brd('pickup'))}
-      ${tile(Lx.dReturns,o.returns_in_stock,brd('restitution'),'w')}${tile(Lx.dExchanges,o.exchanges_to_collect,brd('exchange'))}
-      ${tile(Lx.dPreparation,o.in_preparation,brd('dispatch'))}${tile(Lx.dToDeliver,o.to_deliver,()=>{state.stkTab='current';state.stk=null;goPage('stock');})}
-      ${tile(Lx.dOut,o.out_for_delivery,()=>goPage('map'))}${tile(Lx.dReceived,o.received_today,()=>{state.stkTab='moves';state.stk=null;goPage('stock');})}
-      ${tile(Lx.dProblems,o.open_problems,ops('problems'),'r')}${tile(Lx.dTasks,o.tasks_open+(o.tasks_due?` (${o.tasks_due} ${Lx.dueShortK})`:''),ops('tasks'),o.tasks_due?'r':null)}
+    <b style="font-family:var(--disp);font-size:18px;margin-top:6px">${esc(Lx.toHandle)}</b>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      ${tiles}
     </div>
-    <div style="${CARD};padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:12.5px;color:var(--mute);margin-inline-end:6px">${esc(Lx.byAttempts)}</span>
-      ${each([['0',o.att0],['1',o.att1],['2',o.att2],['3',o.att3],['4',o.att4]],([k,v])=>`<button ${on(colis(k))} style="${css(chip(false))}">${k==='4'?'+3':k} : <b>${v}</b></button>`)}</div>
   </div>`;
 }
 const _tplDashBase=tplDash;
-tplDash=function(){return tplDashOps()+_tplDashBase();};
+tplDash=function(){return tplDashHome()+tplDashOps()+tplDashEssentials();};
 Object.assign(K,{
   opsToday:['Opérations','العمليات'],dPickupReq:['Demandes d’enlèvement','طلبات الالتقاط'],dPickupProg:['Enlèvements en cours','التقاطات جارية'],dReturns:['Retours à remettre aux boutiques','مرتجعات للمتاجر'],
   dExchanges:['Échanges à récupérer','تبديلات للاسترجاع'],dPreparation:['Colis en préparation (expédition)','طرود قيد التحضير'],dToDeliver:['Colis à livrer (en stock)','طرود للتوصيل'],
   dOut:['En cours de livraison','قيد التوصيل'],dReceived:['Reçus aujourd’hui','استلمت اليوم'],dProblems:['Problèmes ouverts','مشاكل مفتوحة'],dTasks:['Tâches ouvertes','مهام مفتوحة'],
-  dueShortK:['dues','مستحقة'],byAttempts:['Colis actifs par tentative','الطرود حسب المحاولات'],
+  dueShortK:['dues','مستحقة'],toHandle:['À traiter','للمعالجة'],byAttempts:['Colis actifs par tentative','الطرود حسب المحاولات'],
 });

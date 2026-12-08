@@ -113,7 +113,7 @@ function tplFleetAssign(){
   const pick=drivers.find(d=>d.id===f.pick);
   const assign=()=>flAct(async()=>{const r=await api('fleet/assign',{method:'POST',body:{order_ids:f.sel,driver_id:f.pick}});
     toast(flTxt(Lx.flAssigned,{n:r.done.length})+(r.errors.length?' · '+flTxt(Lx.flRefused,{n:r.errors.length})+' : '+r.errors.slice(0,2).join(' ; '):''),r.errors.length?'err':undefined);f.sel=[];});
-  const tbox=on=>`<span style="width:18px;height:18px;border-radius:5px;border:1.5px solid ${on?'var(--orange)':'var(--line)'};background:${on?'var(--orange)':'var(--surface)'};color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${on?ico('check',13):''}</span>`;
+  const tbox=on=>`<span style="width:18px;height:18px;border-radius:5px;border:1.5px solid ${on?'var(--orange)':'var(--line)'};background:${on?'var(--orange)':'var(--surface)'};color:var(--onOrange);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${on?ico('check',13):''}</span>`;
   return `<div class="split" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:var(--gap);align-items:start">
     <div style="${CARD};overflow:hidden;display:flex;flex-direction:column">
       <div style="padding:14px var(--pad);display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)">

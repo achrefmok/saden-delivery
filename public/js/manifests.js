@@ -475,7 +475,7 @@ function tplRstModal(){
   const Lx=L();
   const pick=e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3e6)return toast(Lx.docTooBig,'err');const fr=new FileReader();fr.onload=()=>{state.rstModal={...state.rstModal,doc:fr.result,docName:f.name};render();};fr.readAsDataURL(f);};
   const go=()=>act(async()=>{const c=state.rstModal;await api(`manifests/${c.id}/delivered`,{method:'POST',body:{signer_name:c.signer,signed_doc:c.doc||undefined}});state.rstModal=null;await loadBrd(c.id);await loadBrdList();},Lx.saved);
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-rst-modal>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-rst-modal>
     <div style="${CARD};width:min(460px,100%);padding:18px;display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;justify-content:space-between"><b style="font-size:16px">${esc(Lx.handToSender)} · ${esc(r.ref)}</b><button ${on(()=>{state.rstModal=null;render();})} style="${BTN_GHOST};padding:4px 9px">✕</button></div>
       ${field(Lx.signerK,`<input class="fld" ${onInput(e=>{state.rstModal={...state.rstModal,signer:e.target.value};},'rst-signer')} value="${esc(r.signer||'')}">`)}
@@ -503,7 +503,7 @@ function tplEodModal(){
     rows:d.drivers.map(r=>({cells:[r.name,r.dispatched,r.delivered,r.failed,r.returned,r.in_hand,(+r.cod_collected).toFixed(3),(+r.remitted).toFixed(3)]})),
     totals:[`Total : ${d.totals.dispatched} remis - ${d.totals.delivered} livrés - ${d.totals.failed} échecs - ${d.totals.returned} retours - encaissé ${fmt(d.totals.cod_collected)} TND - versé ${fmt(d.totals.remitted)} TND`],
     signatures:['Chef d’agence','Caisse']}).catch(x=>toast(x.message,'err'));
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0.03 262 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-eod>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-eod>
     <div style="${CARD};width:min(900px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${esc(Lx.eodReport)}${d?' · '+esc(d.agency_name||''):''}</b>
         <span style="display:flex;gap:6px;align-items:center"><input class="fld" type="date" style="max-width:170px" ${onInput(x=>{state.eod={...state.eod,date:x.target.value,data:null};loadEod();},'eod-date')} value="${esc(e.date)}">

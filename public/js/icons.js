@@ -2,6 +2,7 @@
    ico(name, size) returns an inline SVG; illu(name) returns a scene drawn with the theme colours (light / dark). */
 
 const ICONS={
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.5"/><path d="M12 17.2h.01"/>',
   home:'<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
   map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/>',
   box:'<path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2L12 3z"/><path d="M4 7.2 12 11.5l8-4.3M12 11.5V21"/>',
