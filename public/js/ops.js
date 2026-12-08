@@ -228,31 +228,27 @@ function tplDashOps(){
   if(!o)return '';
   const go=fn=>()=>{fn();};
   const TI={[Lx.dPickupReq]:'store',[Lx.dPickupProg]:'truck',[Lx.dReturns]:'undo',[Lx.dExchanges]:'exchange',[Lx.dPreparation]:'boxes',[Lx.dToDeliver]:'warehouse',[Lx.dOut]:'scooter',[Lx.dReceived]:'download',[Lx.dProblems]:'alert',[Lx.dTasks]:'checkCircle'};
-  const tile=(label,v,fn,tone)=>{const hot=!!parseInt(v,10),t=tone||'o';
+  const tile=(label,v,fn,tone)=>{const hot=!!parseInt(v,10),t=tone||'o';if(!hot)return '';
     return `<button class="tile" ${on(go(fn))} style="${CARD};padding:14px;display:flex;gap:12px;align-items:center;text-align:start;cursor:pointer;min-width:0;color:var(--ink);${hot?`border-inline-start:4px solid var(--${t==='o'?'orange':t+'f'})`:'opacity:.72'}">
     <span style="width:40px;height:40px;border-radius:12px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:${hot?`var(--${t}b)`:'var(--surface2)'};color:${hot?`var(--${t}f)`:'var(--mute)'}">${ico(TI[label]||'box',20)}</span>
     <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-family:var(--disp);font-size:24px;line-height:1;${hot?'':'color:var(--mute)'}">${v}</b><span style="font-size:12px;color:var(--mute);line-height:1.25">${esc(label)}</span></span></button>`;};
   const brd=t=>()=>{goPage('brd');goBrdType(t);};
   const colis=att=>()=>{state.pf={attempts:att};state.pTab='list';state.pl=null;goPage('colis');};
   const ops=t=>()=>{state.opsTab=t;state.ops=null;goPage('ops');};
+  const tiles=[tile(Lx.dPickupReq,o.pickup_requests,brd('pickup'),'o'),tile(Lx.dPickupProg,o.pickups_in_progress,brd('pickup')),tile(Lx.dReturns,o.returns_in_stock,brd('restitution'),'w'),tile(Lx.dExchanges,o.exchanges_to_collect,brd('exchange')),tile(Lx.dPreparation,o.in_preparation,brd('dispatch')),tile(Lx.dToDeliver,o.to_deliver,()=>{state.stkTab='current';state.stk=null;goPage('stock');}),tile(Lx.dOut,o.out_for_delivery,()=>goPage('map')),tile(Lx.dProblems,o.open_problems,ops('problems'),'r'),tile(Lx.dTasks,o.tasks_open+(o.tasks_due?` (${o.tasks_due} ${Lx.dueShortK})`:''),ops('tasks'),o.tasks_due?'r':null)].join('');
+  if(!tiles)return '';
   return `<div style="display:flex;flex-direction:column;gap:8px" data-dash-ops>
-    <b style="font-family:var(--disp);font-size:17px;margin-top:4px">${esc(Lx.opsToday)}</b>
+    <b style="font-family:var(--disp);font-size:18px;margin-top:6px">${esc(Lx.toHandle)}</b>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
-      ${tile(Lx.dPickupReq,o.pickup_requests,brd('pickup'),'o')}${tile(Lx.dPickupProg,o.pickups_in_progress,brd('pickup'))}
-      ${tile(Lx.dReturns,o.returns_in_stock,brd('restitution'),'w')}${tile(Lx.dExchanges,o.exchanges_to_collect,brd('exchange'))}
-      ${tile(Lx.dPreparation,o.in_preparation,brd('dispatch'))}${tile(Lx.dToDeliver,o.to_deliver,()=>{state.stkTab='current';state.stk=null;goPage('stock');})}
-      ${tile(Lx.dOut,o.out_for_delivery,()=>goPage('map'))}${tile(Lx.dReceived,o.received_today,()=>{state.stkTab='moves';state.stk=null;goPage('stock');})}
-      ${tile(Lx.dProblems,o.open_problems,ops('problems'),'r')}${tile(Lx.dTasks,o.tasks_open+(o.tasks_due?` (${o.tasks_due} ${Lx.dueShortK})`:''),ops('tasks'),o.tasks_due?'r':null)}
+      ${tiles}
     </div>
-    <div style="${CARD};padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:12.5px;color:var(--mute);margin-inline-end:6px">${esc(Lx.byAttempts)}</span>
-      ${each([['0',o.att0],['1',o.att1],['2',o.att2],['3',o.att3],['4',o.att4]],([k,v])=>`<button ${on(colis(k))} style="${css(chip(false))}">${k==='4'?'+3':k} : <b>${v}</b></button>`)}</div>
   </div>`;
 }
 const _tplDashBase=tplDash;
-tplDash=function(){return tplDashHome()+tplDashOps()+_tplDashBase();};
+tplDash=function(){return tplDashHome()+tplDashOps()+tplDashEssentials();};
 Object.assign(K,{
   opsToday:['Opérations','العمليات'],dPickupReq:['Demandes d’enlèvement','طلبات الالتقاط'],dPickupProg:['Enlèvements en cours','التقاطات جارية'],dReturns:['Retours à remettre aux boutiques','مرتجعات للمتاجر'],
   dExchanges:['Échanges à récupérer','تبديلات للاسترجاع'],dPreparation:['Colis en préparation (expédition)','طرود قيد التحضير'],dToDeliver:['Colis à livrer (en stock)','طرود للتوصيل'],
   dOut:['En cours de livraison','قيد التوصيل'],dReceived:['Reçus aujourd’hui','استلمت اليوم'],dProblems:['Problèmes ouverts','مشاكل مفتوحة'],dTasks:['Tâches ouvertes','مهام مفتوحة'],
-  dueShortK:['dues','مستحقة'],byAttempts:['Colis actifs par tentative','الطرود حسب المحاولات'],
+  dueShortK:['dues','مستحقة'],toHandle:['À traiter','للمعالجة'],byAttempts:['Colis actifs par tentative','الطرود حسب المحاولات'],
 });

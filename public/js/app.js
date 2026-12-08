@@ -445,6 +445,23 @@ function tplDashHome(){
   </div>`;
   return flow+quick+pair+(typeof tplSmartTeaser==='function'?tplSmartTeaser():'');
 }
+/* simplified home: alerts to act on + recent parcels (the live map stays in « Carte live ») */
+function tplDashEssentials(){
+  const Lx=L(),d=state.data,li=lang()==='ar'?1:0;
+  const nWait=d.orders.filter(o=>o.status==='attente').length;
+  const alerts=[
+    ...d.orders.filter(o=>o.status==='absent'&&isToday(o.updated_at)).map(o=>['r',li?`${o.ref} — الحريف غائب، يجب برمجة محاولة ثانية`:`${o.ref} — client absent, nouvelle tentative à planifier`,()=>selectOrder(o.id)]),
+    ...d.manifests.filter(m=>m.stage===0).map(m=>['o',li?`${m.ref} — غير مؤكد`:`${m.ref} — bordereau non validé`,()=>selectBrd(m.id,m.type)]),
+    ...(nWait?[['i',li?`${nWait} طلبات في انتظار الإسناد`:`${nWait} commande(s) en attente d’affectation`,()=>{state.filter='attente';goPage('orders');}]]:[]),
+  ].slice(0,4);
+  const head=(t,fn)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><b style="font-family:var(--disp);font-size:18px">${esc(t)}</b>${fn?`<button ${on(fn)} style="background:none;border:none;color:var(--of);font-weight:700;cursor:pointer">${esc(Lx.seeAll)}</button>`:''}</div>`;
+  const al=alerts.length?head(Lx.alerts)+`<div style="display:flex;flex-direction:column;gap:8px" data-dash-alerts>${each(alerts,a=>`<button ${on(a[2])} style="${CARD};border:0;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;color:var(--ink);text-align:start"><span style="${css(dot(a[0]))};margin-top:0"></span><span style="flex:1;line-height:1.4">${esc(a[1])}</span><span style="color:var(--mute)">${ico(li?'arrowLeft':'arrowRight',16)}</span></button>`)}</div>`:'';
+  const rec=d.orders.slice(0,5);
+  return al+head(Lx.recent,()=>goPage('orders'))+(rec.length?`<div style="display:flex;flex-direction:column;gap:8px" data-dash-recent>${each(rec,o=>`<button ${on(()=>selectOrder(o.id))} style="${CARD};border:0;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;color:var(--ink);text-align:start;min-width:0">
+      <span style="width:38px;height:38px;border-radius:50%;background:var(--accentSoft);color:var(--of);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">${esc(initials(o.client_name))}</span>
+      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span style="font-family:var(--mono);font-size:12px">${esc(o.ref)}</span> · ${esc(o.client_name)}</span><span style="font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.shop_name||Lx.agencyLbl)} · ${esc(ago(o.created_at))}</span></span>
+      <span style="${css(stB(o.status))}">${esc(stL(o.status))}</span></button>`)}</div>`:empty());
+}
 function tplDash(){
   const Lx=L(),d=state.data,k=d.kpis,li=lang()==='ar'?1:0,u=Lx.tnd;
   const drivers=d.drivers.filter(x=>x.active).map(driverRow);
