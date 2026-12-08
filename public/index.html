@@ -26,7 +26,7 @@ html,body{margin:0;background:#0b1220;-webkit-tap-highlight-color:transparent}
 input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{min-width:0}
 button{touch-action:manipulation}
-[data-sd]{--r:14px;--rs:10px;--pad:16px;--gap:18px;--fs:13.5px;--kpi:28px;
+[data-sd]{--r:18px;--rs:12px;--pad:16px;--gap:18px;--fs:13.5px;--kpi:28px;
 --font:'Plus Jakarta Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--disp:'Plus Jakarta Sans','IBM Plex Sans Arabic',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
 /* SADEN identity: orange #F28C00 · noir #171717 · blanc #FFFFFF · violet profond (secondaire, discret) */
 --bg:#F6F6F6;--surface:#FFFFFF;--surface2:#F1F1F1;--ink:#171717;--mute:#6B6B6B;--line:#E6E6E6;
@@ -53,7 +53,22 @@ button[data-h]:active{transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed!important}
 button[style*="var(--orange2)"]:not(:disabled):hover{filter:brightness(1.06);box-shadow:0 8px 20px rgba(242,140,0,.35)!important}
 button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;background:var(--surface2)!important}
-.navbtn:hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.navbtn:not(.on):hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
+/* light top bar (staff & shop): white bar, black ink, orange accents */
+.topbar.lite{background:var(--surface)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important}
+.topbar.lite button:not([style*="var(--orange)"]){color:var(--ink)!important;border-color:var(--line)!important;background:var(--surface)!important}
+.topbar.lite button:not([style*="var(--orange)"]):hover{background:var(--surface2)!important}
+.topbar.lite .tb-sub{color:var(--mute)!important}
+@media (min-width:901px){.topbar.side .tb-brand{display:none!important}}
+/* hero banners */
+.hero{position:relative;overflow:hidden;border-radius:24px;background:#171717;color:#fff;box-shadow:0 18px 40px rgba(23,23,23,.18)}
+.hero::before{content:"";position:absolute;width:520px;height:520px;inset-inline-end:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.42),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.qa{transition:transform .15s ease,background-color .15s ease,box-shadow .15s}.qa:hover{transform:translateY(-3px)}
+.qa:not(.qa-main):hover{background:rgba(255,255,255,.12)!important}
+.qa-main:hover{box-shadow:0 14px 30px rgba(242,140,0,.45)!important}
+.tile{transition:transform .15s ease,box-shadow .15s ease}.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow2)!important}
 .lift{transition:transform .18s ease,box-shadow .18s ease}.lift:hover{transform:translateY(-2px);box-shadow:var(--shadow2)!important}
 .trow{transition:background-color .12s}.trow:hover{background:var(--surface2)!important}
 .ico{vertical-align:-3px}
@@ -64,6 +79,7 @@ button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pg>*{animation:rise .28s ease both}
+.hero .ring{transition:stroke-dashoffset .8s ease}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2000;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;font-weight:600;box-shadow:var(--shadow2)}
 [data-sd] ::-webkit-scrollbar{width:10px;height:10px}[data-sd] ::-webkit-scrollbar-thumb{background:rgba(120,120,120,.45);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
 .empty-state svg{width:100%;height:auto;display:block}
@@ -81,6 +97,8 @@ button[style*="--bg-ghost"]:not(:disabled):hover{border-color:#CFCFCF!important;
   .hdr{padding:12px 14px!important}
   .hdr h1{font-size:20px!important}
   .login-hero{display:none!important}
+  .hero{padding:18px!important;border-radius:20px!important}
+  .qa{min-height:96px!important;padding:13px!important}
 }
 @media (max-width:700px){ .hide-sm{display:none!important} .topbar{padding:8px 12px!important;gap:8px!important} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

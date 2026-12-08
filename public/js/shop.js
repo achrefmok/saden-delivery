@@ -2,9 +2,9 @@
    Excel import), waiting parcels, history (shared parcel list), claims wizard, exchanges, returns, payments, pickup
    requests (selection / scan), statistics, settings (profile, print format, users). Replaces the single shop page. */
 
-const SHOP_PAGES=[['home',['Accueil','الرئيسية'],'⌂'],['create',['Créer des colis','إنشاء طرود'],'＋'],['waiting',['Colis en attente','طرود في الانتظار'],'⏳'],
-  ['history',['Historique','السجل'],'☰'],['claims',['Réclamations','الشكاوى'],'!'],['exchanges',['Échanges','التبديلات'],'⇄'],['returns',['Retours','المرتجعات'],'↩'],
-  ['payments',['Paiements','الدفعات'],'💵'],['pickups',['Expéditions','الإرساليات'],'🚚'],['stats',['Statistiques','الإحصائيات'],'▤'],['settings',['Paramètres','الإعدادات'],'⚙']];
+const SHOP_PAGES=[['home',['Accueil','الرئيسية'],'home'],['create',['Créer des colis','إنشاء طرود'],'plus'],['waiting',['Colis en attente','طرود في الانتظار'],'clock'],
+  ['history',['Historique','السجل'],'list'],['claims',['Réclamations','الشكاوى'],'chat'],['exchanges',['Échanges','التبديلات'],'exchange'],['returns',['Retours','المرتجعات'],'undo'],
+  ['payments',['Paiements','الدفعات'],'wallet'],['pickups',['Expéditions','الإرساليات'],'truck'],['stats',['Statistiques','الإحصائيات'],'chart'],['settings',['Paramètres','الإعدادات'],'settings']];
 const shopApi=(p,o)=>api(p,o);
 async function loadShopPage(){
   const pg=state.shopPage||'home';
@@ -22,34 +22,45 @@ tplShop=function(){
   if(!s)return `<div style="padding:40px;text-align:center;color:var(--mute)"><span class="spin"></span></div>`;
   const me=s.me,sp=state.sp&&state.sp.pg===pg?state.sp:null;
   if(!sp&&!['create','history'].includes(pg)&&state._spReq!==pg){state._spReq=pg;loadShopPage().catch(e=>toast(e.message,'err')).finally(()=>{state._spReq=null;render();});}
-  const nav=`<nav class="no-print" style="display:flex;gap:4px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)" data-shopnav>${each(SHOP_PAGES,([k,l,ic])=>`<button ${on(()=>goShop(k))} data-shoppage="${k}" style="${css({display:'flex',alignItems:'center',gap:6,padding:'8px 12px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:600,background:pg===k?'var(--navy)':'transparent',color:pg===k?'oklch(0.98 0 0)':'var(--mute)'})}"><span aria-hidden="true">${ic}</span>${esc(l[li()])}</button>`)}</nav>`;
+  const nav=`<nav class="no-print" style="display:flex;gap:4px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)" data-shopnav>${each(SHOP_PAGES,([k,l,ic])=>`<button ${on(()=>goShop(k))} data-shoppage="${k}" style="${css({display:'flex',alignItems:'center',gap:7,padding:'9px 14px',borderRadius:999,border:'none',whiteSpace:'nowrap',cursor:'pointer',fontWeight:pg===k?800:600,background:pg===k?'linear-gradient(135deg,var(--orange),var(--orange2))':'transparent',color:pg===k?'#171717':'var(--mute)',boxShadow:pg===k?'0 6px 16px rgba(242,140,0,.3)':'none'})}"><span aria-hidden="true" style="display:inline-flex">${ico(ic,16)}</span>${esc(l[li()])}</button>`)}</nav>`;
   const title=SHOP_PAGES.find(x=>x[0]===pg)[1][li()];
   const head=`<div class="hdr" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:var(--hdr);color:var(--hdrInk);border-bottom:1px solid var(--line)">
-      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8">${esc(me.shop_name)}${me.parent_id?' · '+esc(me.name):''}</span><b style="font-family:var(--disp);font-size:24px">${esc(title)}</b></div>
-      ${pg!=='create'?`<button ${on(()=>goShop('create'))} style="${BTN_PRIMARY};padding:9px 16px">＋ ${esc(Lx.createParcel)}</button>`:''}</div>`;
+      <div style="display:flex;align-items:center;gap:12px"><span class="hide-sm" style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#171717;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(242,140,0,.3)">${ico(SHOP_PAGES.find(x=>x[0]===pg)[2],23)}</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">${esc(me.shop_name)}${me.parent_id?' · '+esc(me.name):''}</span><b style="font-family:var(--disp);font-size:27px;letter-spacing:-.025em">${esc(title)}</b></div></div>
+      ${pg!=='create'&&pg!=='home'?`<button ${on(()=>goShop('create'))} style="${BTN_PRIMARY};padding:9px 16px">＋ ${esc(Lx.createParcel)}</button>`:''}</div>`;
   const loading=`<div style="${CARD};padding:24px"><span class="spin"></span></div>`;
   const body=pg==='create'?tplShopCreate():pg==='history'?tplParcels():!sp?loading:({home:tplShopHome,waiting:tplShopWaiting,claims:tplShopClaims,exchanges:tplShopExchanges,returns:tplShopReturns,payments:tplShopPayments,pickups:tplShopPickupsPage,stats:tplShopStats,settings:tplShopSettings}[pg])(sp.d);
-  return `<div style="display:flex;flex-direction:column;flex:1;min-width:0">${nav}${head}<div class="pg" style="padding:20px 24px;display:flex;flex-direction:column;gap:var(--gap)">${body}</div>${tplShopModal()}</div>`;
+  return `<div style="display:flex;flex-direction:column;flex:1;min-width:0">${nav}${pg==='home'?'':head}<div class="pg" style="padding:20px 24px;display:flex;flex-direction:column;gap:var(--gap)">${body}</div>${tplShopModal()}</div>`;
 };
 
 /* ---------------------------------------------------------------- home */
 function tplShopHome(d){
   const Lx=L(),u=Lx.tnd,me=state.shop.me;
-  const big=(t,n,amt,pct,tone)=>`<div style="${CARD};padding:var(--pad);border-inline-start:4px solid var(--${tone});display:flex;flex-direction:column;gap:4px;min-width:0">
-    <span style="font-size:12.5px;color:var(--mute)">${esc(t)}</span><b style="font-family:var(--disp);font-size:28px">${n}</b>
+  const big=(t,n,amt,pct,tone)=>`<div class="lift" style="${CARD};padding:18px;border-inline-start:5px solid var(--${tone});display:flex;flex-direction:column;gap:6px;min-width:0">
+    <span style="font-size:12.5px;color:var(--mute);font-weight:650">${esc(t)}</span><b style="font-family:var(--disp);font-size:34px;letter-spacing:-.03em;line-height:1">${n}</b>
     <span style="font-size:12.5px">${amt!=null?esc(fmt(amt,u)):''}${pct!=null?` <span style="${css(badge('n'))}">${String(pct).replace('.',',')} %</span>`:''}</span></div>`;
-  const small=(t,n,amt,go)=>`<button ${on(go)} style="${CARD};padding:12px;display:flex;flex-direction:column;gap:2px;text-align:start;cursor:pointer;color:var(--ink);min-width:0"><span style="font-size:12px;color:var(--mute)">${esc(t)}</span><b style="font-size:20px">${n}</b><span style="font-size:12px">${amt!=null?esc(fmt(amt,u)):''}</span></button>`;
+  const small=(t,n,amt,go)=>`<button class="tile" ${on(go)} style="${CARD};padding:14px;display:flex;flex-direction:column;gap:2px;text-align:start;cursor:pointer;color:var(--ink);min-width:0"><span style="font-size:12px;color:var(--mute)">${esc(t)}</span><b style="font-size:20px">${n}</b><span style="font-size:12px">${amt!=null?esc(fmt(amt,u)):''}</span></button>`;
   const track=()=>{const v=(state.shopTrack||'').trim();if(!v)return;shopApi('parcels?refs='+encodeURIComponent(v)).then(r=>{if(!r.rows.length)return toast(Lx.parcelNotFound,'err');openShopOrder(r.rows[0].id);}).catch(e=>toast(e.message,'err'));};
   const hist=f=>()=>{state.pf=f;goShop('history');};
-  return `<div style="${CARD};padding:var(--pad);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
-      <div><b style="font-size:18px">${esc(Lx.hello)} ${esc(me.shop_name)}</b><div style="color:var(--mute)">${esc(Lx.helloSub)}</div></div>
-      <form data-form="strack" onsubmit="return false" style="display:flex;gap:6px;flex-wrap:wrap"><input class="fld" ${onInput(e=>{state.shopTrack=e.target.value;},'shop-track')} value="${esc(state.shopTrack||'')}" placeholder="${esc(Lx.trackCode)}" style="font-family:var(--mono);min-width:200px">
-        <button ${on(track)} style="${BTN_PRIMARY};padding:9px 14px">${esc(Lx.trackBtn2)}</button></form></div>
-    <b>${esc(Lx.essentials)}</b>
+  const tot=(+d.delivered_n||0)+(+d.returned_n||0),pct=tot?Math.round((+d.delivered_n||0)/tot*100):0;
+  return `<section class="hero" data-hero style="padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 28px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div style="display:flex;align-items:center;gap:14px">${brandLogo(58,16)}<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:12.5px;color:#BDBDBD;text-transform:capitalize">${esc(longDate())}</span>
+          <b style="font-family:var(--disp);font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1.1">${esc(Lx.hello)} ${esc(me.shop_name)} 👋</b><span style="font-size:13px;color:#BDBDBD">${esc(Lx.helloSub)}</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
+          ${qaTile('plus',Lx.createParcel,Lx.qaNewSub,()=>goShop('create'),true,'data-qa="create"')}
+          ${qaTile('clock',Lx.cWaiting,String(d.waiting_n??0),()=>goShop('waiting'))}
+          ${qaTile('wallet',Lx.cSettled,fmt(d.settled_amount||0,u),hist({settled:'1'}))}
+        </div>
+        <form data-form="strack" onsubmit="return false" style="display:flex;gap:8px;flex-wrap:wrap;max-width:520px"><input class="fld" ${onInput(e=>{state.shopTrack=e.target.value;},'shop-track')} value="${esc(state.shopTrack||'')}" placeholder="${esc(Lx.trackCode)}" style="font-family:var(--mono);flex:1;min-width:180px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff">
+          <button ${on(track)} style="${BTN_PRIMARY};padding:9px 16px">${ico('search',16)}${esc(Lx.trackBtn2)}</button></form></div>
+      <div class="hide-sm" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="position:relative;width:150px;height:150px">${ring(pct,150)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-family:var(--disp);font-size:34px;letter-spacing:-.03em">${pct}<span style="font-size:18px">%</span></b><span style="font-size:11.5px;color:#BDBDBD">${esc(Lx.cDelivered)}</span></div></div></div>
+    </section>
+    <b style="font-family:var(--disp);font-size:17px">${esc(Lx.essentials)}</b>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--gap)" data-shop-essentials>
       ${big(Lx.cDelivered,d.delivered_n,d.delivered_cod,d.delivered_pct,'gf')}${big(Lx.cReturned,d.returned_n,d.returned_cod,d.returned_pct,'wf')}${big(Lx.cWithUs,d.with_us_n,d.with_us_cod,null,'if')}
     </div>
-    <b>${esc(Lx.detailedFollow)}</b>
+    <b style="font-family:var(--disp);font-size:17px">${esc(Lx.detailedFollow)}</b>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px">
       ${small(Lx.cOut,d.out_n,d.out_cod,hist({status:'livraison'}))}${small(Lx.cStock,d.stock_n,d.stock_cod,hist({in_stock:'1'}))}${small(Lx.cPrepReturn,d.ret_n,d.ret_cod,hist({status:'retour_agence'}))}
       ${small(Lx.cSettled,d.settled_n,d.settled_amount,hist({settled:'1'}))}${small(Lx.cWaiting,d.waiting_n,null,()=>goShop('waiting'))}

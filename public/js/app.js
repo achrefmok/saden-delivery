@@ -17,7 +17,7 @@ reviews:['avis','تقييم'],claimsN:['réclamations','شكاوى'],rating:['No
 income:['Recettes du jour','مداخيل اليوم'],expenses:['Dépenses du jour','مصاريف اليوم'],balance:['Solde caisse','رصيد الخزينة'],toPay:['À reverser aux boutiques','مستحقات المتاجر'],split:['Répartition des encaissements du jour','توزيع مبالغ اليوم'],sClient:['Part boutiques','حصة المتاجر'],sSaden:['Revenu Saden','عائدات سادن'],sDriver:['Part livreurs','حصة الموزعين'],movements:['Mouvements du jour','حركات اليوم'],
 volume:['Livraisons','التوصيلات'],byZone:['Taux de réussite par zone','نسبة النجاح حسب المنطقة'],topDrivers:['Meilleurs livreurs','أفضل الموزعين'],
 claimRule:["Les évaluations sont liées à une livraison réelle et ne peuvent être ni modifiées ni supprimées par le livreur. Cliquez sur un statut pour faire avancer la réclamation.",'التقييمات مرتبطة بعملية توصيل حقيقية ولا يمكن للموزع تعديلها أو حذفها. اضغط على الحالة لتقدّم الشكوى.'],
-hello:['Bonjour','مرحبا'],gpsShare:['Position partagée pendant le service','مشاركة الموقع أثناء العمل'],gpsOff:['GPS indisponible — activez la localisation','GPS غير متاح — فعّل تحديد الموقع'],missions:['Livraisons du jour','توصيلات اليوم'],toDeliver:['À livrer','للتوصيل'],done:['Terminées','منجزة'],toCollect:['À encaisser','للتحصيل'],
+hello:['Bonjour','مرحبا'],heroHi:['Bonjour','مرحبا'],qaScan:['Scanner un colis','مسح طرد'],qaScanSub:['Caméra ou douchette','كاميرا أو قارئ'],qaNewSub:['Saisie rapide','إدخال سريع'],qaAssign:['Affecter aux livreurs','إسناد للموزعين'],qaWaiting:['en attente','في الانتظار'],qaNothing:['Rien en attente','لا شيء في الانتظار'],qaBrd:['Bordereaux','البوليصات'],qaBrdSub:['Expédition, retour, solde','إرسال، إرجاع، تسوية'],qaDelivered:['livrés','مسلّمة'],qaRate:['Livraison du jour','توصيل اليوم'],gpsShare:['Position partagée pendant le service','مشاركة الموقع أثناء العمل'],gpsOff:['GPS indisponible — activez la localisation','GPS غير متاح — فعّل تحديد الموقع'],missions:['Livraisons du jour','توصيلات اليوم'],toDeliver:['À livrer','للتوصيل'],done:['Terminées','منجزة'],toCollect:['À encaisser','للتحصيل'],
 navigate:['Naviguer','الملاحة'],call:['Appeler','اتصال'],accept:['Accepter','قبول'],route:['En route','في الطريق'],arrived:['Arrivé','وصلت'],delivered:['Livré','تم التسليم'],absent:['Client absent','الحريف غائب'],refused:['Refusé','مرفوض'],postponed:['Reporté','مؤجل'],
 problem:['Un problème ?','هل هناك مشكلة؟'],proof:['Preuve de livraison','إثبات التسليم'],otp:['Code OTP','رمز التحقق'],photo:['Photo','صورة'],sign:['Signature','توقيع'],confirm:['Confirmer la livraison','تأكيد التسليم'],collect:['Montant encaissé','المبلغ المحصل'],deliveredOk:['Livraison confirmée','تم تأكيد التسليم'],nextMission:['Livraison suivante','التوصيل التالي'],otpHint:['Demandez au client le code affiché sur sa page de suivi.','اطلب من الحريف الرمز الظاهر في صفحة التتبع.'],
 photoHint:['[ toucher pour ouvrir la caméra ]','[ اضغط لفتح الكاميرا ]'],signHint:['Faites signer le client dans le cadre','اطلب من الحريف التوقيع داخل الإطار'],clear:['Effacer','مسح'],
@@ -246,10 +246,11 @@ const segGroup=(list,cls='')=>`<div class="${cls}" style="display:flex;gap:2px;b
 const KPI_ICON=[[/livr|deliver|سُلّم|مسلم/i,'checkCircle','g'],[/retour|return|مرتجع/i,'undo','w'],[/livreur|driver|موزع/i,'scooter','i'],[/encaiss|cod|caisse|solde|montant|revenu|cash|net|tnd|dt\b|reverser|versé/i,'wallet','o'],[/stock|entrep/i,'warehouse','i'],
   [/problème|incident|anomal|manq|مشك/i,'alert','r'],[/tâche|task/i,'checkCircle','i'],[/taux|rate|%|passage|délai/i,'trend','g'],[/transfert|transit/i,'truck','i'],[/colis|commande|parcel|طرد|طلب/i,'box','o']];
 const kpiCard=(label,value,sub,icon,tone)=>{const m=KPI_ICON.find(([re])=>re.test(label));icon=icon||m?.[1]||'chart';tone=tone||m?.[2]||'n';
-  return `<div class="lift" style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:10px;min-width:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:12.5px;color:var(--mute);font-weight:600">${esc(label)}</span>
-      <span style="width:34px;height:34px;border-radius:10px;background:var(--${tone}b);color:var(--${tone}f);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico(icon,18)}</span></div>
-    <span style="font-family:var(--disp);font-size:var(--kpi);font-weight:800;line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere">${esc(value)}</span>${when(sub!=null&&sub!=='',`<span style="font-size:12px;color:var(--mute)">${esc(sub)}</span>`)}</div>`;};
+  return `<div class="lift" style="${CARD};padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;overflow:hidden">
+    <span aria-hidden="true" style="position:absolute;width:120px;height:120px;border-radius:50%;inset-inline-end:-40px;top:-50px;background:var(--${tone}b);opacity:.7"></span>
+    <div style="display:flex;align-items:center;gap:10px;position:relative"><span style="width:38px;height:38px;border-radius:12px;background:var(--${tone}b);color:var(--${tone}f);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ico(icon,19)}</span>
+      <span style="font-size:12.5px;color:var(--mute);font-weight:650;line-height:1.25">${esc(label)}</span></div>
+    <span style="position:relative;font-family:var(--disp);font-size:calc(var(--kpi) + 4px);font-weight:800;line-height:1;letter-spacing:-.03em;overflow-wrap:anywhere">${esc(value)}</span>${when(sub!=null&&sub!=='',`<span style="position:relative;align-self:flex-start;font-size:11.5px;font-weight:650;color:var(--${tone}f);background:var(--${tone}b);padding:3px 9px;border-radius:999px">${esc(sub)}</span>`)}</div>`;};
 const field=(label,inner)=>`<label style="display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font-size:12px;color:var(--mute);font-weight:600">${esc(label)}</span>${inner}</label>`;
 // input that also refreshes the live price quote of an order form
 const inputQ=(key,obj,prop,attrs='')=>`<input class="fld" ${onInput(e=>{state[obj]={...state[obj],[prop]:e.target.value};requestQuote(obj);},key)} value="${esc(state[obj][prop])}" ${attrs}>`;
@@ -263,9 +264,10 @@ const mapBox=(key,h,extra='')=>`<div class="map" data-map="${key}" style="height
 function tplTopBar(){
   const Lx=L(),u=state.session?.user,r=role();
   const roleL={admin:Lx.vAdmin,manager:Lx.vManager,driver:Lx.vDriver,shop:Lx.vShop,client:Lx.vClient}[r]+(myAgency()?' · '+myAgency().name:'');
-  return `<header class="topbar no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
-  <div style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:500;font-size:13px;letter-spacing:0;color:oklch(0.8 0 0)">Delivery</span></div>
-  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span style="font-size:11px;color:oklch(0.78 0 0)">${esc(roleL)}</span></div>`)}
+  const lite=state.guide||['admin','manager','shop'].includes(r),side=!state.guide&&['admin','manager'].includes(r)&&state.prefs.dir==='a';
+  return `<header class="topbar no-print${lite?' lite':''}${side?' side':''}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--chrome);color:#fff;border-bottom:1px solid oklch(1 0 0 / .07)">
+  <div class="tb-brand" style="display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:0.04em">${brandLogo(34)}${esc(BRAND.name)}<span class="hide-sm" style="font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--orange)">DELIVERY</span></div>
+  ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span class="tb-sub" style="font-size:11px;color:oklch(0.78 0 0)">${esc(roleL)}</span></div>`)}
   <div style="flex:1"></div>
   ${tplTaskBadge()}${tplBell()}
   ${when(installEvt,`<button ${on(doInstall)} style="${css(seg(true))}">${ico('download',15)}<span class="hide-sm">${esc(Lx.install)}</span></button>`)}
@@ -360,14 +362,14 @@ function tplNav(){
   const items=navFor().map(([k,code])=>{const onn=state.page===k,count=k==='orders'?nWait:k==='claims'?nClaim:0;return{k,code,label:Lx[k],count,on:onn};});
   const cnt=n=>when(n.count>0,`<span style="background:var(--orange);color:var(--onOrange);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`);
   if(dir==='a'){
-    const btn=n=>`<button class="navbtn" ${on(()=>goPage(n.k))} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'9px 12px',border:'none',borderRadius:10,background:n.on?'rgba(242,140,0,.16)':'transparent',color:n.on?'#fff':'oklch(0.8 0 0)',fontWeight:n.on?700:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'inset 3px 0 0 var(--orange)':'none'})}"><span style="color:${n.on?'var(--orange)':'inherit'};display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${cnt(n)}</button>`;
+    const btn=n=>`<button class="navbtn${n.on?' on':''}" ${on(()=>goPage(n.k))} ${n.on?'aria-current="page"':''} style="${css({display:'flex',alignItems:'center',gap:11,width:'100%',padding:'10px 12px',border:'none',borderRadius:12,background:n.on?'linear-gradient(135deg,var(--orange),var(--orange2))':'transparent',color:n.on?'#171717':'#C9C9C9',fontWeight:n.on?800:550,cursor:'pointer',textAlign:'start',whiteSpace:'nowrap',boxShadow:n.on?'0 8px 22px rgba(242,140,0,.35)':'none'})}"><span style="display:inline-flex">${ico(NAV_ICON[n.k]||'dot',18)}</span><span style="flex:1">${esc(n.label)}</span>${n.on&&n.count>0?`<span style="background:#171717;color:var(--orange);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;min-width:20px;text-align:center">${n.count}</span>`:cnt(n)}</button>`;
     const groups=NAV_GROUPS.map(([gl,keys])=>[gl,items.filter(n=>keys.includes(n.k))]).filter(g=>g[1].length);
     const rest=items.filter(n=>!NAV_GROUPS.some(g=>g[1].includes(n.k)));
     return `<nav class="nav-side no-print" style="width:244px;flex-shrink:0;background:var(--chrome);color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid oklch(1 0 0 / .06)">
       <div class="nav-meta" style="margin:0 4px 14px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
         ${brandLogo(76,20)}
         <b style="font-size:17px;letter-spacing:.06em">${esc(BRAND.name)} <span style="color:var(--orange)">DELIVERY</span></b>
-        <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;color:#BDBDBD;max-width:100%"><span style="color:var(--orange);display:inline-flex">${ico('building',14)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</span></span></div>
+        <span style="display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--orange);background:rgba(242,140,0,.12);border:1px solid rgba(242,140,0,.3);padding:4px 10px;border-radius:999px;max-width:100%"><span style="display:inline-flex">${ico('building',14)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeName())}</span></span></div>
       ${each(groups,([gl,list])=>`<div class="nav-group" style="padding:12px 12px 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.6 0 0)">${esc(gl[li])}</div>${each(list,btn)}`)}${each(rest,btn)}
       <div class="nav-meta" style="margin-top:auto;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;background:oklch(1 0 0 / .04)">
         <span style="width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--onOrange);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">${esc(initials(state.session.user.name))}</span>
@@ -387,6 +389,35 @@ const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').t
 
 function driverRow(d){const t=DS[d.status]?.[2]||'n';return{...d,t,stLabel:(DS[d.status]||DS.off)[lang()==='ar'?1:0],pos:posOf(d),dist:km(posOf(d),agencyPos(agencyById(d.agency_id))||homePos())};}
 
+const newParcel=()=>setState({modal:{type:'newOrder'},oform:{...emptyOrder(),shop_id:state.oform.shop_id}});
+const longDate=()=>new Date().toLocaleDateString(lang()==='ar'?'ar-TN':'fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
+/* progress ring (0–100) for hero banners */
+const ring=(pct,size=132)=>{const r=size/2-9,c=2*Math.PI*r,v=Math.max(0,Math.min(100,pct||0));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle class="ring" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#F28C00" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}"/></svg>`;};
+/* big action tile inside a hero */
+const qaTile=(icon,label,sub,fn,main,attr='')=>`<button class="qa${main?' qa-main':''}" ${on(fn)} ${attr} style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;min-height:112px;border-radius:18px;cursor:pointer;text-align:start;min-width:0;${main?'background:linear-gradient(135deg,#F28C00,#E07F00);color:#171717;border:none;box-shadow:0 10px 24px rgba(242,140,0,.35)':'background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.12)'}">
+  <span style="width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;${main?'background:#171717;color:#F28C00':'background:rgba(242,140,0,.16);color:#F28C00'}">${ico(icon,22)}</span>
+  <b style="font-size:15px;line-height:1.2">${esc(label)}</b>${sub?`<span style="font-size:12px;opacity:.75;margin-top:-6px">${esc(sub)}</span>`:''}</button>`;
+function tplDashHero(){
+  const Lx=L(),d=state.data,k=d.kpis,u=state.session.user;
+  const nWait=d.orders.filter(o=>o.status==='attente').length,pct=k.today?Math.round(k.delivered/k.today*100):0;
+  return `<section class="hero" data-hero style="padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 28px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div style="display:flex;align-items:center;gap:14px">${brandLogo(58,16)}<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+        <span style="font-size:12.5px;color:#BDBDBD;text-transform:capitalize">${esc(longDate())} · <span style="color:#F28C00;font-weight:700">${esc(scopeName())}</span></span>
+        <b style="font-family:var(--disp);font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1.1">${esc(Lx.heroHi)} ${esc(firstName(u.name))} 👋</b></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
+        ${qaTile('scan',Lx.qaScan,Lx.qaScanSub,()=>openScanner(),true,'data-qa="scan"')}
+        ${qaTile('plus',Lx.newParcel,Lx.qaNewSub,newParcel,false,'data-qa="new"')}
+        ${qaTile('route',Lx.qaAssign,nWait?nWait+' '+Lx.qaWaiting:Lx.qaNothing,()=>{state.filter='attente';goPage('orders');},false,'data-qa="assign"')}
+        ${qaTile('file',Lx.qaBrd,Lx.qaBrdSub,()=>goPage('brd'),false,'data-qa="brd"')}
+      </div></div>
+    <div class="hide-sm" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="position:relative;width:150px;height:150px">${ring(pct,150)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-family:var(--disp);font-size:34px;letter-spacing:-.03em">${pct}<span style="font-size:18px">%</span></b><span style="font-size:11.5px;color:#BDBDBD">${k.delivered} / ${k.today} ${esc(Lx.qaDelivered)}</span></div></div>
+      <span style="font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:.06em;text-transform:uppercase">${esc(Lx.qaRate)}</span></div>
+  </section>`;
+}
 function tplDash(){
   const Lx=L(),d=state.data,k=d.kpis,li=lang()==='ar'?1:0,u=Lx.tnd;
   const drivers=d.drivers.filter(x=>x.active).map(driverRow);
@@ -702,12 +733,12 @@ function tplAdmin(){
     ${tplNav()}
     <div style="flex:1;min-width:0;display:flex;flex-direction:column">
       <div class="hdr no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 28px 6px;background:var(--hdr);color:var(--hdrInk)">
-        <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:12px"><span class="hide-sm" style="width:42px;height:42px;border-radius:12px;background:var(--accentSoft);color:var(--of);display:inline-flex;align-items:center;justify-content:center">${ico(NAV_ICON[p]||'dot',22)}</span>
-          <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><h1 style="margin:0;font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-0.02em">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="hide-sm" style="font-size:12.5px;color:var(--mute)">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div></div>
+        <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:12px"><span class="hide-sm" style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#171717;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(242,140,0,.3)">${ico(NAV_ICON[p]||'dot',23)}</span>
+          <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><h1 style="margin:0;font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:-0.025em">${esc(Lx[p])}</h1>${PAGE_SUB[p]?`<span class="hide-sm" style="font-size:12.5px;color:var(--mute)">${esc(PAGE_SUB[p][lang()==='ar'?1:0])}</span>`:''}</div></div>
         ${when(role()==='admin',()=>`<select class="fld no-print" ${onInput(e=>{state.agencyFilter=e.target.value;store.set('saden.agencyFilter',state.agencyFilter);state.sel=null;state.selData=null;state.stats=null;refresh();},'agf')} style="max-width:220px;background:var(--surface)" aria-label="${esc(Lx.agencyLbl)}">${each([['',Lx.allAgencies],...agencyOptions()],([v,l])=>`<option value="${esc(v)}"${String(v)===String(state.agencyFilter)?' selected':''}>${esc(l)}</option>`)}</select>`)}
         ${tplSearchBox()}
-        <button ${on(()=>openScanner())} style="${BTN_GHOST};padding:9px 14px;white-space:nowrap">${ico('scan',17)}<span class="hide-sm">${esc(Lx.scanBtn)}</span></button>
-        <button ${on(()=>setState({modal:{type:'newOrder'},oform:{...emptyOrder(),shop_id:state.oform.shop_id}}))} style="${BTN_PRIMARY};padding:9px 16px;white-space:nowrap">${ico('plus',17)}${esc(Lx.newParcel)}</button>
+        ${when(p!=='dash',()=>`<button ${on(()=>openScanner())} style="${BTN_GHOST};padding:9px 14px;white-space:nowrap">${ico('scan',17)}<span class="hide-sm">${esc(Lx.scanBtn)}</span></button>
+        <button ${on(newParcel)} style="${BTN_PRIMARY};padding:9px 16px;white-space:nowrap">${ico('plus',17)}${esc(Lx.newParcel)}</button>`)}
       </div>
       <div class="pg" style="padding:16px 28px 32px;display:flex;flex-direction:column;gap:var(--gap)">${page}</div>
     </div>
