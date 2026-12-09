@@ -1139,7 +1139,22 @@ let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render();});
 addEventListener('appinstalled',()=>{installEvt=null;render();});
 function doInstall(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render();});}
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+/* automatic update: when a new version is published, the new service worker takes control and the page reloads once
+   (only if a previous version was running and no form is being typed). Checked at start, every 5 min and when the app comes back. */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadCtrl||reloading)return;
+    const busy=()=>state.modal||document.activeElement?.matches?.('input,textarea,select');
+    const go=()=>{if(busy())return setTimeout(go,4000);reloading=true;location.reload();};
+    go();
+  });
+  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(reg=>{
+    const check=()=>reg.update().catch(()=>{});
+    setInterval(check,5*60*1000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+  }).catch(()=>{}));
+}
 addEventListener('online',()=>refresh(true));
 
 /* polling: keep live data fresh, but never while the user is typing */
