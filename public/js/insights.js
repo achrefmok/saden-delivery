@@ -203,3 +203,73 @@ Object.assign(K,{
   wdays:[['Lundi','الاثنين'],['Mardi','الثلاثاء'],['Mercredi','الأربعاء'],['Jeudi','الخميس'],['Vendredi','الجمعة'],['Samedi','السبت'],['Dimanche','الأحد']],
   dlvToSmart:['Utilisez ces résultats au quotidien : la page « Priorités » classe les colis à livrer d’après cet historique.','استعمل هذه النتائج يوميا: صفحة «الأولويات» ترتب الطرود حسب هذا السجل.'],
 });
+
+/* ================================================================ automatic use in parcel creation and parcel page */
+const nkey=s=>' '+String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim()+' ';
+/** zone (délégation) written in the address → chooses the zone, and the city when nothing matches in the current one */
+function autoZone(key){
+  const f=state[key];if(!f||f.zone_id||String(f.address||'').length<4)return false;
+  const a=nkey(f.address),zs=G().zones.filter(z=>z.active!==false&&nkey(z.name).trim().length>=4&&a.includes(nkey(z.name)));
+  if(!zs.length)return false;
+  const best=list=>list.sort((x,y)=>nkey(y.name).length-nkey(x.name).length)[0];
+  const here=zs.filter(z=>z.city_id===+f.dest_city_id);
+  const z=here.length?best(here):(new Set(zs.map(x=>x.city_id)).size===1?best(zs):null);
+  if(!z)return false;
+  state[key]={...f,dest_city_id:String(z.city_id),zone_id:String(z.id)};
+  (state.autoZ||(state.autoZ={}))[key]=z.id;
+  return true;
+}
+const previewTimers={};
+function requestPreview(key){
+  clearTimeout(previewTimers[key]);
+  previewTimers[key]=setTimeout(async()=>{
+    const f=state[key];if(!f)return;
+    const ph=String(f.client_phone||'').replace(/\D/g,'');
+    const sig=JSON.stringify([ph.slice(-8),String(f.address||'').trim().toLowerCase(),f.dest_city_id,f.zone_id,f.shop_id]);
+    const P=state.previews||(state.previews={});
+    if(P[key]?.sig===sig)return;
+    if(ph.length<8){if(P[key]){delete P[key];render();}return;}
+    P[key]={sig,loading:true};
+    try{P[key]={sig,r:await api('insights/preview',{method:'POST',body:{client_phone:f.client_phone,address:f.address,dest_city_id:f.dest_city_id,zone_id:f.zone_id,shop_id:f.shop_id}})};}
+    catch(e){P[key]={sig,err:e.message};}
+    if(state[key])render();
+  },450);
+}
+function tplPreview(key){
+  requestPreview(key);
+  const Lx=L(),p=(state.previews||{})[key],zHint=(state.autoZ||{})[key]&&+(state[key]||{}).zone_id===state.autoZ[key]?zoneById(state.autoZ[key]):null;
+  const hint=zHint?`<div data-autozone style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--gf);background:var(--gb);padding:8px 12px;border-radius:12px">${ico('pin',15)}<span style="flex:1;min-width:0">${esc(Lx.autoZoneK)} : <b>${esc(zHint.name)}</b> · ${esc(cityById(zHint.city_id)?.name||'')}</span></div>`:'';
+  if(!p||p.err||!p.r||p.r.score==null)return hint;
+  const r=p.r,c=LVL[r.level]||LVL.mid,noHist=!r.reasons.some(x=>['phone','address','zone','city','shop'].includes(x.k));
+  const advice=r.level==='low'?Lx.advLow:r.level==='mid'?Lx.advMid:Lx.advHigh;
+  return hint+`<div data-preview style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:${c[1]};color:var(--ink)">
+    ${scoreDot(r,48)}
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+      <b style="color:${c[2]}">${esc(Lx.chanceK)} ${r.score} % · ${esc(Lx['lvl_'+r.level])}</b>
+      <span style="font-size:12.5px;line-height:1.4">${esc(noHist?Lx.advNoHist:advice)}</span>
+      ${r.reasons.length?`<span style="display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px">${each(r.reasons.slice(0,3),x=>`<span style="color:${x.effect>0.05?'var(--gf)':x.effect<-0.05?'var(--rf)':'var(--mute)'}">${x.effect>0.05?'▲':x.effect<-0.05?'▼':'•'} ${esc(reasonL(x))}</span>`)}</span>`:''}
+    </div></div>`;
+}
+/* parcel page: chance of delivery of an active parcel */
+const _tplOrderDetailIns=tplOrderDetail;
+tplOrderDetail=function(){
+  const base=_tplOrderDetailIns(),o=state.selData?.order;
+  if(!o||!['attente','en_agence','arrive','reporte','absent','affecte','accepte','ramasse','livraison','sur_place'].includes(o.status)||o.kind==='pickup')return base;
+  const S=state.oscore||(state.oscore={}),c=S[o.id];
+  if(!c&&!S['_'+o.id]){S['_'+o.id]=1;api('insights/score?ids='+o.id).then(r=>{S[o.id]=r.scores[0]||{none:1};}).catch(()=>{S[o.id]={none:1};}).finally(()=>{delete S['_'+o.id];render();});}
+  if(!c||c.none)return base;
+  const Lx=L(),col=LVL[c.level]||LVL.mid;
+  return `<div style="display:flex;flex-direction:column;gap:10px;align-self:start;min-width:0">
+    <div data-order-score style="${CARD};border:0;padding:12px 14px;display:flex;gap:12px;align-items:center;background:${col[1]}">${scoreDot(c,44)}
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><b style="color:${col[2]}">${esc(Lx.chanceK)} ${c.score} % · ${esc(Lx['lvl_'+c.level])}</b>
+        <span style="display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px">${each((c.reasons||[]).slice(0,3),x=>`<span>${x.effect>0.05?'▲':x.effect<-0.05?'▼':'•'} ${esc(reasonL(x))}</span>`)}</span></div>
+      ${c.action==='call'?`<a href="${esc(telHref(o.client_phone))}" style="${BTN_PRIMARY};text-decoration:none;padding:8px 12px">${ico('phone',15)} ${esc(Lx.aCall)}</a>`:actionChip(c)}
+    </div>${base}</div>`;
+};
+Object.assign(K,{
+  autoZoneK:['Zone détectée dans l’adresse','منطقة مكتشفة من العنوان'],chanceK:['Chance de livraison','فرصة التوصيل'],
+  advHigh:['Bon historique : rien de spécial à faire.','سجل جيد: لا شيء خاص.'],
+  advMid:['Historique moyen : vérifiez le numéro et l’adresse avec le client.','سجل متوسط: تحقق من الرقم والعنوان.'],
+  advLow:['Risque élevé : appelez le client pour confirmer la commande avant d’expédier.','خطر مرتفع: اتصل بالحريف لتأكيد الطلب قبل الإرسال.'],
+  advNoHist:['Pas encore d’historique pour ce client ni cette adresse : estimation d’après la moyenne.','لا يوجد سجل بعد: تقدير حسب المعدل.'],
+});

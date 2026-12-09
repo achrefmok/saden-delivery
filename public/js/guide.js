@@ -72,6 +72,7 @@ const GUIDE=[
   {id:'smart',icon:'sparkle',title:'Priorités et statistiques de livraison',who:'am',body:[
     ['list',['Statistiques → « Livraison & réussite » : en combien de temps les colis sont livrés (moyenne, médiane, 90 %), les villes, délégations et adresses qui réussissent le mieux, les adresses à risque, les meilleures heures et jours.','Menu → « Priorités » : chaque colis actif reçoit un score de 0 à 100 = sa chance d’être livré, calculée sur l’historique (client, adresse, délégation, ville, boutique, tentatives).','Vert = livraison probable, jaune = à surveiller, rouge = appelez le client avant de le faire sortir.']],
     ['steps',['Ouvrez « Priorités » le matin, onglet « À affecter ».','Appelez d’abord les colis rouges (bouton « Appeler avant la sortie ») pour confirmer l’adresse et la présence.','Affectez les délégations dans l’ordre proposé : rendez-vous, puis colis anciens ou déjà tentés, puis les plus sûrs.','Onglet « Chez les livreurs » : même classement pour les colis déjà partis.']],
+    ['list',['Création d’un colis : écrivez la délégation dans l’adresse (ex. « Rue 5, La Marsa ») — la ville et la zone se choisissent toutes seules.','Dès que le téléphone est saisi, la chance de livraison s’affiche : rouge = appelez le client pour confirmer avant d’expédier.','La fiche d’un colis actif montre aussi sa chance de livraison.']],
     ['warn','Le score est une aide : il ne change aucun statut et ne bloque aucun colis.'],
   ]},
   {id:'shop',icon:'store',title:'Espace boutique',who:'s',body:[
