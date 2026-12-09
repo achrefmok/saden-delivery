@@ -13,7 +13,7 @@ function tplCash(){
   const pickReceipt=e=>{const fl=e.target.files?.[0];if(!fl)return;if(fl.size>3e6)return toast(Lx.docTooBig,'err');const fr=new FileReader();fr.onload=()=>{state.cform={...state.cform,attachment:fr.result,attachmentName:fl.name};render();};fr.readAsDataURL(fl);};
   const prefill=o=>()=>{state.cform={...state.cform,...o};render();scrollTo(0,0);};
   const k=state.data.kpis,shopsToday=Math.max(0,k.remit_today),saden=k.saden_today,drv=k.drivers_today,tot=shopsToday+saden+drv||1;
-  const parts=[[Lx.sClient,shopsToday,'var(--navy)'],[Lx.sSaden,saden,'var(--orange)'],[Lx.sDriver,drv,'oklch(0.7 0.1 150)']];
+  const parts=[[Lx.sClient,shopsToday,'var(--navy)'],[Lx.sSaden,saden,'var(--orange)'],[Lx.sDriver,drv,'rgb(111,176,125)']];
   const tabs=[['tx',Lx.movements],['drivers',Lx.driverRemits],['shops',Lx.shopSettlements],['closing',Lx.dayClosing]];
   const typeOpts=Object.keys(CASH_TYPES).map(t=>[t,li?CASH_TYPES[t][0]:t]);
   return `${when(role()==='admin',()=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="color:var(--mute)">${esc(Lx.agencyLbl)}</span><select class="fld" style="max-width:260px" ${onInput(e=>{state.cashAgency=e.target.value;state.cashSum=null;state._cashReq=null;render();},'cash-ag')}>${each(agencyOptions(),([v,l])=>`<option value="${v}"${v===cashAgencyId()?' selected':''}>${esc(l)}</option>`)}</select></div>`)}

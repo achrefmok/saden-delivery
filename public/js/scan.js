@@ -225,7 +225,7 @@ function renderScan(){
 
 /* styles of the scanner layer (outside the themed root: reuse the theme tokens through data-sd) */
 (function(){const st=document.createElement('style');st.textContent=`
-#scanlayer{position:fixed;inset:0;z-index:3000;background:oklch(0.1 0 0 / .7);display:none;align-items:flex-start;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 10px 12px;overflow:auto}
+#scanlayer{position:fixed;inset:0;z-index:3000;background:rgba(3,3,3,.7);display:none;align-items:flex-start;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 10px 12px;overflow:auto}
 #scanbox{width:100%;max-width:440px;background:var(--surface,#fff);color:var(--ink,#111);border-radius:14px;overflow:hidden;font-family:var(--font,sans-serif);font-size:14px}
 #scancam{background:#000;min-height:220px;display:flex;align-items:center;justify-content:center}#scancam video,#scancam-in{width:100%;max-height:46vh;object-fit:cover}
 #scanui{padding:14px;display:flex;flex-direction:column;gap:10px}

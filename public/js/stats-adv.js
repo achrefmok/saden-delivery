@@ -32,7 +32,7 @@ function tplStatsAdv(){
     ${rows.length?each(rows,r=>`<div style="display:grid;grid-template-columns:minmax(0,1.5fr) repeat(${cols.length-1},minmax(70px,1fr));gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px">${each(r,(v,i)=>`<span style="${i?'text-align:end':'font-weight:600'}">${esc(v)}</span>`)}</div>`):empty()}</div></div>`;
   const days=s.days,mx=Math.max(1,...days.map(x=>x.n));
   const volume=days.length?`<div style="display:flex;align-items:flex-end;gap:2px;height:160px">${each(days,x=>`<span title="${esc(x.d+' : '+x.n)}" style="flex:1;min-width:3px;height:${Math.max(2,x.n/mx*150)}px;background:var(--navy);border-radius:4px 4px 0 0"></span>`)}</div>
-    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute)"><span>${esc(days[0].d)}</span><span>${esc(Lx.maxK)} ${mx}</span><span>${esc(days.at(-1).d)}</span></div>`:empty();
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute)"><span>${esc(days[0].d)}</span><span>${esc(Lx.maxK)} ${mx}</span><span>${esc(days[days.length-1].d)}</span></div>`:empty();
   return `${filters}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--gap)" data-adv-kpis>
     ${kpiCard(Lx.parcelsTotal,String(k.total),k.delivered+' '+Lx.deliveredN+' · '+P(k.delivery_rate))}

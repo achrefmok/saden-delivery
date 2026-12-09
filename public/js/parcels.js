@@ -139,7 +139,7 @@ function tplBulkStatus(){
   const go=()=>act(async()=>{const c=state.bulkSt;if(!c.status)throw new Error(Lx.choose);
     const r=await api('parcels/bulk-status',{method:'POST',body:{ids:state.pSel,status:c.status,note:c.note}});
     state.bulkSt=null;state.pSel=[];state.bulkReport=r;await loadParcels();},null);
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-bulk>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:rgba(3,3,3,.55);display:flex;align-items:center;justify-content:center;padding:16px" data-bulk>
     <div style="${CARD};width:min(460px,100%);padding:18px;display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;justify-content:space-between"><b style="font-size:16px">${esc(Lx.bulkStatus)} · ${n} ${esc(Lx.parcels)}</b><button ${on(()=>{state.bulkSt=null;render();})} style="${BTN_GHOST};padding:4px 9px">✕</button></div>
       ${field(Lx.newStatus,`<select class="fld" ${onInput(e=>{state.bulkSt={...state.bulkSt,status:e.target.value};},'bs-st')}><option value="">${esc(Lx.choose)}</option>${each(PSTATUS,k=>`<option value="${k}"${b.status===k?' selected':''}>${esc(stL(k))}</option>`)}</select>`)}

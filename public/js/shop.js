@@ -198,7 +198,7 @@ function tplShopModal(){
         <span style="font-family:var(--mono)">${esc(i.ref)}</span><span>${esc(i.client_name)}${i.role==='pickup'?' ⇄':''}</span><span style="${css(stB(i.status))}">${esc(stL(i.status))}</span><b style="text-align:end">${esc(fmt(i.amount??i.cod))}</b></div>`)}</div>
       <div style="font-size:12px;color:var(--mute)">${each(det.history,h=>`${esc(dtm(h.created_at))} · ${esc(histL(h.action))}<br>`)}</div>`;
   }
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-shop-modal>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:rgba(3,3,3,.55);display:flex;align-items:center;justify-content:center;padding:16px" data-shop-modal>
     <div style="${CARD};width:min(640px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
       <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${esc(title)}</b><button ${on(close)} style="${BTN_GHOST};padding:4px 9px">✕</button></div>${body}</div></div>`;
 }
