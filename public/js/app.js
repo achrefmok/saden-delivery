@@ -310,7 +310,7 @@ function tplLogin(){
       ${field(Lx.phone,input('t-phone','track','phone','type="tel" inputmode="tel" placeholder="+216 …" required'))}
       <button ${on(submitTrack)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.trackBtn)}</button></form>`;
   const tabs=[['staff',Lx.staffTab],['track',Lx.trackTab]];
-  return `<main style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
+  return `<main class="login-main" style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
     <section class="login-hero" style="background:var(--chrome);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden">
       <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%)"></div>
       <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0 0)">${esc(Lx.tagline)}</div></div></div>
@@ -1139,7 +1139,22 @@ let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render();});
 addEventListener('appinstalled',()=>{installEvt=null;render();});
 function doInstall(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render();});}
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+/* automatic update: when a new version is published, the new service worker takes control and the page reloads once
+   (only if a previous version was running and no form is being typed). Checked at start, every 5 min and when the app comes back. */
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadCtrl||reloading)return;
+    const busy=()=>state.modal||document.activeElement?.matches?.('input,textarea,select');
+    const go=()=>{if(busy())return setTimeout(go,4000);reloading=true;location.reload();};
+    go();
+  });
+  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(reg=>{
+    const check=()=>reg.update().catch(()=>{});
+    setInterval(check,5*60*1000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+  }).catch(()=>{}));
+}
 addEventListener('online',()=>refresh(true));
 
 /* polling: keep live data fresh, but never while the user is typing */
