@@ -272,7 +272,7 @@ function tplTopBar(){
   ${when(r,`<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0"><span style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(u?(u.role==='shop'?u.shop_name:u.name):state.trackAuth?.ref)}</span><span class="tb-sub" style="font-size:11px;color:rgb(183,183,183)">${esc(roleL)}</span></div>`)}
   <div style="flex:1"></div>
   ${tplTaskBadge()}${tplBell()}
-  ${when(installEvt,`<button ${on(doInstall)} style="${css(seg(true))}">${ico('download',15)}<span class="hide-sm">${esc(Lx.install)}</span></button>`)}
+  ${when(canInstall(),()=>`<button ${on(doInstall)} data-install style="${css(seg(true))}">${ico('download',15)}<span class="hide-sm">${esc(Lx.install)}</span></button>`)}
   <button ${on(()=>state.guide?(state.guide=null,render()):openGuide())} data-guide-btn title="${esc(Lx.guideBtn)}" style="${css({...seg(!!state.guide),border:'1px solid rgba(255,255,255,.18)'})}">${ico('help',16)}<span class="hide-sm">${esc(Lx.guideBtn)}</span></button>
   <button ${on(()=>setPref({lang:lang()==='ar'?'fr':'ar'}))} data-lang title="${esc(lang()==='ar'?'Français':'العربية')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${lang()==='ar'?'FR':'عربي'}</button>
   <button ${on(()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}))} data-theme-btn aria-label="${esc(state.prefs.theme==='dark'?'Thème clair':'Thème sombre')}" style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)'})}">${ico(state.prefs.theme==='dark'?'sun':'moon',16)}</button>
@@ -828,7 +828,7 @@ function tplMoreSheet(){
           <div style="display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:12px">${each([['fr','Français'],['ar','عربي']],([k,l])=>`<button ${on(()=>setPref({lang:k}))} data-more-lang="${k}" style="border:0;border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer;background:${lang()===k?'var(--surface)':'transparent'};color:var(--ink);box-shadow:${lang()===k?'var(--shadow)':'none'}">${l}</button>`)}</div></div>
         ${row(state.prefs.theme==='dark'?'sun':'moon',state.prefs.theme==='dark'?Lx.light:Lx.dark,()=>setPref({theme:state.prefs.theme==='dark'?'light':'dark'}),'data-more-theme')}
         ${row('help',Lx.guideBtn,()=>{state.moreOpen=false;openGuide();})}
-        ${when(installEvt,()=>row('download',Lx.install,()=>{state.moreOpen=false;doInstall();}))}
+        ${when(canInstall(),()=>row('download',Lx.install,()=>{state.moreOpen=false;doInstall();}))}
         ${row('power',Lx.logout,()=>{state.moreOpen=false;logout();},'data-more-logout')}
       </div>
     </div></div>`;
@@ -1119,7 +1119,7 @@ function render(){
   else if(!r)main=tplLogin();
   else main={admin:tplAdmin,manager:tplAdmin,shop:tplShop,driver:tplDriver,client:tplClient}[r]();
   root.innerHTML=`<div data-sd="1" data-theme="${state.prefs.theme}" data-d="${state.prefs.dir}" dir="${li?'rtl':'ltr'}" style="min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);display:flex;flex-direction:column">
-    ${tplTopBar()}${main}${tplModal()}
+    ${tplTopBar()}${main}${tplModal()}${tplIosInstall()}
     ${when(state.toast,`<div class="toast no-print" role="status" style="background:${state.toast?.kind==='err'?'var(--rb)':'var(--gb)'};color:${state.toast?.kind==='err'?'var(--rf)':'var(--gf)'}">${esc(state.toast?.msg)}</div>`)}
   </div>`;
   document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='dark'?'#0A0A0A':'#171717';
@@ -1138,7 +1138,40 @@ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPU
 let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render();});
 addEventListener('appinstalled',()=>{installEvt=null;render();});
-function doInstall(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render();});}
+const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
+function canInstall(){return !IS_STANDALONE()&&(!!installEvt||IS_IOS);}
+function doInstall(){
+  if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render();});return;}
+  if(IS_IOS){state.iosInstall=true;render();}
+}
+/* iPhone / iPad: Safari has no install prompt, so explain the two taps */
+function tplIosInstall(){
+  if(!state.iosInstall)return '';
+  const Lx=L(),close=()=>{state.iosInstall=false;render();};
+  const shareIco='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const step=(n,icon,txt)=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 0"><span style="width:28px;height:28px;border-radius:50%;background:var(--orange);color:#171717;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${n}</span><span style="flex:1">${esc(txt)}</span><span style="color:var(--orange);display:inline-flex">${icon}</span></div>`;
+  return `<div class="sheet-bg no-print" ${on(e=>{if(e.target.classList.contains('sheet-bg'))close();})} data-ios-install>
+    <div class="sheet" role="dialog" aria-label="${esc(Lx.install)}">
+      <div style="display:flex;align-items:center;gap:12px;padding:8px 0 4px">${brandLogo(48,12)}<div style="flex:1"><b style="font-size:17px">${esc(Lx.iosTitle)}</b><div style="color:var(--mute);font-size:13px">${esc(Lx.iosSub)}</div></div></div>
+      <div style="${CARD};padding:4px 16px;margin-top:12px">
+        ${step(1,shareIco,Lx.iosStep1)}
+        ${step(2,ico('plus',22),Lx.iosStep2)}
+        ${step(3,ico('check',22),Lx.iosStep3)}
+      </div>
+      ${when(!/safari/i.test(navigator.userAgent)||/crios|fxios|edgios/i.test(navigator.userAgent),`<div style="margin-top:12px;padding:12px;border-radius:var(--rs);background:var(--surface2);font-size:13px">${esc(Lx.iosSafari)}</div>`)}
+      <button ${on(close)} style="${BTN_PRIMARY};width:100%;min-height:48px;margin-top:14px">${esc(Lx.iosOk)}</button>
+    </div></div>`;
+}
+Object.assign(K,{
+  iosTitle:['Installer SADEN sur l’iPhone','ثبّت SADEN على الآيفون'],
+  iosSub:['L’app s’ouvrira en plein écran, comme une vraie application.','سيفتح التطبيق بملء الشاشة مثل تطبيق حقيقي.'],
+  iosStep1:['Touchez le bouton Partager en bas de Safari','اضغط على زر المشاركة أسفل Safari'],
+  iosStep2:['Choisissez « Sur l’écran d’accueil »','اختر «إضافة إلى الشاشة الرئيسية»'],
+  iosStep3:['Touchez « Ajouter » : l’icône SADEN apparaît','اضغط «إضافة» فتظهر أيقونة SADEN'],
+  iosSafari:['Ouvrez d’abord ce lien dans Safari : l’installation sur iPhone ne marche que depuis Safari.','افتح هذا الرابط أولاً في Safari: التثبيت على الآيفون يعمل فقط من Safari.'],
+  iosOk:['J’ai compris','فهمت'],
+});
 /* automatic update: when a new version is published, the new service worker takes control and the page reloads once
    (only if a previous version was running and no form is being typed). Checked at start, every 5 min and when the app comes back. */
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
@@ -1178,4 +1211,9 @@ addEventListener('DOMContentLoaded',async function start(){
   if(state.session){try{const {user,agency}=await api('me');saveSession({...state.session,user,agency});}catch{}}
   state.boot=false;render();
   if(role()){if(role()==='driver')startGeo();refresh();}
+  // app shortcuts (long press on the installed icon): ?a=new / ?a=scan
+  const sc=new URLSearchParams(location.search).get('a');
+  if(sc&&role()){history.replaceState(null,'',location.pathname);
+    if(sc==='new'&&isStaff())newParcel();
+    else if(sc==='scan'&&(isStaff()||role()==='driver'))setTimeout(()=>openScanner(),300);}
 });

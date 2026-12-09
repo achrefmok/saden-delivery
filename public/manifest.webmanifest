@@ -1,18 +1,25 @@
 {
+  "id": "/",
   "name": "SADEN Delivery",
   "short_name": "SADEN",
   "description": "Plateforme logistique : agence, livreurs, boutiques et suivi client.",
   "lang": "fr",
+  "dir": "auto",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0d1426",
-  "theme_color": "#1b2a4e",
+  "background_color": "#171717",
+  "theme_color": "#171717",
   "categories": ["business", "productivity"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nouveau colis", "short_name": "Nouveau", "url": "/?a=new", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Scanner un colis", "short_name": "Scanner", "url": "/?a=scan", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
