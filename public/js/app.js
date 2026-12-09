@@ -310,7 +310,7 @@ function tplLogin(){
       ${field(Lx.phone,input('t-phone','track','phone','type="tel" inputmode="tel" placeholder="+216 …" required'))}
       <button ${on(submitTrack)} type="button" data-submit style="${BTN_PRIMARY};min-height:48px">${spin()}${esc(Lx.trackBtn)}</button></form>`;
   const tabs=[['staff',Lx.staffTab],['track',Lx.trackTab]];
-  return `<main style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
+  return `<main class="login-main" style="flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
     <section class="login-hero" style="background:var(--chrome);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden">
       <div style="position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,0,.35),transparent 70%)"></div>
       <div style="display:flex;align-items:center;gap:12px;position:relative">${brandLogo(52,14)}<div><b style="font-size:20px;letter-spacing:.02em">${esc(BRAND.full)}</b><div style="font-size:13px;color:oklch(0.78 0 0)">${esc(Lx.tagline)}</div></div></div>
