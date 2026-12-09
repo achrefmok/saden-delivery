@@ -159,7 +159,7 @@ function tplOpsModal(){
       ${field(Lx.dueK,`<input class="fld" type="datetime-local" ${onInput(e=>upd('due_at',e.target.value),'om-tdue')} value="${esc(m.due_at||'')}">`)}`;
     submit=()=>act(async()=>{const c=state.opsModal;await api('tasks',{method:'POST',body:{order_id:c.order_id,type:c.type,message:c.message,due_at:c.due_at?new Date(c.due_at).toISOString():undefined}});state.opsModal=null;await loadTaskCount();},Lx.saved);
   }
-  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:oklch(0.1 0 0 / .55);display:flex;align-items:center;justify-content:center;padding:16px" data-ops-modal>
+  return `<div class="no-print" style="position:fixed;inset:0;z-index:1500;background:rgba(3,3,3,.55);display:flex;align-items:center;justify-content:center;padding:16px" data-ops-modal>
     <div style="${CARD};width:min(460px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
       <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${esc(title)}</b><button ${on(close)} style="${BTN_GHOST};padding:4px 9px">✕</button></div>
       ${body}<button ${on(submit)} style="${BTN_PRIMARY};min-height:44px">${spin()}${esc(Lx.confirmAction)}</button></div></div>`;
@@ -187,7 +187,7 @@ function tplOrderOps(o){
 function tplTaskBadge(){
   if(!isStaff())return '';
   const tc=state.taskCount||{open:0,due:0};
-  return `<button ${on(()=>{state.opsTab='tasks';state.ops=null;goPage('ops');})} title="${esc(L().tasksTitle)}" aria-label="${esc(L().tasksTitle)}" data-taskbadge style="${css({...seg(false),border:'1px solid oklch(1 0 0 / .18)',position:'relative'})}">${ico('checkCircle',17)}${tc.open?`<span style="position:absolute;top:-6px;inset-inline-end:-6px;background:${tc.due?'var(--rf)':'var(--orange)'};color:${tc.due?'#fff':'var(--onOrange)'};font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px">${tc.open>99?'99+':tc.open}</span>`:''}</button>`;
+  return `<button ${on(()=>{state.opsTab='tasks';state.ops=null;goPage('ops');})} title="${esc(L().tasksTitle)}" aria-label="${esc(L().tasksTitle)}" data-taskbadge style="${css({...seg(false),border:'1px solid rgba(255,255,255,.18)',position:'relative'})}">${ico('checkCircle',17)}${tc.open?`<span style="position:absolute;top:-6px;inset-inline-end:-6px;background:${tc.due?'var(--rf)':'var(--orange)'};color:${tc.due?'#fff':'var(--onOrange)'};font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px">${tc.open>99?'99+':tc.open}</span>`:''}</button>`;
 }
 /* shop space: pickup requests (demande d'enlèvement) */
 function tplShopPickups(){
