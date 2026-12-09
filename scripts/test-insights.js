@@ -65,5 +65,12 @@ if (sousse) {
   else ok(true, 'pas de colis d’une autre agence à tester');
 }
 
+console.log('3. Score pendant la création du colis');
+const pv = await G('POST', 'insights/preview', { client_phone: '+216 55 700 100', address: 'Rue prio 1', dest_city_id: city.id, zone_id: zone.id });
+ok(pv.s === 200 && pv.score >= 0 && pv.score <= 100 && Array.isArray(pv.reasons), 'aperçu du score (rien enregistré)', pv);
+ok((await G('POST', 'insights/preview', { client_phone: '12' })).score === null, 'numéro incomplet : pas de score');
+ok((await S('POST', 'insights/preview', { client_phone: '+216 55 700 100', dest_city_id: city.id })).s === 200, 'boutique : aperçu autorisé');
+ok((await D('POST', 'insights/preview', { client_phone: '+216 55 700 100' })).s === 403, 'livreur : refusé');
+
 console.log(`\n${pass} réussis, ${failN} échoués`);
 process.exit(failN ? 1 : 0);
