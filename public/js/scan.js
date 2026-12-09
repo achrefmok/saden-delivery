@@ -22,36 +22,49 @@ function qrSvg(text,px=72){
 /* ---------- printable label 10×15 cm ---------- */
 /* 10×15 label: one label per page (A6 / thermal 100×150) or four per A4 sheet; same markup for both. */
 const LABEL_CSS=`
-  *{box-sizing:border-box}html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
-  .l{width:100mm;height:150mm;padding:4mm;display:flex;flex-direction:column;gap:2.5mm;overflow:hidden}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:3mm}.box{border:0.4mm solid #000;border-radius:1.5mm;padding:2.5mm}
-  .k{font-size:7pt;text-transform:uppercase;letter-spacing:.06em;color:#333}.v{font-size:10pt;font-weight:700}.big{font-size:15pt;font-weight:800}
-  .qr{width:34mm;height:34mm}.qr svg{width:100%;height:100%}
-  .bc{display:flex;justify-content:center}.bc svg{width:72mm;height:auto;display:block}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+  .l{width:100mm;height:150mm;padding:3.5mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:2.5mm}.box{border:0.4mm solid #000;border-radius:2mm;padding:2.2mm 2.5mm}
+  .k{font-size:6.8pt;text-transform:uppercase;letter-spacing:.08em;color:#333;font-weight:700}.v{font-size:10pt;font-weight:700}.big{font-size:15pt;font-weight:800;line-height:1.1}
+  .head{display:flex;align-items:stretch;gap:2mm}.band{flex:1;background:#000;color:#fff;border-radius:2mm;padding:1.8mm 2.5mm;display:flex;align-items:center;gap:2.2mm}
+  .band img{width:12mm;height:12mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.5mm}
+  .tri{width:21mm;border:0.7mm solid #000;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .tri b{font-size:20pt;letter-spacing:.02em}.tri span{font-size:5.5pt;letter-spacing:.1em;text-transform:uppercase;margin-top:.6mm}
+  .qr{width:27mm;height:27mm;flex-shrink:0}.qr svg{width:100%;height:100%}
+  .bc{display:flex;justify-content:center}.bc svg{width:74mm;height:auto;display:block}
+  .dest{border-width:0.8mm;padding:0;overflow:hidden}.dest .in{padding:2.2mm 2.5mm}
+  .zone{background:#000;color:#fff;padding:1.6mm 2.5mm;font-size:13pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em;display:flex;justify-content:space-between;gap:2mm}
+  .cod{background:#000;color:#fff;border-color:#000}.cod .k{color:#fff}
   @media screen{body{background:#ddd}.l{margin:10px auto;background:#fff;box-shadow:0 2px 10px #0003}}
   `;
 function labelBody(o){
   const q=qrcode(0,'M');q.addData(o.ref);q.make();
   const qr=q.createSvgTag({cellSize:4,margin:0,scalable:true});
-  const u=L().tnd,cod=o.payment_mode==='prepaid'?L().paid:fmt(o.cod,u);
+  const u=L().tnd,paid=o.payment_mode==='prepaid'||!(+o.cod);
+  const code=/^[A-Z]{3}\d/.test(o.ref)?o.ref.slice(0,3):'SD';
   return `<div class="l">
-  <div class="row"><div style="display:flex;flex-direction:column;gap:1mm"><div style="display:flex;align-items:center;gap:2mm"><img src="${BRAND.logoPrint}" alt="" style="width:13mm;height:13mm;object-fit:contain"><b style="font-size:13pt;letter-spacing:.06em">${esc(BRAND.full.toUpperCase())}</b></div><div style="font-family:monospace;font-size:17pt;font-weight:700">${esc(o.ref)}</div>
-    <div style="font-size:8pt">${esc(dm(o.created_at))} · ${esc(o.intercity?'INTER-VILLES':'LOCAL')}${o.external_ref?' · '+esc(o.external_ref):''}</div></div>
+  <div class="head"><div class="band"><img src="${BRAND.logoPrint}" alt=""><div style="display:flex;flex-direction:column;line-height:1.05"><b style="font-size:13pt;letter-spacing:.08em">${esc(BRAND.name)}</b><span style="font-size:7.5pt;letter-spacing:.32em;font-weight:700">DELIVERY</span></div>
+    <div style="margin-inline-start:auto;text-align:end;font-size:6.5pt;line-height:1.3;opacity:.9">Livraison partout<br>en Tunisie</div></div>
+    <div class="tri"><b>${esc(code)}</b><span>tri</span></div></div>
+  <div class="row"><div style="display:flex;flex-direction:column;gap:1mm;min-width:0"><div style="font-family:monospace;font-size:20pt;font-weight:700;letter-spacing:.02em">${esc(o.ref)}</div>
+    <div style="font-size:8pt">${esc(dm(o.created_at))} · ${esc(o.intercity?'INTER-VILLES':'LOCAL')}${o.external_ref?' · Réf. '+esc(o.external_ref):''}</div>
+    <div class="bc" style="justify-content:flex-start">${code128Svg(o.ref,{h:40,module:2,font:12})}</div></div>
     <div class="qr">${qr}</div></div>
-  <div class="bc">${code128Svg(o.ref,{h:46,module:2,font:13})}</div>
-  <div class="box" style="border-width:0.7mm"><div class="k">Destinataire</div><div class="big">${esc(o.client_name)}</div><div class="v">${esc(fmtPhone(o.client_phone))}</div>
-    <div style="font-size:9.5pt;margin-top:1mm">${esc(o.address)}</div><div class="big" style="margin-top:1mm">${esc(o.dest_city_name||'')}${o.zone_name?' — '+esc(o.zone_name):''}</div></div>
+  <div class="box dest"><div class="in"><div class="k">Destinataire</div><div class="big">${esc(o.client_name)}</div><div class="v">${esc(fmtPhone(o.client_phone))}${o.client_phone2?' · '+esc(fmtPhone(o.client_phone2)):''}</div>
+    <div style="font-size:9.5pt;margin-top:1mm">${esc(o.address)}</div></div>
+    <div class="zone"><span>${esc(o.zone_name||o.dest_city_name||'')}</span><span>${o.zone_name?esc(o.dest_city_name||''):''}</span></div></div>
   <div class="box"><div class="k">Expéditeur</div><div class="v">${esc(o.sender_name||o.shop_name||'')}</div><div style="font-size:8.5pt">${esc(o.sender_phone?fmtPhone(o.sender_phone):'')} ${esc(o.sender_address||'')}</div></div>
-  <div class="row"><div class="box" style="flex:1;text-align:center"><div class="k">À encaisser (COD)</div><div class="big">${esc(cod)}</div></div>
-    <div class="box" style="text-align:center;min-width:24mm"><div class="k">Colis</div><div class="v">${o.pieces||1} pc${o.weight?' · '+o.weight+' kg':''}</div></div></div>
-  <div style="font-size:8pt">${esc(o.description||'')}${o.notes?' — '+esc(o.notes):''}</div>
-  <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;border-top:0.3mm solid #000;padding-top:1.5mm"><span>${esc(o.origin_agency_name||'')} → ${esc(o.dest_agency_name||'')}</span><span>${esc(location.host)}/?t=${esc(o.ref)}</span></div>
+  <div class="row" style="align-items:stretch"><div class="box${paid?'':' cod'}" style="flex:1;text-align:center"><div class="k">${paid?'Paiement':'À encaisser (COD)'}</div><div class="big" style="font-size:${paid?13:17}pt">${paid?'PAYÉ — rien à encaisser':esc(fmt(o.cod,u))}</div></div>
+    <div class="box" style="text-align:center;min-width:24mm;display:flex;flex-direction:column;justify-content:center"><div class="k">Colis</div><div class="v">${o.pieces||1} pc${o.weight?' · '+o.weight+' kg':''}</div></div></div>
+  ${o.description||o.notes?`<div style="font-size:8pt"><b>Contenu :</b> ${esc(o.description||'')}${o.notes?' — '+esc(o.notes):''}</div>`:''}
+  <div style="flex:1;min-height:8mm;border:0.3mm dashed #000;border-radius:2mm;padding:1.5mm 2.5mm;font-size:6.8pt;letter-spacing:.08em;text-transform:uppercase;color:#333;font-weight:700">Remarques livreur / signature</div>
+  <div style="display:flex;justify-content:space-between;gap:2mm;font-size:7.5pt;border-top:0.3mm solid #000;padding-top:1.5mm"><span>${esc(o.origin_agency_name||'')} → ${esc(o.dest_agency_name||'')}</span><span>Suivi : ${esc(location.host)}/?t=${esc(o.ref)}</span></div>
   </div>`;
 }
 function labelsHtml(list,format='a6'){
   const a4=format==='a4';
-  const page=a4?`@page{size:A4;margin:0}.sheet{width:210mm;height:297mm;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;align-items:center;justify-items:center;page-break-after:always}.sheet .l{height:146mm}@media screen{.sheet{margin:10px auto;background:#fff;box-shadow:0 2px 10px #0003}.sheet .l{margin:0;box-shadow:none;outline:0.2mm dashed #bbb}}`
-    :`@page{size:100mm 150mm;margin:0}.l{page-break-after:always}`;
+  const page=a4?`@page{size:A4;margin:0}.sheet{width:210mm;height:296mm;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148mm 148mm;align-items:center;justify-items:center;overflow:hidden}.sheet:not(:last-child){break-after:page}.sheet .l{height:146mm}@media screen{.sheet{margin:10px auto;background:#fff;box-shadow:0 2px 10px #0003}.sheet .l{margin:0;box-shadow:none;outline:0.2mm dashed #bbb}}`
+    :`@page{size:100mm 150mm;margin:0}.l{height:149.5mm}.l:not(:last-child){break-after:page}`;
   const labels=list.map(labelBody);
   const content=a4?Array.from({length:Math.ceil(labels.length/4)},(_,i)=>`<div class="sheet">${labels.slice(i*4,i*4+4).join('')}</div>`).join(''):labels.join('');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Étiquettes (${list.length})</title><style>${page}${LABEL_CSS}</style></head><body>${content}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
