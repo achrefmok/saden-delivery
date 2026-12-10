@@ -23,7 +23,9 @@ function qrSvg(text,px=72){
 /* 10×15 label: one label per page (A6 / thermal 100×150) or four per A4 sheet; same markup for both. */
 const LABEL_CSS=`
   *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
-  .l{width:100mm;height:150mm;padding:3.5mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden}
+  .inv{width:100%;border-collapse:collapse;font-size:7.5pt}.inv th{background:#e6e6e6;font-weight:700;text-align:start;padding:.5mm 1.2mm}.inv td{padding:.6mm 1.2mm;border-bottom:0.2mm solid #999}.inv th:not(:first-child),.inv td:not(:first-child){text-align:end;white-space:nowrap}.inv td:first-child{max-width:52mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.6mm 1.4mm;font-size:7.5pt;align-items:center}.tot b{background:#e6e6e6;padding:.4mm 1.2mm;font-weight:700;margin-inline-end:1.2mm}
+  .l{width:100mm;height:150mm;padding:3.5mm;display:flex;flex-direction:column;gap:1.4mm;overflow:hidden}.l>*{flex-shrink:0}.l>.rmk{flex:1 1 0;min-height:4.5mm}
   .row{display:flex;justify-content:space-between;align-items:center;gap:2.5mm}.box{border:0.4mm solid #000;border-radius:2mm;padding:2.2mm 2.5mm}
   .k{font-size:6.8pt;text-transform:uppercase;letter-spacing:.08em;color:#333;font-weight:700}.v{font-size:10pt;font-weight:700}.big{font-size:15pt;font-weight:800;line-height:1.1}
   .head{display:flex;align-items:stretch;gap:2mm}.band{flex:1;background:#000;color:#fff;border-radius:2mm;padding:1.8mm 2.5mm;display:flex;align-items:center;gap:2.2mm}
@@ -37,6 +39,17 @@ const LABEL_CSS=`
   .cod{background:#000;color:#fff;border-color:#000}.cod .k{color:#fff}
   @media screen{body{background:#ddd}.l{margin:10px auto;background:#fff;box-shadow:0 2px 10px #0003}}
   `;
+/* Désignation + TVA block (amounts are TTC: HT = TTC / 1.19). Base: COD, else the declared goods value. */
+const LABEL_VAT=19;
+function labelInvoice(o){
+  const ttc=o.payment_mode!=='prepaid'&&+o.cod>0?+o.cod:+o.goods_value>0?+o.goods_value:0;
+  const notes=o.notes?`<div style="font-size:7.5pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Note :</b> ${esc(o.notes)}</div>`:'';
+  if(!ttc)return (o.description?`<div style="font-size:8pt"><b>Contenu :</b> ${esc(o.description)}</div>`:'')+notes;
+  const n=Math.max(1,parseInt(o.pieces)||1),r3=v=>(Math.round(v*1000)/1000).toFixed(3),ht=ttc/(1+LABEL_VAT/100);
+  return `<table class="inv"><thead><tr><th>Désignation</th><th>P.U</th><th>Qté</th><th>Total</th></tr></thead>
+    <tbody><tr><td dir="auto">${esc(o.description||'Marchandise')}</td><td>${r3(ttc/n)}</td><td>${n}</td><td>${r3(ttc)}</td></tr></tbody></table>
+  <div class="tot"><span>Total HT</span><b>${r3(ht)} DT</b><span>TVA</span><b>${LABEL_VAT} %</b><span>Total TTC</span><b>${r3(ttc)} DT</b></div>${notes}`;
+}
 function labelBody(o){
   const q=qrcode(0,'M');q.addData(o.ref);q.make();
   const qr=q.createSvgTag({cellSize:4,margin:0,scalable:true});
@@ -48,16 +61,16 @@ function labelBody(o){
     <div class="tri"><b>${esc(code)}</b><span>tri</span></div></div>
   <div class="row"><div style="display:flex;flex-direction:column;gap:1mm;min-width:0"><div style="font-family:monospace;font-size:20pt;font-weight:700;letter-spacing:.02em">${esc(o.ref)}</div>
     <div style="font-size:8pt">${esc(dm(o.created_at))} · ${esc(o.intercity?'INTER-VILLES':'LOCAL')}${o.external_ref?' · Réf. '+esc(o.external_ref):''}</div>
-    <div class="bc" style="justify-content:flex-start">${code128Svg(o.ref,{h:40,module:2,font:12})}</div></div>
+    <div class="bc" style="justify-content:flex-start">${code128Svg(o.ref,{h:32,module:2,font:11})}</div></div>
     <div class="qr">${qr}</div></div>
   <div class="box dest"><div class="in"><div class="k">Destinataire</div><div class="big">${esc(o.client_name)}</div><div class="v">${esc(fmtPhone(o.client_phone))}${o.client_phone2?' · '+esc(fmtPhone(o.client_phone2)):''}</div>
-    <div style="font-size:9.5pt;margin-top:1mm">${esc(o.address)}</div></div>
+    <div style="font-size:9.5pt;margin-top:1mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(o.address)}</div></div>
     <div class="zone"><span>${esc(o.zone_name||o.dest_city_name||'')}</span><span>${o.zone_name?esc(o.dest_city_name||''):''}</span></div></div>
-  <div class="box"><div class="k">Expéditeur</div><div class="v">${esc(o.sender_name||o.shop_name||'')}</div><div style="font-size:8.5pt">${esc(o.sender_phone?fmtPhone(o.sender_phone):'')} ${esc(o.sender_address||'')}</div></div>
+  <div class="box"><div class="k">Expéditeur</div><div class="v">${esc(o.sender_name||o.shop_name||'')}</div><div style="font-size:8.5pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(o.sender_phone?fmtPhone(o.sender_phone):'')} ${esc(o.sender_address||'')}</div></div>
   <div class="row" style="align-items:stretch"><div class="box${paid?'':' cod'}" style="flex:1;text-align:center"><div class="k">${paid?'Paiement':'À encaisser (COD)'}</div><div class="big" style="font-size:${paid?13:17}pt">${paid?'PAYÉ — rien à encaisser':esc(fmt(o.cod,u))}</div></div>
     <div class="box" style="text-align:center;min-width:24mm;display:flex;flex-direction:column;justify-content:center"><div class="k">Colis</div><div class="v">${o.pieces||1} pc${o.weight?' · '+o.weight+' kg':''}</div></div></div>
-  ${o.description||o.notes?`<div style="font-size:8pt"><b>Contenu :</b> ${esc(o.description||'')}${o.notes?' — '+esc(o.notes):''}</div>`:''}
-  <div style="flex:1;min-height:8mm;border:0.3mm dashed #000;border-radius:2mm;padding:1.5mm 2.5mm;font-size:6.8pt;letter-spacing:.08em;text-transform:uppercase;color:#333;font-weight:700">Remarques livreur / signature</div>
+  ${labelInvoice(o)}
+  <div class="rmk" style="border:0.3mm dashed #000;border-radius:2mm;padding:1mm 2.5mm;line-height:1;font-size:6.5pt;letter-spacing:.08em;text-transform:uppercase;color:#333;font-weight:700">Remarques livreur / signature</div>
   <div style="display:flex;justify-content:space-between;gap:2mm;font-size:7.5pt;border-top:0.3mm solid #000;padding-top:1.5mm"><span>${esc(o.origin_agency_name||'')} → ${esc(o.dest_agency_name||'')}</span><span>Suivi : ${esc(location.host)}/?t=${esc(o.ref)}</span></div>
   </div>`;
 }

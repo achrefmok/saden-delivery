@@ -4,7 +4,7 @@ const PAYMENT_MODES={cod:['Contre-remboursement','الدفع عند الاستل
 const PARCEL_TYPES={standard:['Standard','عادي'],fragile:['Fragile','قابل للكسر'],document:['Document','وثيقة'],volumineux:['Volumineux','كبير الحجم'],alimentaire:['Alimentaire','غذائي']};
 const pmL=k=>(PAYMENT_MODES[k]||[k,k])[lang()==='ar'?1:0];
 const ptL=k=>k?(PARCEL_TYPES[k]||[k,k])[lang()==='ar'?1:0]:'—';
-const emptyRule=()=>({id:null,name:'',service:'local',agency_id:'',origin_city_id:'',dest_city_id:'',zone_id:'',shop_id:'',parcel_type:'',min_weight:'',max_weight:'',min_km:'',max_km:'',price:'',driver_share:'',saden_commission:'0',priority:'0',active:true});
+const emptyRule=()=>({id:null,name:'',service:'local',agency_id:'',origin_city_id:'',dest_city_id:'',zone_id:'',shop_id:'',parcel_type:'',min_weight:'',max_weight:'',min_km:'',max_km:'',price:'',driver_share:'',saden_commission:'0',return_price:'',priority:'0',active:true});
 
 /* live quote for order forms: debounced call to /pricing/simulate */
 const quoteTimers={};
@@ -27,6 +27,7 @@ function tplQuote(key){
   return `<div style="padding:10px 12px;border-radius:var(--r);background:var(--ib);color:var(--if);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px">
     <span>${esc(Lx.deliveryFee)} <b>${esc(fmt(r.delivery_fee,u))}</b></span>
     <span>${esc(Lx.toRemit)} <b>${esc(fmt(r.amount_to_remit,u))}</b></span>
+    ${when(r.return_fee!=null,()=>`<span>${esc(Lx.returnFeeIf)} <b>${esc(fmt(r.return_fee,u))}</b></span>`)}
     <span style="opacity:.8">${esc(r.service==='intercity'?Lx.inter:Lx.local)}${r.km!=null?' · '+kmL(r.km):''} · ${esc(r.rule.name||('#'+r.rule.id))}</span>
   </div>`;
 }
@@ -86,6 +87,7 @@ function tplPricing(){
           ${field(Lx.driverShare+' ('+u+')',input('pr-ds','pform','driver_share','inputmode="decimal"'))}
           ${field(Lx.codCommission+' %',input('pr-com','pform','saden_commission','inputmode="decimal"'))}
         </div>
+        ${field(Lx.returnFee+' ('+u+')',input('pr-ret','pform','return_price',`inputmode="decimal" placeholder="${esc(Lx.returnFeeDefault)}"`))}
         <div style="display:flex;gap:8px"><button ${on(save)} style="${BTN_PRIMARY};flex:1">${spin()}${esc(Lx.save)}</button>${when(f.id,()=>`<button ${on(()=>{state.pform=emptyRule();render();})} style="${BTN_GHOST}">${esc(Lx.cancel)}</button>`)}</div>
       </div>`)}
       <div style="${CARD};padding:var(--pad);display:flex;flex-direction:column;gap:10px">
@@ -118,7 +120,7 @@ function tplPricing(){
         ${each(['local','intercity'],svc=>`<div style="padding:8px var(--pad);font-weight:700;border-top:1px solid var(--line)">${esc(svc==='local'?Lx.local:Lx.inter)}</div>`+each(P.rules.filter(r=>r.service===svc),r=>`
           <div style="display:grid;grid-template-columns:${grid};gap:10px;align-items:center;padding:9px var(--pad);border-top:1px solid var(--line);${r.active?'':'opacity:.5'}">
             <span style="display:flex;flex-direction:column;min-width:0"><b style="font-weight:600">${esc(r.name||'#'+r.id)}</b><span style="font-size:12px;color:var(--mute)">${esc(ruleCriteria(r))}</span></span>
-            <span style="text-align:end;font-weight:700">${esc(fmt(r.price))}</span><span style="text-align:end">${esc(fmt(r.driver_share))}</span><span style="text-align:end">${r.saden_commission} %</span><span style="text-align:end">${r.priority}</span>
+            <span style="text-align:end;font-weight:700">${esc(fmt(r.price))}<small style="display:block;font-weight:500;font-size:11px;color:var(--mute)">${esc(Lx.returnShort)} ${esc(fmt(r.return_price??(r.service==='intercity'?3:1)))}</small></span><span style="text-align:end">${esc(fmt(r.driver_share))}</span><span style="text-align:end">${r.saden_commission} %</span><span style="text-align:end">${r.priority}</span>
             <span style="display:flex;gap:4px;justify-content:flex-end">${when(admin,()=>`<button ${on(edit(r))} style="${BTN_GHOST};padding:5px 9px;font-size:12px">✎</button><button ${on(toggle(r))} style="${BTN_GHOST};padding:5px 9px;font-size:12px;color:${r.active?'var(--rf)':'var(--gf)'}">${esc(r.active?Lx.deactivate:Lx.activate)}</button>`)}</span>
           </div>`))}
       </div></div>
@@ -129,6 +131,7 @@ function tplPricing(){
 Object.assign(K,{
   pricing:['Tarifs','التعريفات'],newRule:['Nouvelle règle tarifaire','قاعدة تعريفة جديدة'],editRule:['Modifier la règle','تعديل القاعدة'],service:['Service','الخدمة'],priority:['Priorité','الأولوية'],
   criteriaHint:['Laissez « Tous » pour ne pas filtrer : la règle la plus précise qui correspond s’applique.','اترك « الكل » لعدم التصفية: تطبق القاعدة الأكثر دقة.'],any:['Tous','الكل'],
+  returnFee:['Frais de retour','معلوم الإرجاع'],returnFeeIf:['Si retour','في حال الإرجاع'],returnShort:['retour','إرجاع'],returnFeeDefault:['Vide = 1 local / 3 inter-villes','فارغ = 1 محلي / 3 بين المدن'],
   parcelType:['Type de colis','نوع الطرد'],price:['Prix','السعر'],driverShare:['Part livreur','حصة الموزع'],codCommission:['Commission COD','عمولة التحصيل'],
   simulator:['Simulateur de prix','محاكي السعر'],simulate:['Calculer','احسب'],weight:['Poids (kg)','الوزن (كغ)'],payment:['Paiement','الدفع'],
   deliveryFee:['Frais de livraison','معلوم التوصيل'],toRemit:['À reverser à la boutique','المبلغ المرجع للمتجر'],pricingRules:['Règles tarifaires','قواعد التعريفة'],

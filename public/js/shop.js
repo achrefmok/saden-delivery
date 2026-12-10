@@ -206,7 +206,7 @@ async function openShopBrd(id){state.shopModal={kind:'brd',loading:true};render(
 async function exportBrdXlsx(det){
   try{await loadLib('xlsx');const b=det.manifest;
     const rows=[['Code','Client','Téléphone','Ville','Statut','CR','Frais','Montant'],...det.items.map(i=>[i.ref,i.client_name,fmtPhone(i.client_phone),i.dest_city_name||'',stL(i.status),i.cod,i.delivery_fee,i.amount??''])];
-    const t=b.totals||{};if(b.type==='settlement')rows.push([],['Encaissé (CR)',t.collected],['Honoraires',t.honoraires??(t.collected-t.due)],['Reste à payer',t.due],['Retenue à la source '+(t.rs_rate||0)+' %',t.rs],['Déjà versé',t.remitted_before],['Net à payer',t.balance],['Montant versé',t.paid]);
+    const t=b.totals||{};if(b.type==='settlement')rows.push([],['Encaissé (CR)',t.collected],['Honoraires',t.honoraires??(t.collected-t.due)],['Frais de retour',t.return_fees||0],['Reste à payer',t.due],['Retenue à la source '+(t.rs_rate||0)+' %',t.rs],['Déjà versé',t.remitted_before],['Net à payer',t.balance],['Montant versé',t.paid]);
     const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,b.ref.slice(0,30));XLSX.writeFile(wb,b.ref+'.xlsx');
   }catch(e){toast(e.message,'err');}
 }
@@ -243,7 +243,7 @@ function tplShopReturns(d){
 function tplShopPayTotals(t){
   const Lx=L(),u=Lx.tnd,row=(l,v,b)=>`<div style="display:flex;justify-content:space-between;${b?'font-weight:700':''}"><span>${esc(l)}</span><span>${esc(v)}</span></div>`;
   return `<div style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;padding:10px;border-radius:var(--r);background:var(--surface2)">
-    ${row(Lx.nDelivered,String(t.orders??0))}${row(Lx.nReturned,String(t.returned??0))}${row(Lx.crAfter,fmt(t.collected,u))}${row(Lx.totalFees,fmt(t.honoraires??(t.collected-t.due),u))}${row(Lx.restToPay,fmt(t.due,u))}
+    ${row(Lx.nDelivered,String(t.orders??0))}${row(Lx.nReturned,String(t.returned??0))}${row(Lx.crAfter,fmt(t.collected,u))}${row(Lx.totalFees,fmt(t.honoraires??(t.collected-t.due),u))}${when(t.return_fees,()=>row(Lx.returnFee,'-'+fmt(t.return_fees,u)))}${row(Lx.restToPay,fmt(t.due,u))}
     ${row(Lx.rsK+' '+(t.rs_rate||0)+' %',fmt(t.rs,u))}${t.remitted_before?row(Lx.alreadyPaid,fmt(t.remitted_before,u)):''}${row(Lx.netToPay,fmt(t.paid??t.balance,u),true)}</div>`;
 }
 function tplShopPayments(d){

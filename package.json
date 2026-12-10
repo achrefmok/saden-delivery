@@ -18,7 +18,8 @@
     "test:fleet": "node scripts/test-fleet.js",
     "test:refs": "node scripts/test-refs.js",
     "test:insights": "node scripts/test-insights.js",
-    "test:geo-tn": "node scripts/test-geo-tn.js"
+    "test:geo-tn": "node scripts/test-geo-tn.js",
+    "test:return-fees": "node scripts/test-return-fees.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
